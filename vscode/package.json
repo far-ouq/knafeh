@@ -1,0 +1,66 @@
+{
+  "name": "knafeh",
+  "displayName": "Knafeh",
+  "description": "A warm dark theme for VS Code. Cream text on charcoal, cyan functions, peach types and pistachio strings.",
+  "version": "1.0.0",
+  "publisher": "knafeh",
+  "icon": "knafeh.png",
+  "files": [
+    "themes/knafeh-color-theme.json",
+    "knafeh.png",
+    "images/knafeh.png",
+    "images/typescript.png",
+    "images/palette.png",
+    "images/terminal.png",
+    "images/ar.png",
+    "images/uk.png",
+    "docs/ar.md",
+    "docs/uk.md",
+    "docs/zh-CN.md",
+    "docs/es.md",
+    "docs/pt-BR.md",
+    "docs/ja.md",
+    "docs/fr.md",
+    "docs/tr.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "knafeh",
+    "dark",
+    "warm",
+    "charcoal",
+    "contrast",
+    "syntax highlighting"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Knafeh",
+        "uiTheme": "vs-dark",
+        "path": "./themes/knafeh-color-theme.json"
+      }
+    ]
+  },
+  "galleryBanner": {
+    "color": "#262523",
+    "theme": "dark"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/far-ouq/knafeh.git",
+    "directory": "vscode"
+  },
+  "homepage": "https://github.com/far-ouq/knafeh#readme",
+  "bugs": {
+    "url": "https://github.com/far-ouq/knafeh/issues"
+  }
+}

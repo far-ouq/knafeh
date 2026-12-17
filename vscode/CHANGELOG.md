@@ -1,0 +1,7 @@
+# Changelog
+
+## 1.0.0
+
+- One dark color theme, Knafeh, based on the Clear palette.
+- Matching TextMate and semantic colors for types, functions, strings and numbers.
+- Coordinated selections, diffs, diagnostics and all 16 terminal colors.

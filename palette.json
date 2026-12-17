@@ -1,0 +1,36 @@
+{
+  "name": "Knafeh",
+  "arabicName": "كنافة",
+  "version": "1.0.0",
+  "mode": "dark",
+  "palette": {
+    "kohl": "#262523",
+    "stone": "#34312D",
+    "pearl": "#EFE7D5",
+    "amber": "#FFB859",
+    "cobalt": "#ADBEFF",
+    "sky": "#8BDFF0",
+    "wheat": "#FFD27C",
+    "olive": "#BBDC99",
+    "sumac": "#FFA992",
+    "peach": "#F4B5AD",
+    "ash": "#958D80"
+  },
+  "roles": {
+    "background": "kohl",
+    "raisedSurface": "stone",
+    "foreground": "pearl",
+    "accent": "amber",
+    "link": "amber",
+    "keyword": "cobalt",
+    "function": "sky",
+    "string": "olive",
+    "number": "wheat",
+    "warning": "wheat",
+    "error": "sumac",
+    "diffAdded": "olive",
+    "diffRemoved": "sumac",
+    "type": "peach",
+    "terminalBlack": "ash"
+  }
+}
