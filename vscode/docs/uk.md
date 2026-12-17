@@ -4,13 +4,15 @@
 
 У темній темі **Knafeh** для Visual Studio Code переважають теплі відтінки. На цю палітру надихнула кнафе, десерт із золотистою скоринкою, ніжним кремом і подрібненими фісташками.
 
+**[Установити Knafeh із VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![Код Python з українськими коментарями та підписами до замовлень](../images/uk.png)
 
 ## Як увімкнути Knafeh
 
-Завантажте файл `.vsix` зі [сторінки випусків Knafeh](https://github.com/far-ouq/knafeh/releases/latest). Виконайте команду **Extensions: Install from VSIX...** і виберіть файл. Оновлення завантажуйте з тієї ж сторінки.
-
 Відкрийте палітру команд, виконайте команду **Preferences: Color Theme** й виберіть **Knafeh**. На знімках екрана використано JetBrains Mono. Ваш шрифт і піктограми файлів не зміняться.
+
+**Встановлення без інтернету:** Завантажте файл `.vsix` зі [сторінки випусків Knafeh](https://github.com/far-ouq/knafeh/releases/latest). Виконайте команду **Extensions: Install from VSIX...** і виберіть файл. Оновлення завантажуйте з тієї ж сторінки.
 
 ## Палітра
 

@@ -4,13 +4,15 @@
 
 **Knafeh** is a warm dark theme for Visual Studio Code. Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios.
 
+**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](images/typescript.png)
 
 ## Choose Knafeh
 
 In the Command Palette, run **Preferences: Color Theme** and select **Knafeh**. The screenshots use JetBrains Mono. Your font and file icons stay as they are.
 
-Installing from GitHub? Download the `.vsix` from [Knafeh releases](https://github.com/far-ouq/knafeh/releases/latest), then run **Extensions: Install from VSIX...** and choose the file. Get updates from the same repository.
+For offline installation, download the `.vsix` from [Knafeh releases](https://github.com/far-ouq/knafeh/releases/latest), then run **Extensions: Install from VSIX...** and choose the file. Get updates from the same repository.
 
 ## The palette
 

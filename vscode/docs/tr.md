@@ -4,13 +4,15 @@
 
 **Knafeh**, Visual Studio Code için sıcak tonlarda koyu bir temadır. Renklerini künefenin altın sarısı kabuğundan, kremasından ve üzerine serpilen Antep fıstığından alır.
 
+**[Knafeh’i VS Code Marketplace’ten yükleyin](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![Tepsideki tatlıyı dilimleyip dilimleri sırayla fıstık ve gül yapraklarıyla süsleyen TypeScript işlevi](../images/typescript.png)
 
 ## Knafeh’i etkinleştirme
 
-[Knafeh sürümleri](https://github.com/far-ouq/knafeh/releases/latest) sayfasından `.vsix` dosyasını indirin. **Extensions: Install from VSIX...** komutunu çalıştırıp dosyayı seçin. Güncellemeleri de aynı sayfadan indirin.
-
 Komut paletini açın, **Preferences: Color Theme** komutunu çalıştırın ve **Knafeh**’i seçin. Ekran görüntülerinde JetBrains Mono kullandık. Tema, yazı tipinizi ve dosya simgelerinizi değiştirmez.
+
+**Çevrimdışı kurulum:** [Knafeh sürümleri](https://github.com/far-ouq/knafeh/releases/latest) sayfasından `.vsix` dosyasını indirin. **Extensions: Install from VSIX...** komutunu çalıştırıp dosyayı seçin. Güncellemeleri de aynı sayfadan indirin.
 
 ## Renk paleti
 

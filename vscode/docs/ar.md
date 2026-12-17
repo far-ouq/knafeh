@@ -6,13 +6,15 @@
 
 سمة **كنافة** الداكنة لمحرّر Visual Studio Code تستمدّ ألوانها الدافئة من قشرة الكنافة الذهبية وطبقة القشطة ورشّة الفستق.
 
+**[ثبّت كنافة من متجر VS Code](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![مثال بلغة TypeScript يجمع بين أسماء عربية وتعليقات عربية وشيفرة تُقرأ من اليسار إلى اليمين](../images/ar.png)
 
 ## تفعيل سمة كنافة
 
-نزّل ملف `.vsix` من [إصدارات Knafeh](https://github.com/far-ouq/knafeh/releases/latest)، ثم شغّل الأمر **Extensions: Install from VSIX...** واختر الملف. نزّل التحديثات من الصفحة نفسها.
-
 افتح لوحة الأوامر وشغّل الأمر **Preferences: Color Theme** واختر **Knafeh**. استخدمنا خطّ JetBrains Mono مع خطّ DejaVu Sans للعربية في لقطات الشاشة. لن تتغيّر أيقونات الملفات أو الخطّ الذي اخترته.
+
+**للتثبيت دون اتصال بالإنترنت:** نزّل ملف `.vsix` من [إصدارات Knafeh](https://github.com/far-ouq/knafeh/releases/latest)، ثم شغّل الأمر **Extensions: Install from VSIX...** واختر الملف. نزّل التحديثات من الصفحة نفسها.
 
 ## لوحة الألوان
 

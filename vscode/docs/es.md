@@ -4,13 +4,15 @@
 
 **Knafeh** es un tema oscuro de tonos cálidos para Visual Studio Code. Su paleta se inspira en el postre del mismo nombre: una corteza dorada, una capa de crema y un puñado de pistachos.
 
+**[Instalar Knafeh desde VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![Función de TypeScript que divide una bandeja en porciones y alterna los pistachos y los pétalos de rosa](../images/typescript.png)
 
 ## Cómo activar Knafeh
 
-Descarga el archivo `.vsix` de la [página de versiones de Knafeh](https://github.com/far-ouq/knafeh/releases/latest). Ejecuta **Extensions: Install from VSIX...** y selecciona el archivo. Descarga las actualizaciones desde esa misma página.
-
 Abre la paleta de comandos, ejecuta **Preferences: Color Theme** y elige **Knafeh**. En las capturas usamos JetBrains Mono. El tema conserva tu fuente y los iconos de los archivos.
+
+**Instalación sin conexión:** Descarga el archivo `.vsix` de la [página de versiones de Knafeh](https://github.com/far-ouq/knafeh/releases/latest). Ejecuta **Extensions: Install from VSIX...** y selecciona el archivo. Descarga las actualizaciones desde esa misma página.
 
 ## La paleta
 

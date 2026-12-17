@@ -4,13 +4,15 @@
 
 **Knafeh** は Visual Studio Code 向けの暖かみのあるダークテーマです。きつね色の生地とクリームの層に刻んだピスタチオを散らしたお菓子、クナーファの色を取り入れました。
 
+**[VS Code Marketplace から Knafeh をインストール](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+
 ![お菓子を切り分け、ピスタチオとバラを交互に飾る TypeScript の関数](../images/typescript.png)
 
 ## Knafeh を使う
 
-[Knafeh のリリースページ](https://github.com/far-ouq/knafeh/releases/latest)から `.vsix` ファイルをダウンロードし、**Extensions: Install from VSIX...** を実行してファイルを選びます。更新版も同じページから入手できます。
-
 コマンドパレットから **Preferences: Color Theme** を実行して **Knafeh** を選びます。画面例のフォントは JetBrains Mono です。お使いのフォントやファイルアイコンは変わりません。
+
+**オフラインでのインストール：** [Knafeh のリリースページ](https://github.com/far-ouq/knafeh/releases/latest)から `.vsix` ファイルをダウンロードし、**Extensions: Install from VSIX...** を実行してファイルを選びます。更新版も同じページから入手できます。
 
 ## 配色
 
