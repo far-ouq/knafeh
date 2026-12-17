@@ -4,7 +4,9 @@
 
 **Knafeh** is a warm dark theme for Visual Studio Code. Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios.
 
-**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)**
+**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Preview the theme](https://farouq.io/knafeh/)
+
+Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/v1.0.0/vscode/package.json)
 
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](images/typescript.png)
 
@@ -25,6 +27,10 @@ On charcoal, peach marks types and cyan marks functions. Strings are pistachio g
 The 16 ANSI colors follow the editor palette. In diffs, pistachio green marks additions and sumac red marks deletions.
 
 ![CSS for the pastry tray above the integrated terminal, with normal and bright ANSI colors.](images/terminal.png)
+
+## Hard to read?
+
+[Report a color or contrast issue](https://github.com/far-ouq/knafeh/issues). Include the language, what was hard to distinguish and a short example without private code.
 
 ## Credits
 
