@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The palette now calls the type color Rose and the error and deletion color Ember. All color values are unchanged.
+
 ## 1.0.1
 
 - Update project links for the Knafeh website launch.

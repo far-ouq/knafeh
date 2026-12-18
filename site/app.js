@@ -18,8 +18,11 @@ if (swatches.length) {
   const appButtons = [...document.querySelectorAll("[data-app]")];
   let currentApp = "vscode";
 
-  function colorHex(color) {
-    return { peach: "#FFA992", sky: "#8BDFF0", olive: "#BBDC99", cobalt: "#ADBEFF", wheat: "#FFD27C" }[color];
+  function terminalColor(color) {
+    return color === "rose" ? "ember" : color;
+  }
+  function terminalHex(color) {
+    return { ember: "#FFA992", sky: "#8BDFF0", olive: "#BBDC99", cobalt: "#ADBEFF", wheat: "#FFD27C" }[color];
   }
   function appKey(app) {
     return app === "windows-terminal" ? "windowsTerminal" : app;
@@ -33,14 +36,14 @@ if (swatches.length) {
     document.querySelectorAll(`[data-preview="${currentApp}"] [data-hotspot]`).forEach((target) =>
       target.classList.toggle("active", target.dataset.hotspot === color),
     );
-    const terminalColorKey = color === "peach" ? "sumac" : color;
+    const terminalColorKey = terminalColor(color);
     const note = currentApp === "vscode"
       ? translate(`home.swatch.note.${color}`)
       : translate("home.swatch.note.terminal", {
         color: translate(`color.${terminalColorKey}`),
         hex: document.documentElement.lang === "ar"
-          ? `\u2066${colorHex(color)}\u2069`
-          : colorHex(color),
+          ? `\u2066${terminalHex(terminalColorKey)}\u2069`
+          : terminalHex(terminalColorKey),
       });
     document.querySelector(".swatch-note").textContent = note;
   }
@@ -63,16 +66,16 @@ if (swatches.length) {
     guideLinks.forEach((link) => { link.hidden = !link.href.includes(`${app}/`); });
     swatches.forEach((button) => {
       const color = button.dataset.swatch;
-      const labelKey = app === "vscode" ? `home.swatch.${color}` : `color.${color === "peach" ? "sumac" : color}`;
+      const labelKey = app === "vscode" ? `home.swatch.${color}` : `color.${terminalColor(color)}`;
       button.querySelector("span").textContent = translate(labelKey);
-      button.querySelector("i").style.backgroundColor = app === "vscode" ? "" : colorHex(color);
+      button.querySelector("i").style.backgroundColor = app === "vscode" ? "" : terminalHex(terminalColor(color));
     });
     const cta = document.querySelector("[data-main-cta]");
     cta.href = app === "vscode" ? "./vscode/" : `${app}/`;
     const ctaKey = app === "vscode" ? "home.hero.cta.vscode" : "home.hero.cta.terminal";
     const product = app === "ghostty" ? "Ghostty" : "Windows Terminal";
     cta.textContent = translate(ctaKey, { app: product });
-    select(document.querySelector(".swatch.selected")?.dataset.swatch || "peach");
+    select(document.querySelector(".swatch.selected")?.dataset.swatch || "rose");
   }
   swatches.forEach((button) => ["pointerenter", "focus", "click"].forEach((event) =>
     button.addEventListener(event, () => select(button.dataset.swatch)),

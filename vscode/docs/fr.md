@@ -6,7 +6,7 @@
 
 **[Installer Knafeh depuis le Marketplace de VS Code](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Aperçu du thème](https://knafeh.dev/fr/)
 
-Knafeh ne modifie que les couleurs. L’extension n’exécute aucun code et ne collecte aucune donnée. [Voir le manifeste de l’extension](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
+Knafeh ne modifie que les couleurs. L’extension n’exécute aucun code et ne collecte aucune donnée. [Voir le manifeste de l’extension](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![Fonction TypeScript qui découpe le gâteau en parts et alterne les pistaches et les pétales de rose](../images/typescript.png)
 
@@ -18,13 +18,13 @@ Dans la palette de commandes, lancez **Preferences: Color Theme**, puis choisiss
 
 ## La palette
 
-Sur un fond gris anthracite, les types apparaissent en pêche, les fonctions en cyan et les chaînes de caractères en vert pistache. Les nombres sont dorés et les mots-clés bleus. Quand vous sélectionnez du code, les couleurs de la syntaxe restent visibles sur le fond ambré.
+Sur un fond gris anthracite, les types apparaissent en rose, les fonctions en cyan et les chaînes de caractères en vert pistache. Les nombres sont dorés et les mots-clés bleus. Quand vous sélectionnez du code, les couleurs de la syntaxe restent visibles sur le fond ambré.
 
-![Crème, ambre, or, pistache, cyan, bleu cobalt, pêche et corail](../images/palette.png)
+![Crème, ambre, or, pistache, cyan, bleu cobalt, rose et rouge braise](../images/palette.png)
 
 ## Terminal et comparaison de fichiers
 
-Les 16 couleurs ANSI du terminal reprennent la même palette. Dans la vue de comparaison, les ajouts apparaissent en vert et les suppressions en corail.
+Les 16 couleurs ANSI du terminal reprennent la même palette. Dans la vue de comparaison, les ajouts apparaissent en vert et les suppressions en rouge braise.
 
 ![Code CSS et deux rangées de couleurs ANSI dans le terminal intégré, normales et vives](../images/terminal.png)
 

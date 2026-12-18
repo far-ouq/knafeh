@@ -24,7 +24,7 @@ browserTest("real browser swatches, screenshot hotspots, guide and responsive la
         canvas.height = img.naturalHeight;
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         ctx.drawImage(img, 0, 0);
-        const rgb = Object.fromEntries(["peach", "sky", "olive", "cobalt", "wheat"].map((name) => [name, paletteColors[name].match(/[0-9A-F]{2}/gi).map((part) => parseInt(part, 16))]));
+        const rgb = Object.fromEntries(["rose", "sky", "olive", "cobalt", "wheat"].map((name) => [name, paletteColors[name].match(/[0-9A-F]{2}/gi).map((part) => parseInt(part, 16))]));
         return Object.fromEntries([...document.querySelectorAll("[data-preview=\"vscode\"] [data-hotspot]")].map((hotspot) => {
           const imageBox = img.getBoundingClientRect();
           const box = hotspot.getBoundingClientRect();
@@ -41,9 +41,9 @@ browserTest("real browser swatches, screenshot hotspots, guide and responsive la
           return [hotspot.dataset.hotspot, count];
         }));
       }, palette);
-      for (const color of ["peach", "sky", "olive", "cobalt", "wheat"])
+      for (const color of ["rose", "sky", "olive", "cobalt", "wheat"])
         assert.ok(ink[color] >= 8, `${color} hotspot overlaps matching screenshot ink (${ink[color]} pixels)`);
-      const colors = ["peach", "sky", "olive", "cobalt", "wheat"];
+      const colors = ["rose", "sky", "olive", "cobalt", "wheat"];
       for (const color of colors) {
         const swatch = page.locator(`[data-swatch=${color}]`);
         await swatch.hover();
@@ -252,7 +252,7 @@ browserTest("terminal comparison and guides expose released themes", async (brow
   await page.getByRole("button", { name: "VS Code" }).focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(await page.getByRole("button", { name: "Ghostty" }).getAttribute("aria-pressed"), "true", "arrow keys switch applications");
-  for (const [app, points] of [["ghostty", { peach:[263,248], olive:[341,248], wheat:[420,248], cobalt:[499,248], sky:[678,248] }], ["windows-terminal", { peach:[179,170], olive:[231,170], wheat:[286,170], cobalt:[339,170], sky:[448,170] }]]) {
+  for (const [app, points] of [["ghostty", { rose:[263,248], olive:[341,248], wheat:[420,248], cobalt:[499,248], sky:[678,248] }], ["windows-terminal", { rose:[179,170], olive:[231,170], wheat:[286,170], cobalt:[339,170], sky:[448,170] }]]) {
     await page.getByRole("button", { name: new RegExp(appNames[app], "i") }).click();
     const mapping = await page.locator(`[data-preview="${app}"]`).evaluate((wrapper) => {
       const img = wrapper.querySelector("img"), image = img.getBoundingClientRect();
@@ -261,7 +261,7 @@ browserTest("terminal comparison and guides expose released themes", async (brow
         return [spot.dataset.hotspot, [Math.round((rect.left + rect.width/2 - image.left) * img.naturalWidth / image.width), Math.round((rect.top + rect.height/2 - image.top) * img.naturalWidth / image.width)]];
       }));
     });
-    const ansi = { peach: "red", sky: "cyan", olive: "green", cobalt: "blue", wheat: "yellow" };
+    const ansi = { rose: "red", sky: "cyan", olive: "green", cobalt: "blue", wheat: "yellow" };
     const terminal = app === "ghostty"
       ? Object.fromEntries([...readFileSync("ghostty/knafeh", "utf8").matchAll(/palette = (\d+) = (#[0-9A-F]{6})/g)].map(([, n, hex]) => [Number(n), hex]))
       : JSON.parse(readFileSync("windows-terminal/knafeh.json", "utf8"));

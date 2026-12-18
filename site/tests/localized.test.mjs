@@ -130,7 +130,7 @@ test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
               }
               await page.locator(".screenshot img").evaluate((img) => img.decode());
               assert.ok(await page.locator(".screenshot img").evaluate((img) => img.naturalWidth > 0), `${locale}/${app} screenshot loads`);
-              if (app === "vscode") assert.deepEqual(await page.locator(".palette-list b").allTextContents(), ["color.peach", "color.sky", "color.olive", "color.cobalt", "color.wheat"].map((key) => catalog[key]), `${locale} guide palette labels match the catalog`);
+              if (app === "vscode") assert.deepEqual(await page.locator(".palette-list b").allTextContents(), ["color.rose", "color.sky", "color.olive", "color.cobalt", "color.wheat"].map((key) => catalog[key]), `${locale} guide palette labels match the catalog`);
               if (locale === "ar" && app === "ghostty") {
                 assert.equal(await page.locator(".brand b").evaluate((el) => getComputedStyle(el).direction), "rtl", "Arabic brand remains RTL");
                 assert.ok((await page.locator(".install pre, .install code").evaluateAll((els) => els.map((el) => getComputedStyle(el).direction))).every((direction) => direction === "ltr"), "Arabic code and commands stay LTR");
@@ -275,11 +275,11 @@ test("homepage previews switch by keyboard and touch with matching color labels"
       assert.equal(await tabs.nth(1).getAttribute("aria-pressed"), "true", `${locale} switches preview with keyboard`);
       await tabs.nth(1).press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
       assert.equal(await tabs.nth(2).getAttribute("aria-pressed"), "true", `${locale} advances using its visual forward arrow`);
-      const colors = [["peach", palette.palette.sumac], ["sky", palette.palette.sky], ["olive", palette.palette.olive], ["cobalt", palette.palette.cobalt], ["wheat", palette.palette.wheat]];
+      const colors = [["rose", palette.palette.ember], ["sky", palette.palette.sky], ["olive", palette.palette.olive], ["cobalt", palette.palette.cobalt], ["wheat", palette.palette.wheat]];
       for (const [id, hex] of colors) {
         await page.locator(`[data-swatch="${id}"]`).tap();
         assert.equal(await page.locator(`[data-swatch="${id}"]`).getAttribute("aria-pressed"), "true", `${locale} selects ${id}`);
-        const label = translations[`color.${id === "peach" ? "sumac" : id}`];
+        const label = translations[`color.${id === "rose" ? "ember" : id}`];
         const noteTemplate = translations["home.swatch.note.terminal"];
         const expectedNote = noteTemplate.replace("{color}", label).replace("{hex}", locale === "ar" ? `\u2066${hex}\u2069` : hex);
         assert.equal(await page.locator(".swatch-note").textContent().then((text) => text.trim()), expectedNote, `${locale} displays its translated terminal color and note`);

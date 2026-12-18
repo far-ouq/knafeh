@@ -12,8 +12,8 @@
     "sky": "#8BDFF0",
     "wheat": "#FFD27C",
     "olive": "#BBDC99",
-    "sumac": "#FFA992",
-    "peach": "#F4B5AD",
+    "ember": "#FFA992",
+    "rose": "#F4B5AD",
     "ash": "#958D80"
   },
   "roles": {
@@ -27,10 +27,10 @@
     "string": "olive",
     "number": "wheat",
     "warning": "wheat",
-    "error": "sumac",
+    "error": "ember",
     "diffAdded": "olive",
-    "diffRemoved": "sumac",
-    "type": "peach",
+    "diffRemoved": "ember",
+    "type": "rose",
     "terminalBlack": "ash"
   }
 }

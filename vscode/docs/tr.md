@@ -6,7 +6,7 @@
 
 **[Knafeh’i VS Code Marketplace’ten yükleyin](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Temayı önizleyin](https://knafeh.dev/tr/)
 
-Knafeh yalnızca renkleri değiştirir. Eklenti kod çalıştırmaz ve veri toplamaz. [Eklenti bildirim dosyasını inceleyin](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
+Knafeh yalnızca renkleri değiştirir. Eklenti kod çalıştırmaz ve veri toplamaz. [Eklenti bildirim dosyasını inceleyin](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![Tepsideki tatlıyı dilimleyip dilimleri sırayla fıstık ve gül yapraklarıyla süsleyen TypeScript işlevi](../images/typescript.png)
 
@@ -18,13 +18,13 @@ Komut paletini açın, **Preferences: Color Theme** komutunu çalıştırın ve 
 
 ## Renk paleti
 
-Koyu gri zemin üzerinde türler şeftali, işlevler camgöbeği, metin dizeleri ise fıstık yeşili renktedir. Sayılar altın sarısı, anahtar sözcükler mavidir. Kodu seçtiğinizde söz dizimi renkleri kehribar rengi zeminde görünür kalır.
+Koyu gri zemin üzerinde türler gül rengi, işlevler camgöbeği, metin dizeleri ise fıstık yeşili renktedir. Sayılar altın sarısı, anahtar sözcükler mavidir. Kodu seçtiğinizde söz dizimi renkleri kehribar rengi zeminde görünür kalır.
 
-![Krem, kehribar, altın sarısı, fıstık yeşili, camgöbeği, kobalt mavisi, şeftali ve mercan](../images/palette.png)
+![Krem, kehribar, altın sarısı, fıstık yeşili, camgöbeği, kobalt mavisi, gül rengi ve kor kırmızısı](../images/palette.png)
 
 ## Terminal ve dosya karşılaştırma
 
-Terminalin 16 ANSI rengi aynı paleti kullanır. Dosyaları karşılaştırırken eklenen bölümler yeşil, silinenler mercan renginde görünür.
+Terminalin 16 ANSI rengi aynı paleti kullanır. Dosyaları karşılaştırırken eklenen bölümler yeşil, silinenler kor kırmızısı görünür.
 
 ![CSS kodu ve tümleşik terminalde iki sıra halinde görünen normal ve parlak ANSI renkleri](../images/terminal.png)
 

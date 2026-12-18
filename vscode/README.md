@@ -6,7 +6,7 @@
 
 **[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Preview the theme](https://knafeh.dev/)
 
-Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
+Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](images/typescript.png)
 
@@ -20,13 +20,13 @@ For offline installation, download the `.vsix` from [Knafeh releases](https://gi
 
 ## The palette
 
-On charcoal, peach marks types and cyan marks functions. Strings are pistachio green, numbers are gold and keywords are cobalt. The amber selection keeps the syntax colors visible.
+On charcoal, Rose marks types and cyan marks functions. Strings are pistachio green, numbers are gold and keywords are cobalt. The amber selection keeps the syntax colors visible.
 
-![Cream #EFE7D5, amber #FFB859, gold #FFD27C, pistachio #BBDC99, cyan #8BDFF0, cobalt #ADBEFF, peach #F4B5AD and sumac #FFA992.](images/palette.png)
+![Cream #EFE7D5, amber #FFB859, gold #FFD27C, pistachio #BBDC99, cyan #8BDFF0, cobalt #ADBEFF, Rose #F4B5AD and Ember #FFA992.](images/palette.png)
 
 ## In the terminal
 
-The 16 ANSI colors follow the editor palette. In diffs, pistachio green marks additions and sumac red marks deletions.
+The 16 ANSI colors follow the editor palette. In diffs, pistachio green marks additions and Ember marks deletions.
 
 ![CSS for the pastry tray above the integrated terminal, with normal and bright ANSI colors.](images/terminal.png)
 

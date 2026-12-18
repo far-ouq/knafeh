@@ -24,7 +24,7 @@ export function vsCode(p,r,name) {
   paint(p.cobalt,'editorBracketHighlight.foreground4')
   paint(p.sky,'editorBracketHighlight.foreground5')
   paint(p.wheat,'editorBracketHighlight.foreground6')
-  paint(p.sumac,'editorBracketHighlight.unexpectedBracket.foreground')
+  paint(p.ember,'editorBracketHighlight.unexpectedBracket.foreground')
   paint(p.deep,'breadcrumb.background editorGroupHeader.noTabsBackground commandCenter.background')
   paint(p.muted,'breadcrumb.foreground statusBar.noFolderForeground sideBarTitle.foreground')
   paint(p.pearl,'breadcrumb.activeSelectionForeground breadcrumb.focusForeground editorSuggestWidget.foreground list.hoverForeground list.focusForeground list.inactiveSelectionForeground')
@@ -42,7 +42,7 @@ export function vsCode(p,r,name) {
     colors['diffEditor.'+kind+'LineBackground']=hex+'13'
     colors['diffEditor.'+kind+'TextBackground']=hex+'30'
   }
-  const ansi={Black:r.terminalBlack,Red:p.sumac,Green:p.olive,Yellow:p.wheat,Blue:p.cobalt,Magenta:p.lavender,Cyan:p.sky,White:p.pearl}
+  const ansi={Black:r.terminalBlack,Red:p.ember,Green:p.olive,Yellow:p.wheat,Blue:p.cobalt,Magenta:p.lavender,Cyan:p.sky,White:p.pearl}
   for(const [name,hex] of Object.entries(ansi)){
     colors['terminal.ansi'+name]=hex
     colors['terminal.ansiBright'+name]=name==='Black'?p.muted:'#'+hex.slice(1).match(/../g).map(x=>Math.min(255,parseInt(x,16)+22).toString(16).padStart(2,'0')).join('').toUpperCase()

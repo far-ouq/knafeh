@@ -6,7 +6,7 @@
 
 **[Instalar Knafeh desde VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Vista previa del tema](https://knafeh.dev/es/)
 
-Knafeh solo cambia los colores. La extensión no ejecuta código ni recopila datos. [Ver el manifiesto de la extensión](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
+Knafeh solo cambia los colores. La extensión no ejecuta código ni recopila datos. [Ver el manifiesto de la extensión](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![Función de TypeScript que divide una bandeja en porciones y alterna los pistachos y los pétalos de rosa](../images/typescript.png)
 
@@ -18,13 +18,13 @@ Abre la paleta de comandos, ejecuta **Preferences: Color Theme** y elige **Knafe
 
 ## La paleta
 
-Sobre un fondo gris carbón, los tipos aparecen en color melocotón, las funciones en cian y las cadenas de texto en verde pistacho. Los números son dorados y las palabras clave, azules. Al seleccionar código, el fondo ámbar deja ver los colores de la sintaxis.
+Sobre un fondo gris carbón, los tipos aparecen en color rosa, las funciones en cian y las cadenas de texto en verde pistacho. Los números son dorados y las palabras clave, azules. Al seleccionar código, el fondo ámbar deja ver los colores de la sintaxis.
 
-![Crema, ámbar, dorado, pistacho, cian, azul cobalto, melocotón y coral](../images/palette.png)
+![Crema, ámbar, dorado, pistacho, cian, azul cobalto, rosa y rojo brasa](../images/palette.png)
 
 ## Terminal y comparación de archivos
 
-Los 16 colores ANSI de la terminal siguen la misma paleta. Al comparar archivos, las adiciones aparecen en verde y las eliminaciones en coral.
+Los 16 colores ANSI de la terminal siguen la misma paleta. Al comparar archivos, las adiciones aparecen en verde y las eliminaciones en rojo brasa.
 
 ![Código CSS y las dos filas de colores ANSI de la terminal integrada, normales y brillantes](../images/terminal.png)
 

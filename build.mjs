@@ -24,14 +24,14 @@ function light(hex) {
 Object.assign(p,{
   deep:mix(p.kohl,'#000000',.14), border:mix(p.stone,p.pearl,.19),
   muted:mix(p.kohl,p.pearl,.80), selection:mix(p.kohl,p.amber,.25),
-  lavender:mix(p.cobalt,p.sumac,.38), rose:mix(p.sumac,p.pearl,.24)
+  lavender:mix(p.cobalt,p.ember,.38), emberTint:mix(p.ember,p.pearl,.24)
 })
 const r = Object.fromEntries(Object.entries(source.roles).map(([role,name])=>{
   assert.ok(p[name], 'Unknown color '+name)
   return [role,p[name]]
 }))
 for(const bg of ['kohl','stone']) {
-  const values=['pearl','amber','muted','sky','wheat','cobalt','olive','sumac','lavender','rose'].map(key=>light(p[key])/light(p[bg]))
+  const values=['pearl','amber','muted','sky','wheat','cobalt','olive','ember','lavender','emberTint','rose'].map(key=>light(p[key])/light(p[bg]))
   assert(Math.min(...values)>=4.5)
   console.log(bg,'text',values[0].toFixed(2),'minimum', Math.min(...values).toFixed(2))
 }

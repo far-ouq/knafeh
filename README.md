@@ -6,7 +6,7 @@
 
 **[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Explore Knafeh](https://knafeh.dev/)
 
-Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
+Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](vscode/images/typescript.png)
 
@@ -28,9 +28,9 @@ If you wish, [support the Palestine Red Crescent Society](https://www.palestiner
 
 ## The palette
 
-Peach marks types, cyan marks functions and pistachio green marks strings. Gold numbers and cobalt keywords stand out against warm charcoal.
+Rose marks types, cyan marks functions and pistachio green marks strings. Gold numbers and cobalt keywords stand out against warm charcoal.
 
-![Cream #EFE7D5, amber #FFB859, gold #FFD27C, pistachio #BBDC99, cyan #8BDFF0, cobalt #ADBEFF, peach #F4B5AD and sumac #FFA992.](vscode/images/palette.png)
+![Cream #EFE7D5, amber #FFB859, gold #FFD27C, pistachio #BBDC99, cyan #8BDFF0, cobalt #ADBEFF, Rose #F4B5AD and Ember #FFA992.](vscode/images/palette.png)
 
 The theme uses [Clear](palette.json). The [build script](build.mjs) mixes its base colors to make the selection, borders and muted text. [Blend](reference/blend.json) and [Original](reference/original.json) are here for comparison. Only Knafeh appears in the theme picker.
 

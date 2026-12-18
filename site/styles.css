@@ -9,7 +9,7 @@
   --cream: #efe7d5;
   --muted: #aaa193;
   --amber: #ffb859;
-  --peach: #f4b5ad;
+  --rose: #f4b5ad;
   --sky: #8bdff0;
   --olive: #bbdc99;
   --cobalt: #adbeff;
@@ -411,7 +411,7 @@ a:focus-visible {
 .guide-hero code,
 article code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  color: var(--peach);
+  color: var(--rose);
 }
 .screenshot {
   margin: 60px 0 84px;
@@ -567,7 +567,7 @@ article code {
   outline: 2px dotted var(--amber);
   outline-offset: 3px;
 }
-.hotspot.peach {
+.hotspot.rose {
   left: 29.4%;
   top: 12.7%;
   width: 13.4%;
@@ -636,13 +636,13 @@ article code {
 .terminal-shot[data-preview="windows-terminal"] img { left:0; top:-18%; width:180%; }
 .terminal-hotspot { position:absolute; top:50.8%; width:6%; height:20%; padding:0; border:2px solid transparent; border-radius:.4rem; background:transparent; cursor:pointer; transform:translate(-50%,-50%); }
 .terminal-hotspot.active { border-color:#fff; background:#ffffff30; box-shadow:0 0 0 2px #262523; }
-.terminal-hotspot.peach { left:29.36%; }
+.terminal-hotspot.rose { left:29.36%; }
 .terminal-hotspot.green { left:38.07%; }
 .terminal-hotspot.gold { left:46.89%; }
 .terminal-hotspot.blue { left:55.71%; }
 .terminal-hotspot.cyan { left:75.69%; }
 .terminal-shot[data-preview="windows-terminal"] .terminal-hotspot { top:52.5%; }
-.terminal-shot[data-preview="windows-terminal"] .terminal-hotspot.peach { left:28.5%; }
+.terminal-shot[data-preview="windows-terminal"] .terminal-hotspot.rose { left:28.5%; }
 .terminal-shot[data-preview="windows-terminal"] .terminal-hotspot.green { left:36.8%; }
 .terminal-shot[data-preview="windows-terminal"] .terminal-hotspot.gold { left:45.6%; }
 .terminal-shot[data-preview="windows-terminal"] .terminal-hotspot.blue { left:54.1%; }
