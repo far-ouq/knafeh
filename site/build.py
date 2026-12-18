@@ -1,0 +1,194 @@
+"""Render localized site pages and copy their static assets."""
+
+from collections import Counter
+from html import escape
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+
+
+SITE = Path(__file__).resolve().parent
+LOCALES = ("en", "ar", "uk", "zh-CN", "es", "pt-BR", "ja", "fr", "tr")
+NATIVE_NAMES = {
+    "en": "English",
+    "ar": "العربية",
+    "uk": "Українська",
+    "zh-CN": "简体中文",
+    "es": "Español",
+    "pt-BR": "Português (Brasil)",
+    "ja": "日本語",
+    "fr": "Français",
+    "tr": "Türkçe",
+}
+PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html")
+ASSETS = {
+    "knafeh.png": ("vscode/knafeh.png"),
+    "typescript.png": ("vscode/images/typescript.png"),
+    "ghostty.png": ("ghostty/images/normal.png"),
+    "windows-terminal.png": ("windows-terminal/images/normal.png"),
+    "ghostty.knafeh": ("ghostty/knafeh"),
+    "windows-terminal-knafeh.json": ("windows-terminal/knafeh.json"),
+}
+TOKEN = re.compile(r"\{\{([A-Za-z0-9_.]+)\}\}")
+PLACEHOLDER = re.compile(r"\{[A-Za-z][A-Za-z0-9_]*\}")
+TAG = re.compile(r"</?(?:em|br|code|kbd|strong)\s*/?>|<bdi dir=\"ltr\">|</bdi>")
+INLINE_CONTENT = re.compile(r"<(code|kbd)>(.*?)</\1>")
+
+
+def load_catalogs(locale_dir):
+    catalogs = {}
+    for locale in LOCALES:
+        path = locale_dir / f"{locale}.json"
+        try:
+            catalog = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise SystemExit(f"{locale}: cannot load catalog: {error}") from error
+        if not isinstance(catalog, dict) or any(
+            not isinstance(value, str) or not value.strip() for value in catalog.values()
+        ):
+            raise SystemExit(f"{locale}: catalog values must be non-empty strings")
+        catalogs[locale] = catalog
+
+    expected = set(catalogs["en"])
+    for locale, catalog in catalogs.items():
+        if set(catalog) != expected:
+            raise SystemExit(f"{locale}: catalog keys differ from en")
+        for key, value in catalog.items():
+            source = catalogs["en"][key]
+            if Counter(PLACEHOLDER.findall(value)) != Counter(PLACEHOLDER.findall(source)):
+                raise SystemExit(f"{locale}: placeholder mismatch for {key}")
+            normalized_value = value.replace('<bdi dir="ltr">', "").replace("</bdi>", "")
+            if Counter(TAG.findall(normalized_value)) != Counter(TAG.findall(source)):
+                raise SystemExit(f"{locale}: HTML tag mismatch for {key}")
+            if Counter(INLINE_CONTENT.findall(value)) != Counter(INLINE_CONTENT.findall(source)):
+                raise SystemExit(f"{locale}: inline code or keyboard content mismatch for {key}")
+    return catalogs
+
+
+def page_root(locale, page):
+    source = Path(".") if locale == "en" else Path(locale)
+    relative = os.path.relpath(Path("."), (source / Path(page).parent))
+    return relative.replace(os.sep, "/") + "/"
+
+
+def canonical_url(locale, page):
+    path = ("" if locale == "en" else f"{locale}/") + page.removesuffix("index.html")
+    return f"https://knafeh.dev/{path}"
+
+
+def alternate_links(page):
+    links = [
+        f'<link rel="alternate" hreflang="{escape(locale, quote=True)}" '
+        f'href="{canonical_url(locale, page)}" />'
+        for locale in LOCALES
+    ]
+    links.append(
+        f'<link rel="alternate" hreflang="x-default" href="{canonical_url("en", page)}" />'
+    )
+    return "\n    ".join(links)
+
+
+def language_switcher(catalog, locale, page):
+    options = []
+    for language in LOCALES:
+        target = Path(".") if language == "en" else Path(language)
+        current = (Path(".") if locale == "en" else Path(locale)) / Path(page).parent
+        href = os.path.relpath(target / page, current).replace(os.sep, "/")
+        selected = ' selected="selected"' if language == locale else ""
+        options.append(
+            f'<option lang="{escape(language, quote=True)}" dir="auto" '
+            f'value="{escape(language, quote=True)}" '
+            f'data-href="{escape(href, quote=True)}"{selected}>'
+            f"{escape(NATIVE_NAMES[language])}</option>"
+        )
+    label = escape(catalog["language.label"], quote=True)
+    return (
+        '<label class="language-switcher"><select id="language" '
+        f"aria-label=\"{label}\">"
+        + "".join(options)
+        + "</select></label>"
+    )
+
+
+def render(template, locale, page, catalogs):
+    catalog = catalogs[locale]
+    root = page_root(locale, page)
+    template = template.replace("{{languageSwitcher}}", language_switcher(catalog, locale, page))
+    template = template.replace("{{lang}}", escape(locale, quote=True))
+    template = template.replace("{{dir}}", "rtl" if locale == "ar" else "ltr")
+    if page == "index.html":
+        messages = {
+            key: value
+            for key, value in catalog.items()
+            if key.startswith(("home.", "color."))
+        }
+        payload = json.dumps(messages, ensure_ascii=False, separators=(",", ":")).replace(
+            "<", "\\u003c"
+        )
+        template = template.replace(
+            "{{messages}}",
+            '<script id="messages" type="application/json">' + payload + "</script>",
+        )
+    else:
+        template = template.replace("{{messages}}", "")
+
+    def substitute(match):
+        key = match.group(1)
+        if key == "root":
+            return root
+        if key == "canonical":
+            return canonical_url(locale, page)
+        if key not in catalog:
+            raise SystemExit(f"{locale}: missing template key {key}")
+        value = catalog[key]
+        allowed = re.compile(r"(</?(?:em|br|code|kbd|strong)\s*/?>|<bdi dir=\"ltr\">|</bdi>)")
+        return "".join(
+            part if allowed.fullmatch(part) else escape(part, quote=True)
+            for part in re.split(allowed, value)
+            if part
+        )
+
+    rendered = TOKEN.sub(substitute, template)
+    rendered = rendered.replace("</head>", f"    {alternate_links(page)}\n  </head>")
+    if page == "vscode/index.html":
+        phrase = "GitHub Releases"
+        if rendered.count(phrase) != 1:
+            raise SystemExit(f"{locale}: expected one GitHub Releases label")
+        rendered = rendered.replace(
+            phrase,
+            '<a href="https://github.com/far-ouq/knafeh/releases/latest">GitHub Releases</a>',
+            1,
+        )
+    if "{{" in rendered:
+        raise SystemExit(f"{locale}: unresolved template token")
+    return rendered
+
+
+def build():
+    locale_dir = Path(os.environ.get("KNAFEH_LOCALES_DIR", SITE / "locales"))
+    catalogs = load_catalogs(locale_dir)
+    output = SITE / "dist"
+    templates = {page: (SITE / "templates" / page).read_text(encoding="utf-8") for page in PAGES}
+    for locale in LOCALES:
+        base = output if locale == "en" else output / locale
+        for page in PAGES:
+            destination = base / page
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            rendered = render(templates[page], locale, page, catalogs)
+            destination.write_text(rendered, encoding="utf-8")
+            expected_links = alternate_links(page).splitlines()
+            if any(rendered.count(link.strip()) != 1 for link in expected_links):
+                raise SystemExit(f"{locale}/{page}: missing or duplicate alternate-language links")
+    for filename in ("styles.css", "app.js", "metrics.js"):
+        shutil.copy2(SITE / filename, output / filename)
+    for filename, source_path in ASSETS.items():
+        destination = output / "assets" / filename
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        source = SITE.parent / source_path
+        shutil.copy2(source, destination)
+
+
+if __name__ == "__main__":
+    build()

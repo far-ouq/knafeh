@@ -2,11 +2,11 @@
 
 **English** &ensp; [العربية](vscode/docs/ar.md) &ensp; [Українська](vscode/docs/uk.md) &ensp; [简体中文](vscode/docs/zh-CN.md) &ensp; [Español](vscode/docs/es.md) &ensp; [Português (Brasil)](vscode/docs/pt-BR.md) &ensp; [日本語](vscode/docs/ja.md) &ensp; [Français](vscode/docs/fr.md) &ensp; [Türkçe](vscode/docs/tr.md)
 
-**Knafeh** is a warm dark theme for Visual Studio Code. Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios.
+**Knafeh** is a warm dark theme for Visual Studio Code, Ghostty and Windows Terminal. Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios. The palette is also inspired by Palestinian heritage.
 
-**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Preview the theme](https://farouq.io/knafeh/)
+**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Explore Knafeh](https://knafeh.dev/)
 
-Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/v1.0.0/vscode/package.json)
+Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
 
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](vscode/images/typescript.png)
 
@@ -20,7 +20,11 @@ code --install-extension knafeh.knafeh
 
 In VS Code, open the Command Palette, run **Preferences: Color Theme** and select **Knafeh**. The screenshots use JetBrains Mono. Knafeh keeps your font and file icons.
 
+Knafeh is also available for [Ghostty](ghostty/README.md) and [Windows Terminal](windows-terminal/README.md). Each guide includes installation instructions and a preview.
+
 For offline installation, download the `.vsix` from the [latest GitHub release](https://github.com/far-ouq/knafeh/releases/latest), then run **Extensions: Install from VSIX...** and select the file.
+
+If you wish, [support the Palestine Red Crescent Society](https://www.palestinercs.org/en) and its humanitarian work.
 
 ## The palette
 

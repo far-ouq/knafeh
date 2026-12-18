@@ -4,9 +4,9 @@
 
 **Knafeh** 是一款暖色调的 Visual Studio Code 深色主题。配色灵感来自同名甜点：金黄的酥皮、绵密的奶油和撒在上面的开心果碎。
 
-**[从 VS Code 扩展市场安装 Knafeh](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [预览主题](https://farouq.io/knafeh/)
+**[从 VS Code 扩展市场安装 Knafeh](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [预览主题](https://knafeh.dev/zh-CN/)
 
-Knafeh 只更改颜色，不运行扩展代码，也不收集数据。 [查看扩展清单](https://github.com/far-ouq/knafeh/blob/v1.0.0/vscode/package.json)
+Knafeh 只更改颜色，不运行扩展代码，也不收集数据。 [查看扩展清单](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
 
 ![TypeScript 函数把一盘甜点切成小块，交替点缀开心果和玫瑰花瓣](../images/typescript.png)
 

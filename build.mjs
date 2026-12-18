@@ -38,6 +38,31 @@ for(const bg of ['kohl','stone']) {
 const json=x=>JSON.stringify(x,null,2)+'\n'
 const theme=vsCode(p,r,source.name)
 const ui=theme.colors
+// Windows Terminal's schema order is the same ANSI order used by Ghostty.
+const terminalAnsi = [
+  'terminal.ansiBlack', 'terminal.ansiRed', 'terminal.ansiGreen', 'terminal.ansiYellow',
+  'terminal.ansiBlue', 'terminal.ansiMagenta', 'terminal.ansiCyan', 'terminal.ansiWhite',
+  'terminal.ansiBrightBlack', 'terminal.ansiBrightRed', 'terminal.ansiBrightGreen',
+  'terminal.ansiBrightYellow', 'terminal.ansiBrightBlue', 'terminal.ansiBrightMagenta',
+  'terminal.ansiBrightCyan', 'terminal.ansiBrightWhite'
+].map(token => ui[token])
+assert.equal(terminalAnsi.length, 16)
+assert(terminalAnsi.every(color => /^#[0-9A-F]{6}$/.test(color)))
+const ghosttyPalette = terminalAnsi.map((color, index) => `palette = ${index} = ${color}`)
+const ghostty = [
+  '# Knafeh '+source.version+' — generated from the shared VS Code terminal palette.',
+  `background = ${ui['terminal.background']}`,
+  `foreground = ${ui['terminal.foreground']}`,
+  `selection-background = ${p.selection}`,
+  `selection-foreground = ${ui['terminal.foreground']}`,
+  `cursor-color = ${ui['terminalCursor.foreground']}`,
+  ...ghosttyPalette, ''
+].join('\n')
+assert.match(ghostty, /^selection-background = #[0-9A-F]{6}$/m)
+assert.match(ghostty, /^selection-foreground = #[0-9A-F]{6}$/m)
+assert.match(ghostty, /^cursor-color = #[0-9A-F]{6}$/m)
+assert(light(ui['terminal.foreground']) / light(p.selection) >= 4.5,
+  'Ghostty selection foreground against opaque selection background must meet 4.5:1')
 const pairs=[
   ['editor.foreground','editor.background'],
   ['editor.selectionForeground','editor.selectionBackground'],
@@ -76,7 +101,20 @@ for(const key of ansi) checkContrast(key,ui[key],'terminal.background')
 console.log(syntax.length,'syntax rules on three backgrounds and',ansi.length,'terminal colors passed')
 
 const outputs = {
-  'vscode/themes/knafeh-color-theme.json':json(theme)
+  'vscode/themes/knafeh-color-theme.json':json(theme),
+  'ghostty/knafeh':ghostty,
+  'windows-terminal/knafeh.json':json({
+    name: 'Knafeh',
+    foreground: ui['terminal.foreground'],
+    background: ui['terminal.background'],
+    cursorColor: ui['terminalCursor.foreground'],
+    selectionBackground: p.selection,
+    black: terminalAnsi[0], red: terminalAnsi[1], green: terminalAnsi[2], yellow: terminalAnsi[3],
+    blue: terminalAnsi[4], purple: terminalAnsi[5], cyan: terminalAnsi[6], white: terminalAnsi[7],
+    brightBlack: terminalAnsi[8], brightRed: terminalAnsi[9], brightGreen: terminalAnsi[10],
+    brightYellow: terminalAnsi[11], brightBlue: terminalAnsi[12], brightPurple: terminalAnsi[13],
+    brightCyan: terminalAnsi[14], brightWhite: terminalAnsi[15]
+  })
 }
 for(const [name,data] of Object.entries(outputs)){
   assert.equal(typeof data,'string')
@@ -91,7 +129,15 @@ for(const [name,data] of Object.entries(outputs)){
 if(process.argv.includes('--check')){
   const read = name => readFileSync(join(root,name))
   const manifest = JSON.parse(read('vscode/package.json'))
-  assert.equal(manifest.version, source.version)
+  const changelog = read('vscode/CHANGELOG.md').toString()
+  const release = changelog.match(/^## (\d+\.\d+\.\d+)$/m)
+  assert(release, 'VS Code changelog must start with a semantic version')
+  assert.equal(manifest.version, release[1])
+  const [themeMajor, themeMinor] = source.version.split('.').map(Number)
+  const [releaseMajor, releaseMinor, releasePatch] = release[1].split('.').map(Number)
+  assert.equal(releaseMajor, themeMajor, 'VS Code release major must match palette version')
+  assert.equal(releaseMinor, themeMinor, 'VS Code release minor must match palette version')
+  assert(releasePatch >= 0, 'VS Code patch version must be non-negative')
   assert.equal(manifest.displayName, source.name)
   assert.deepEqual(manifest.contributes.themes, [
     {label:source.name,uiTheme:'vs-dark',path:'./themes/knafeh-color-theme.json'}

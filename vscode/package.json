@@ -2,7 +2,7 @@
   "name": "knafeh",
   "displayName": "Knafeh",
   "description": "A warm dark theme for VS Code. Cream text on charcoal, cyan functions, peach types and pistachio strings.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "knafeh",
   "icon": "knafeh.png",
   "files": [
@@ -59,7 +59,7 @@
     "url": "https://github.com/far-ouq/knafeh.git",
     "directory": "vscode"
   },
-  "homepage": "https://github.com/far-ouq/knafeh#readme",
+  "homepage": "https://knafeh.dev/",
   "bugs": {
     "url": "https://github.com/far-ouq/knafeh/issues"
   }

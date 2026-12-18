@@ -1,0 +1,23 @@
+{
+  "name": "Knafeh",
+  "foreground": "#EFE7D5",
+  "background": "#262523",
+  "cursorColor": "#FFD27C",
+  "selectionBackground": "#5C4A31",
+  "black": "#958D80",
+  "red": "#FFA992",
+  "green": "#BBDC99",
+  "yellow": "#FFD27C",
+  "blue": "#ADBEFF",
+  "purple": "#CCB6D6",
+  "cyan": "#8BDFF0",
+  "white": "#EFE7D5",
+  "brightBlack": "#C7C0B1",
+  "brightRed": "#FFBFA8",
+  "brightGreen": "#D1F2AF",
+  "brightYellow": "#FFE892",
+  "brightBlue": "#C3D4FF",
+  "brightPurple": "#E2CCEC",
+  "brightCyan": "#A1F5FF",
+  "brightWhite": "#FFFDEB"
+}

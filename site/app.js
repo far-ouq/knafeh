@@ -1,0 +1,95 @@
+const messageElement = document.querySelector("#messages");
+const messages = messageElement ? JSON.parse(messageElement.textContent) : {};
+const translate = (key, values = {}) => {
+  let message = messages[key];
+  if (typeof message !== "string") throw new Error(`Missing localized message: ${key}`);
+  for (const [name, value] of Object.entries(values)) message = message.replaceAll(`{${name}}`, value);
+  return message;
+};
+
+const languageSelect = document.querySelector("#language");
+languageSelect?.addEventListener("change", () => {
+  const option = languageSelect.selectedOptions[0];
+  if (option?.dataset.href) location.href = option.dataset.href;
+});
+
+const swatches = [...document.querySelectorAll("[data-swatch]")];
+if (swatches.length) {
+  const appButtons = [...document.querySelectorAll("[data-app]")];
+  let currentApp = "vscode";
+
+  function colorHex(color) {
+    return { peach: "#FFA992", sky: "#8BDFF0", olive: "#BBDC99", cobalt: "#ADBEFF", wheat: "#FFD27C" }[color];
+  }
+  function appKey(app) {
+    return app === "windows-terminal" ? "windowsTerminal" : app;
+  }
+  function select(color) {
+    swatches.forEach((button) => {
+      const active = button.dataset.swatch === color;
+      button.classList.toggle("selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(`[data-preview="${currentApp}"] [data-hotspot]`).forEach((target) =>
+      target.classList.toggle("active", target.dataset.hotspot === color),
+    );
+    const terminalColorKey = color === "peach" ? "sumac" : color;
+    const note = currentApp === "vscode"
+      ? translate(`home.swatch.note.${color}`)
+      : translate("home.swatch.note.terminal", {
+        color: translate(`color.${terminalColorKey}`),
+        hex: document.documentElement.lang === "ar"
+          ? `\u2066${colorHex(color)}\u2069`
+          : colorHex(color),
+      });
+    document.querySelector(".swatch-note").textContent = note;
+  }
+  function activateApp(app, focus = false) {
+    currentApp = app;
+    appButtons.forEach((item) => {
+      const selected = item.dataset.app === app;
+      item.setAttribute("aria-pressed", String(selected));
+      if (selected && focus) item.focus();
+    });
+    document.querySelectorAll("[data-preview]").forEach((preview) => {
+      const active = preview.dataset.preview === app;
+      preview.hidden = !active;
+      preview.setAttribute("aria-hidden", String(!active));
+    });
+    document.querySelector("[data-app-name]").textContent = translate(`home.preview.appName.${appKey(app)}`);
+    document.querySelector(".actions .text-link").hidden = app !== "vscode";
+    const guideLinks = [...document.querySelectorAll(".terminal-guide-link")];
+    document.querySelector(".terminal-guide-links").hidden = app === "vscode";
+    guideLinks.forEach((link) => { link.hidden = !link.href.includes(`${app}/`); });
+    swatches.forEach((button) => {
+      const color = button.dataset.swatch;
+      const labelKey = app === "vscode" ? `home.swatch.${color}` : `color.${color === "peach" ? "sumac" : color}`;
+      button.querySelector("span").textContent = translate(labelKey);
+      button.querySelector("i").style.backgroundColor = app === "vscode" ? "" : colorHex(color);
+    });
+    const cta = document.querySelector("[data-main-cta]");
+    cta.href = app === "vscode" ? "./vscode/index.html" : `${app}/index.html`;
+    const ctaKey = app === "vscode" ? "home.hero.cta.vscode" : "home.hero.cta.terminal";
+    const product = app === "ghostty" ? "Ghostty" : "Windows Terminal";
+    cta.firstChild.textContent = translate(ctaKey, { app: product }) + " ";
+    select(document.querySelector(".swatch.selected")?.dataset.swatch || "peach");
+  }
+  swatches.forEach((button) => ["pointerenter", "focus", "click"].forEach((event) =>
+    button.addEventListener(event, () => select(button.dataset.swatch)),
+  ));
+  document.querySelectorAll("[data-hotspot]").forEach((target) => ["pointerenter", "focus", "click"].forEach((event) =>
+    target.addEventListener(event, () => select(target.dataset.hotspot)),
+  ));
+  appButtons.forEach((button, index) => {
+    button.addEventListener("click", () => activateApp(button.dataset.app));
+    button.addEventListener("keydown", (event) => {
+      const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      const backward = forward === "ArrowRight" ? "ArrowLeft" : "ArrowRight";
+      if (![forward, backward].includes(event.key)) return;
+      event.preventDefault();
+      const next = (index + (event.key === forward ? 1 : -1) + appButtons.length) % appButtons.length;
+      activateApp(appButtons[next].dataset.app, true);
+    });
+  });
+  activateApp("vscode");
+}

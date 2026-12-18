@@ -1,0 +1,5 @@
+{
+  "buildCommand": "sh site/build.sh",
+  "outputDirectory": "site/dist",
+  "trailingSlash": true
+}

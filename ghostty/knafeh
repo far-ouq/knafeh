@@ -1,0 +1,22 @@
+# Knafeh 1.0.0 — generated from the shared VS Code terminal palette.
+background = #262523
+foreground = #EFE7D5
+selection-background = #5C4A31
+selection-foreground = #EFE7D5
+cursor-color = #FFD27C
+palette = 0 = #958D80
+palette = 1 = #FFA992
+palette = 2 = #BBDC99
+palette = 3 = #FFD27C
+palette = 4 = #ADBEFF
+palette = 5 = #CCB6D6
+palette = 6 = #8BDFF0
+palette = 7 = #EFE7D5
+palette = 8 = #C7C0B1
+palette = 9 = #FFBFA8
+palette = 10 = #D1F2AF
+palette = 11 = #FFE892
+palette = 12 = #C3D4FF
+palette = 13 = #E2CCEC
+palette = 14 = #A1F5FF
+palette = 15 = #FFFDEB

@@ -6,9 +6,9 @@
 
 سمة **كنافة** الداكنة لمحرّر Visual Studio Code تستمدّ ألوانها الدافئة من قشرة الكنافة الذهبية وطبقة القشطة ورشّة الفستق.
 
-**[ثبّت كنافة من متجر VS Code](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [عاين السمة](https://farouq.io/knafeh/)
+**[ثبّت كنافة من متجر VS Code](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [عاين السمة](https://knafeh.dev/ar/)
 
-تغيّر كنافة الألوان فقط. لا تشغّل أي شيفرة ولا تجمع أي بيانات. [اطّلع على ملف تعريف الإضافة](https://github.com/far-ouq/knafeh/blob/v1.0.0/vscode/package.json)
+تغيّر كنافة الألوان فقط. لا تشغّل أي شيفرة ولا تجمع أي بيانات. [اطّلع على ملف تعريف الإضافة](https://github.com/far-ouq/knafeh/blob/v1.0.1/vscode/package.json)
 
 ![مثال بلغة TypeScript يجمع بين أسماء عربية وتعليقات عربية وشيفرة تُقرأ من اليسار إلى اليمين](../images/ar.png)
 

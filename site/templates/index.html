@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262523" />
+    <meta
+      name="description"
+      content="{{home.meta.description}}"
+    />
+    <meta property="og:title" content="{{home.meta.title}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="{{home.meta.description}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="https://knafeh.dev/assets/knafeh.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{home.meta.title}}" />
+    <meta name="twitter:description" content="{{home.meta.description}}" />
+    <meta name="twitter:image" content="https://knafeh.dev/assets/knafeh.png" />
+    <title>{{home.meta.title}}</title>
+    <link rel="canonical" href="{{canonical}}" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}metrics.js" defer></script>
+    {{messages}}
+    <script src="{{root}}app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="{{home.brand.aria}}"
+        ><img src="{{root}}assets/knafeh.png" alt="" /><span
+          >Knafeh <b lang="ar" dir="rtl">كنافة</b></span
+        ></a
+      >{{languageSwitcher}}<a class="quiet-link" href="#story">{{home.nav.story}} <span>↘</span></a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">{{home.hero.eyebrow}}</p>
+          <h1>{{home.hero.title}}</h1>
+          <p class="intro">
+            {{home.hero.intro}}
+          </p>
+          <div class="actions">
+            <a class="button primary" data-main-cta href="./vscode/index.html"
+              >{{home.hero.cta.vscode}} <span>↗</span></a
+            ><a
+              class="text-link"
+              href="https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh"
+              >{{home.hero.install}} <span>↗</span></a
+            >
+          </div>
+          <p class="micro">{{home.hero.micro}}</p>
+        </div>
+        <div class="preview-wrap">
+          <nav
+            class="app-switcher"
+            role="group"
+            aria-label="{{home.preview.compare}}"
+          >
+            <button type="button" data-app="vscode" aria-pressed="true">
+              VS Code
+            </button>
+            <button type="button" data-app="ghostty" aria-pressed="false">
+              Ghostty
+            </button>
+            <button
+              type="button"
+              data-app="windows-terminal"
+              aria-pressed="false"
+            >
+              Windows Terminal
+            </button>
+          </nav>
+          <figure class="real-preview">
+            <div class="shot" data-preview="vscode">
+              <img
+                src="{{root}}assets/typescript.png"
+                alt="{{home.preview.image.vscode}}"
+              />
+              <button
+                class="hotspot peach"
+                data-hotspot="peach"
+                aria-label="{{home.preview.hotspot.peach}}"
+              ></button>
+              <button
+                class="hotspot cyan"
+                data-hotspot="sky"
+                aria-label="{{home.preview.hotspot.sky}}"
+              ></button>
+              <button
+                class="hotspot green"
+                data-hotspot="olive"
+                aria-label="{{home.preview.hotspot.olive}}"
+              ></button>
+              <button
+                class="hotspot blue"
+                data-hotspot="cobalt"
+                aria-label="{{home.preview.hotspot.cobalt}}"
+              ></button>
+              <button
+                class="hotspot gold"
+                data-hotspot="wheat"
+                aria-label="{{home.preview.hotspot.wheat}}"
+              ></button>
+            </div>
+            <div
+              class="shot terminal-shot"
+              data-preview="ghostty"
+              aria-hidden="true"
+              hidden
+            >
+              <img
+                src="{{root}}assets/ghostty.png"
+                alt="{{home.preview.image.ghostty}}"
+              /><button
+                class="terminal-hotspot peach"
+                data-hotspot="peach"
+                aria-label="{{home.preview.hotspot.terminal.peach}}"
+              ></button>
+              <button
+                class="terminal-hotspot green"
+                data-hotspot="olive"
+                aria-label="{{home.preview.hotspot.terminal.olive}}"
+              ></button>
+              <button
+                class="terminal-hotspot gold"
+                data-hotspot="wheat"
+                aria-label="{{home.preview.hotspot.terminal.wheat}}"
+              ></button>
+              <button
+                class="terminal-hotspot blue"
+                data-hotspot="cobalt"
+                aria-label="{{home.preview.hotspot.terminal.cobalt}}"
+              ></button>
+              <button
+                class="terminal-hotspot cyan"
+                data-hotspot="sky"
+                aria-label="{{home.preview.hotspot.terminal.sky}}"
+              ></button>
+            </div>
+            <div
+              class="shot terminal-shot"
+              data-preview="windows-terminal"
+              aria-hidden="true"
+              hidden
+            >
+              <img
+                src="{{root}}assets/windows-terminal.png"
+                alt="{{home.preview.image.windowsTerminal}}"
+              /><button
+                class="terminal-hotspot peach"
+                data-hotspot="peach"
+                aria-label="{{home.preview.hotspot.terminal.peach}}"
+              ></button>
+              <button
+                class="terminal-hotspot green"
+                data-hotspot="olive"
+                aria-label="{{home.preview.hotspot.terminal.olive}}"
+              ></button>
+              <button
+                class="terminal-hotspot gold"
+                data-hotspot="wheat"
+                aria-label="{{home.preview.hotspot.terminal.wheat}}"
+              ></button>
+              <button
+                class="terminal-hotspot blue"
+                data-hotspot="cobalt"
+                aria-label="{{home.preview.hotspot.terminal.cobalt}}"
+              ></button>
+              <button
+                class="terminal-hotspot cyan"
+                data-hotspot="sky"
+                aria-label="{{home.preview.hotspot.terminal.sky}}"
+              ></button>
+            </div>
+            <figcaption class="preview-caption">
+              <span
+                ><i class="live-dot"></i>
+                <span data-app-name>{{home.preview.appName.vscode}}</span></span
+              ><span>{{home.preview.chooseColor}}</span>
+            </figcaption>
+          </figure>
+          <div
+            class="swatches"
+            role="group"
+            aria-label="{{home.swatches.label}}"
+          >
+            <button
+              class="swatch selected"
+              data-swatch="peach"
+              aria-pressed="true"
+            >
+              <i style="--sw: var(--peach)"></i
+              ><span>{{home.swatch.peach}}</span></button
+            ><button class="swatch" data-swatch="sky" aria-pressed="false">
+              <i style="--sw: var(--sky)"></i
+              ><span>{{home.swatch.sky}}</span></button
+            ><button class="swatch" data-swatch="olive" aria-pressed="false">
+              <i style="--sw: var(--olive)"></i
+              ><span>{{home.swatch.olive}}</span></button
+            ><button class="swatch" data-swatch="cobalt" aria-pressed="false">
+              <i style="--sw: var(--cobalt)"></i
+              ><span>{{home.swatch.cobalt}}</span></button
+            ><button class="swatch" data-swatch="wheat" aria-pressed="false">
+              <i style="--sw: var(--wheat)"></i><span>{{home.swatch.wheat}}</span>
+            </button>
+          </div>
+          <p class="swatch-note" aria-live="polite">
+            {{home.swatch.note.peach}}
+          </p>
+          <nav
+            class="terminal-guide-links"
+            aria-label="{{home.guides.label}}"
+          >
+            <a class="terminal-guide-link" href="ghostty/index.html"
+              >{{home.guides.ghostty}}</a
+            >
+            <a class="terminal-guide-link" href="windows-terminal/index.html"
+              >{{home.guides.windowsTerminal}}</a
+            >
+          </nav>
+        </div>
+      </section>
+      <section class="story" id="story">
+        <div>
+          <p class="eyebrow">{{home.story.eyebrow}}</p>
+          <h2>{{home.story.title}}</h2>
+        </div>
+        <div class="story-copy">
+          <p>
+            {{home.story.p1}}
+          </p>
+          <p>
+            {{home.story.p2}}
+          </p>
+          <a
+            class="support-link"
+            href="https://www.palestinercs.org/en/donation"
+            target="_blank"
+            rel="noopener"
+            >{{support.link}}
+            <span>↗</span></a
+          >
+        </div>
+      </section>
+      <section class="closing">
+        <div>
+          <p class="eyebrow">{{home.closing.eyebrow}}</p>
+          <h2>{{home.closing.title}}</h2>
+        </div>
+        <div>
+          <a class="button primary" href="./vscode/index.html"
+            >{{home.closing.cta}} <span>↗</span></a
+          >
+          <p class="micro">
+            {{home.closing.micro}}
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>{{footer.copyright}}</span
+      ><a href="https://github.com/far-ouq/knafeh">{{footer.github}} ↗</a
+      ><span>{{footer.terms}}</span>
+    </footer>
+  </body>
+</html>

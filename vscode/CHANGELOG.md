@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Update project links for the Knafeh website launch.
+
 ## 1.0.0
 
 - One dark color theme, Knafeh, based on the Clear palette.
