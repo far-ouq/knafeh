@@ -1,0 +1,111 @@
+name: VS Code Marketplace
+run-name: Marketplace · ${{ inputs.operation }} · ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Only publish uploads to the Marketplace
+        type: choice
+        options: [package, check-access, publish]
+        default: package
+        required: true
+      version:
+        description: Exact version in vscode/package.json (without v)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knafeh-marketplace
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'far-ouq/knafeh' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check theme, contrast, links and release identity
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          node build.mjs --check
+          node -e '
+            const pkg = require("./vscode/package.json");
+            if (pkg.publisher !== "knafeh" || pkg.name !== "knafeh" || pkg.version !== process.env.VERSION)
+              throw new Error("Expected knafeh.knafeh at the requested version");
+          '
+      - run: npm ci --prefix .github/marketplace --ignore-scripts
+      - name: Package and inspect the VSIX
+        id: build
+        working-directory: vscode
+        run: |
+          ../.github/marketplace/node_modules/.bin/vsce package --no-dependencies \
+            --baseImagesUrl "https://raw.githubusercontent.com/far-ouq/knafeh/$GITHUB_SHA/vscode/" \
+            --baseContentUrl "https://github.com/far-ouq/knafeh/blob/$GITHUB_SHA/vscode/" \
+            --out ../knafeh.vsix
+          python3 ../.github/marketplace/check.py ../knafeh.vsix "$GITHUB_SHA"
+          digest=$(sha256sum ../knafeh.vsix | cut -d' ' -f1)
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+          echo "VSIX SHA-256: $digest" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: knafeh-${{ inputs.version }}-${{ github.run_attempt }}
+          path: knafeh.vsix
+          if-no-files-found: error
+
+  marketplace:
+    needs: package
+    if: inputs.operation == 'check-access' || inputs.operation == 'publish'
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/marketplace
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix .github/marketplace --ignore-scripts
+      - name: Test Marketplace authentication without publishing
+        if: inputs.operation == 'check-access'
+        working-directory: .github/marketplace
+        run: |
+          node -e '
+            const { getOIDCCredential } = require("@vscode/vsce/out/oidc");
+            getOIDCCredential("knafeh").then(
+              () => console.log("Marketplace accepted the knafeh publisher identity."),
+              () => { console.error("Trusted Publishing failed. Check the publisher policy."); process.exitCode = 1; }
+            );
+          '
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.operation == 'publish'
+        with:
+          name: knafeh-${{ inputs.version }}-${{ github.run_attempt }}
+          path: release
+      - name: Publish only the reviewed VSIX
+        if: inputs.operation == 'publish'
+        env:
+          EXPECTED_SHA256: ${{ needs.package.outputs.sha256 }}
+        run: |
+          echo "$EXPECTED_SHA256  release/knafeh.vsix" | sha256sum --check
+          .github/marketplace/node_modules/.bin/vsce publish --oidc --packagePath release/knafeh.vsix

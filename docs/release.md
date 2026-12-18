@@ -23,3 +23,17 @@ vsce package --no-dependencies \
 Inspect the packaged README. Check the eight language links and compare the four public images with their local files. Install the resulting VSIX in a clean profile and select **Knafeh**. Check the editor, selection, diff and terminal against the [visual review](visual-review.md).
 
 Publish the tested VSIX, not a new build. The extension includes one theme, its icon, documentation and license notice. The [reference palettes](../reference/) stay in the source repository.
+
+## Publish to the VS Code Marketplace
+
+Run [VS Code Marketplace](https://github.com/far-ouq/knafeh/actions/workflows/publish.yml) manually on `main`. Enter the version in `vscode/package.json` without a leading `v`. Pushes, tags and pull requests do not publish.
+
+- **package** checks the theme, builds a VSIX and uploads it to the workflow run for inspection. This default needs no publishing credentials.
+- **check-access** also requests approval for a Marketplace token exchange. It discards the credential without publishing.
+- **publish** pauses after packaging. Before approving the `marketplace` job, check the commit, version and VSIX from that run. The job checks the SHA-256 from the build and publishes those same bytes to `knafeh.knafeh`. To retry, rerun all jobs so the artifact matches the new attempt.
+
+After publishing, check the [listing](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh) and compare the downloaded VSIX with the hash in the job summary. A GitHub release and a website deployment are separate operations.
+
+The [Marketplace Trusted Publishing policy](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing) must match owner `far-ouq`, repository `knafeh`, workflow `publish.yml` and environment `marketplace`. The GitHub environment limits deployments to the `main` branch and requires owner approval. No publisher token is stored.
+
+Publishing tools are locked in `.github/marketplace/`, outside the extension. The minimatch override keeps vsce 4.1.1 off the affected 10.x release. When upgrading vsce, check whether the override is still needed and rerun **check-access** because it uses vsce's internal OIDC helper.
