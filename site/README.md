@@ -20,7 +20,7 @@ Serve the generated files locally:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site/dist
 ```
 
-The English guides are `/vscode/index.html`, `/ghostty/index.html` and `/windows-terminal/index.html`. Localized guides use the same paths below their locale directory. The site has no runtime locale fetch. The build leaves existing output files in place.
+The English guides are `/vscode/`, `/ghostty/` and `/windows-terminal/`. Localized guides use the same paths below their locale directory. The build writes `robots.txt` and a `sitemap.xml` with all 36 canonical URLs. The site has no runtime locale fetch. The build leaves existing output files in place.
 
 ## Synthetic measurement check
 

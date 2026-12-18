@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+from xml.etree import ElementTree as ET
 
 
 SITE = Path(__file__).resolve().parent
@@ -95,7 +96,7 @@ def language_switcher(catalog, locale, page):
     for language in LOCALES:
         target = Path(".") if language == "en" else Path(language)
         current = (Path(".") if locale == "en" else Path(locale)) / Path(page).parent
-        href = os.path.relpath(target / page, current).replace(os.sep, "/")
+        href = os.path.relpath(target / Path(page).parent, current).replace(os.sep, "/") + "/"
         selected = ' selected="selected"' if language == locale else ""
         options.append(
             f'<option lang="{escape(language, quote=True)}" dir="auto" '
@@ -122,7 +123,7 @@ def render(template, locale, page, catalogs):
         messages = {
             key: value
             for key, value in catalog.items()
-            if key.startswith(("home.", "color."))
+            if key.startswith(("home.swatch.", "home.preview.appName.", "home.hero.cta.", "color."))
         }
         payload = json.dumps(messages, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
@@ -166,6 +167,20 @@ def render(template, locale, page, catalogs):
     return rendered
 
 
+def write_crawl_files(output):
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for locale in LOCALES:
+        for page in PAGES:
+            url = ET.SubElement(sitemap, "url")
+            ET.SubElement(url, "loc").text = canonical_url(locale, page)
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    (output / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: https://knafeh.dev/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+
 def build():
     locale_dir = Path(os.environ.get("KNAFEH_LOCALES_DIR", SITE / "locales"))
     catalogs = load_catalogs(locale_dir)
@@ -181,6 +196,7 @@ def build():
             expected_links = alternate_links(page).splitlines()
             if any(rendered.count(link.strip()) != 1 for link in expected_links):
                 raise SystemExit(f"{locale}/{page}: missing or duplicate alternate-language links")
+    write_crawl_files(output)
     for filename in ("styles.css", "app.js", "metrics.js"):
         shutil.copy2(SITE / filename, output / filename)
     for filename, source_path in ASSETS.items():

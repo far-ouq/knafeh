@@ -228,7 +228,7 @@ browserTest("opt-in local demo emits aggregate-only events and blocked measureme
     await flow.getByRole("link", { name: /Explore the VS Code theme/ }).click();
     await flow.waitForURL("**/vscode/**");
     await flow.getByRole("link", { name: /Back to palette/ }).click();
-    await flow.waitForURL(`${base}/index.html`);
+    await flow.waitForURL(`${base}/`);
     assert.deepEqual(await flow.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage)]), [[], []]);
     await flowContext.close();
 });
@@ -305,7 +305,7 @@ browserTest("terminal comparison and guides expose released themes", async (brow
       const expected = readFileSync(app === "ghostty" ? "ghostty/knafeh" : "windows-terminal/knafeh.json");
       const received = readFileSync(await download.path());
       assert.deepEqual(received, expected, `${app} download bytes match native candidate`);
-      assert.equal(await guide.locator('a.brand[href="../index.html"]').count(), 1);
+      assert.equal(await guide.locator('a.brand[href="../"]').count(), 1);
       assert.equal(await guide.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${app} guide fits viewport`);
       await guide.close();
     }

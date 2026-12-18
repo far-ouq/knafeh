@@ -15,6 +15,37 @@ const locales = ["en", "ar", "uk", "zh-CN", "es", "pt-BR", "ja", "fr", "tr"];
 const apps = ["home", "vscode", "ghostty", "windows-terminal"];
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 
+test("sitemap, canonicals and language alternates cover all public routes", async () => {
+  const origin = "https://knafeh.dev";
+  const robots = await readFile(join(root, "robots.txt"), "utf8");
+  assert.ok(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
+  assert.doesNotMatch(robots, /^Disallow:\s*\//mi);
+  const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expected = locales.flatMap((lang) => apps.map((app) => origin + routeFor(lang, app)));
+  assert.deepEqual(urls.sort(), expected.sort());
+
+  for (const lang of locales) {
+    for (const app of apps) {
+      const route = routeFor(lang, app);
+      const html = await readFile(join(root, route, "index.html"), "utf8");
+      assert.ok(html.includes(`rel="canonical" href="${origin}${route}"`), route);
+      for (const alternate of [...locales, "x-default"]) {
+        const href = origin + routeFor(alternate === "x-default" ? "en" : alternate, app);
+        assert.ok(html.includes(`hreflang="${alternate}" href="${href}"`), route);
+      }
+      assert.doesNotMatch(html, /href="[^"]*index\.html"/);
+      if (app === "home") {
+        const story = html.split('id="story">')[1].split("</section>")[0];
+        assert.match(story, /Nablus|نابلس|Наблус|纳布卢斯|ナブルス|Naplouse/);
+        for (const name of ["VS Code", "Ghostty", "Windows Terminal"]) {
+          assert.ok(html.match(/<title>(.*?)<\/title>/)[1].includes(name), lang);
+        }
+      }
+    }
+  }
+});
+
 test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
   await access(root, constants.R_OK);
   const port = await freePort();
@@ -257,7 +288,7 @@ test("homepage previews switch by keyboard and touch with matching color labels"
         assert.deepEqual(swatchRgb, expectedRgb, `${locale} swatch matches palette color ${id}`);
         assert.equal(await page.locator(`[data-preview="windows-terminal"] [data-hotspot="${id}"]`).evaluate((el) => el.classList.contains("active")), true, `${locale} highlights ${id} in the active preview`);
       }
-      const expectedGuide = new URL("windows-terminal/index.html", page.url()).pathname;
+      const expectedGuide = new URL("windows-terminal/", page.url()).pathname;
       assert.equal(await page.locator(".terminal-guide-link:visible").count(), 1, `${locale} shows one guide link for the selected app`);
       assert.equal(new URL(await page.locator(".terminal-guide-link:visible").getAttribute("href"), page.url()).pathname, expectedGuide, `${locale} guide link targets Windows Terminal`);
       assert.deepEqual(errors, [], `${locale} has no uncaught browser errors`);

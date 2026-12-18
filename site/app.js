@@ -68,10 +68,10 @@ if (swatches.length) {
       button.querySelector("i").style.backgroundColor = app === "vscode" ? "" : colorHex(color);
     });
     const cta = document.querySelector("[data-main-cta]");
-    cta.href = app === "vscode" ? "./vscode/index.html" : `${app}/index.html`;
+    cta.href = app === "vscode" ? "./vscode/" : `${app}/`;
     const ctaKey = app === "vscode" ? "home.hero.cta.vscode" : "home.hero.cta.terminal";
     const product = app === "ghostty" ? "Ghostty" : "Windows Terminal";
-    cta.firstChild.textContent = translate(ctaKey, { app: product }) + " ";
+    cta.textContent = translate(ctaKey, { app: product });
     select(document.querySelector(".swatch.selected")?.dataset.swatch || "peach");
   }
   swatches.forEach((button) => ["pointerenter", "focus", "click"].forEach((event) =>
