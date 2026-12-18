@@ -252,41 +252,55 @@ browserTest("terminal comparison and guides expose released themes", async (brow
   await page.getByRole("button", { name: "VS Code" }).focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(await page.getByRole("button", { name: "Ghostty" }).getAttribute("aria-pressed"), "true", "arrow keys switch applications");
-  for (const [app, points] of [["ghostty", { rose:[263,248], olive:[341,248], wheat:[420,248], cobalt:[499,248], sky:[678,248] }], ["windows-terminal", { rose:[179,170], olive:[231,170], wheat:[286,170], cobalt:[339,170], sky:[448,170] }]]) {
-    await page.getByRole("button", { name: new RegExp(appNames[app], "i") }).click();
-    const mapping = await page.locator(`[data-preview="${app}"]`).evaluate((wrapper) => {
-      const img = wrapper.querySelector("img"), image = img.getBoundingClientRect();
-      return Object.fromEntries([...wrapper.querySelectorAll("[data-hotspot]")].map((spot) => {
-        const rect = spot.getBoundingClientRect();
-        return [spot.dataset.hotspot, [Math.round((rect.left + rect.width/2 - image.left) * img.naturalWidth / image.width), Math.round((rect.top + rect.height/2 - image.top) * img.naturalWidth / image.width)]];
-      }));
-    });
-    const ansi = { rose: "red", sky: "cyan", olive: "green", cobalt: "blue", wheat: "yellow" };
-    const terminal = app === "ghostty"
-      ? Object.fromEntries([...readFileSync("ghostty/knafeh", "utf8").matchAll(/palette = (\d+) = (#[0-9A-F]{6})/g)].map(([, n, hex]) => [Number(n), hex]))
-      : JSON.parse(readFileSync("windows-terminal/knafeh.json", "utf8"));
-    const terminalColors = app === "ghostty"
-      ? { red: terminal[1], green: terminal[2], yellow: terminal[3], blue: terminal[4], cyan: terminal[6] }
-      : terminal;
-    const centerPixels = await page.locator(`[data-preview="${app}"]`).evaluate(async (wrapper, points) => {
-      const img = wrapper.querySelector("img"); await img.decode();
-      const canvas = document.createElement("canvas"); canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true }); ctx.drawImage(img, 0, 0);
-      return Object.fromEntries([...wrapper.querySelectorAll("[data-hotspot]")].map((spot) => {
-        const [x, y] = points[spot.dataset.hotspot];
-        return [spot.dataset.hotspot, [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3)];
-      }));
-    }, mapping);
-    for (const [color, key] of Object.entries(ansi)) {
-      const expected = terminalColors[key].match(/[0-9A-F]{2}/gi).map((part) => parseInt(part, 16));
-      assert.deepEqual(centerPixels[color], expected, `${app} ${color} hotspot center matches screenshot and ANSI ${key}`);
-      assert.equal(await page.locator(`[data-swatch="${color}"] i`).evaluate((el) => getComputedStyle(el).backgroundColor), `rgb(${expected.join(", ")})`);
-    }
-    for (const [color, point] of Object.entries(points)) {
-      assert.ok(Math.abs(mapping[color][0]-point[0]) <= 3 && Math.abs(mapping[color][1]-point[1]) <= 3, `${app} ${color} hotspot maps to ${mapping[color]}, expected native screenshot pixel ${point}`);
-      await page.locator(`[data-preview="${app}"] [data-hotspot="${color}"]`).tap();
-      assert.equal(await page.locator(`[data-swatch="${color}"]`).getAttribute("aria-pressed"), "true");
-      assert.ok((await page.locator(".swatch-note").innerText()).length > 0);
+  // Normal ANSI row, in native image pixels. The brighter row below is a different color.
+  const blocks = {
+    ghostty: { x: 237, y: 243, width: 52, height: 28, pitch: 78 },
+    "windows-terminal": { x: 160, y: 163, width: 36, height: 19, pitch: 54 },
+  };
+  const colors = { rose: [1, "red"], olive: [2, "green"], wheat: [3, "yellow"], cobalt: [4, "blue"], sky: [6, "cyan"] };
+  const ghostty = Object.fromEntries([...readFileSync("ghostty/knafeh", "utf8").matchAll(/palette = (\d+) = (#[0-9A-F]{6})/g)].map(([, n, hex]) => [n, hex]));
+  const windows = JSON.parse(readFileSync("windows-terminal/knafeh.json", "utf8"));
+  for (const [app, block] of Object.entries(blocks)) {
+    await page.locator(`[data-app="${app}"]`).click();
+    const preview = page.locator(`[data-preview="${app}"]`);
+    for (const [color, [index, key]] of Object.entries(colors)) {
+      const hex = app === "ghostty" ? ghostty[index] : windows[key];
+      const rgb = hex.match(/[0-9A-F]{2}/gi).map((part) => parseInt(part, 16));
+      const swatch = page.locator(`[data-swatch="${color}"]`);
+      const spot = preview.locator(`[data-hotspot="${color}"]`);
+      const left = block.x + (index - 1) * block.pitch;
+      const bounds = [left, block.y, left + block.width, block.y + block.height];
+      const pixelsMatch = await preview.locator("img").evaluate(async (img, { bounds, rgb }) => {
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const [x, y, right, bottom] = bounds;
+        const pixels = ctx.getImageData(x, y, right - x, bottom - y).data;
+        return pixels.every((value, i) => i % 4 === 3 || value === rgb[i % 4]);
+      }, { bounds, rgb });
+      assert.ok(pixelsMatch, `${app} ${color} block matches ANSI ${key}`);
+      assert.equal(await swatch.locator("i").evaluate((el) => getComputedStyle(el).backgroundColor), `rgb(${rgb.join(", ")})`);
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        if (width === 390) await spot.tap();
+        else await swatch.click();
+        assert.equal(await swatch.getAttribute("aria-pressed"), "true");
+        assert.ok((await page.locator(".swatch-note").innerText()).includes(hex));
+        assert.ok(await spot.evaluate((el) => el.classList.contains("active") && getComputedStyle(el).boxShadow !== "none"),
+          `${app} ${color} has a visible highlight`);
+        const edges = await spot.evaluate((marker) => {
+          const img = marker.parentElement.querySelector("img");
+          const image = img.getBoundingClientRect(), rect = marker.getBoundingClientRect();
+          const x = (value) => (value - image.left) * img.naturalWidth / image.width;
+          const y = (value) => (value - image.top) * img.naturalHeight / image.height;
+          return [x(rect.left), y(rect.top), x(rect.right), y(rect.bottom)];
+        });
+        assert.ok(edges.every((edge, i) => Math.abs(edge - bounds[i]) < 1),
+          `${app} ${color} at ${width}px: highlight ${edges} must frame ${bounds}`);
+      }
     }
   }
   for (const [app, label, filename] of [["ghostty", "Ghostty", "knafeh"], ["windows-terminal", "Windows Terminal", "knafeh.json"]]) {
