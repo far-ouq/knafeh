@@ -134,5 +134,18 @@
   "color.ember": "Rouge braise",
   "ghostty.install.permanent.title": "Installation permanente",
   "ghostty.install.permanent.body": "Enregistre le thème sous <code>Knafeh</code> dans <code>$XDG_CONFIG_HOME/ghostty/themes</code> (par défaut : <code>~/.config/ghostty/themes</code>). Si ce fichier existe déjà, sauvegarde-le d’abord. Ajoute <code>theme = Knafeh</code> à la configuration Ghostty et conserve une copie de la configuration et du thème précédent.",
-  "ghostty.install.permanent.rollback": "Mets à jour le fichier du thème dans ce dossier, puis appuie sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> pour recharger. Pour revenir en arrière, restaure la configuration sauvegardée ou l’ancienne valeur de <code>theme</code> ; supprime le fichier Knafeh uniquement si aucune configuration ne l’utilise."
+  "ghostty.install.permanent.rollback": "Mets à jour le fichier du thème dans ce dossier, puis appuie sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> pour recharger. Pour revenir en arrière, restaure la configuration sauvegardée ou l’ancienne valeur de <code>theme</code> ; supprime le fichier Knafeh uniquement si aucune configuration ne l’utilise.",
+  "prompt.heading": "Invites de commande",
+  "prompt.summary": "Choisissez une invite pour afficher le dossier actuel, la branche Git et le résultat de la dernière commande. Aucune police spéciale n’est nécessaire.",
+  "prompt.title": "Knafeh pour {app}",
+  "prompt.description": "Essayez l’invite de commande Knafeh pour {app} dans Bash ou PowerShell. Une invite sombre et chaleureuse avec l’état Git, la durée de commande et son code de sortie.",
+  "prompt.download": "Télécharger pour {app}",
+  "prompt.alt": "Invite {app} affichant le dossier, la branche Git, le marqueur de modification, la durée et exit 1.",
+  "prompt.try": "Essayez dans un nouveau shell",
+  "prompt.instructions": "Installez {app}, puis ouvrez un nouveau shell dans le dossier contenant le fichier téléchargé. Exécutez uniquement les commandes correspondant à votre shell.",
+  "prompt.restore": "Fermez ce shell pour retrouver votre invite habituelle. Ces commandes ne modifient pas votre profil.",
+  "prompt.requirement": "Installer {app}",
+  "prompt.colors": "Cette invite modifie uniquement le texte de l’invite, pas l’arrière-plan du terminal. Utilisez un fond sombre.",
+  "prompt.oh-my-posh": "Un <code>*</code> à côté de la branche Git signale des changements. Si une commande échoue, son code de sortie apparaît à la ligne suivante.",
+  "prompt.starship": "À côté de la branche Git, <code>*</code> signale les fichiers modifiés, <code>+</code> les fichiers indexés et <code>?</code> les fichiers non suivis. En cas d’échec, le code de sortie apparaît."
 }

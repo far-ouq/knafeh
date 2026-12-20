@@ -1,0 +1,55 @@
+# Copy this file to ~/.config/starship.toml, or set STARSHIP_CONFIG to its path.
+add_newline = false
+command_timeout = 500
+palette = 'knafeh'
+format = '$directory$git_branch$git_status$cmd_duration$line_break$status$character'
+
+[palettes.knafeh]
+pistachio = '#BBDC99'
+amber = '#FFB859'
+gold = '#FFD27C'
+time = '#C7C0B1'
+ember = '#FFA992'
+
+[directory]
+style = 'bold gold'
+read_only = ' [ro]'
+read_only_style = 'ember'
+truncation_length = 1
+truncation_symbol = ''
+truncate_to_repo = true
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+[git_branch]
+style = 'pistachio'
+format = '[on $branch]($style) '
+truncation_length = 18
+truncation_symbol = '...'
+
+[git_status]
+style = 'amber'
+format = '([$all_status]($style) )'
+modified = '*'
+staged = '+'
+untracked = '?'
+deleted = '-'
+conflicted = '!'
+renamed = 'r'
+stashed = ''
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+format = '[took $duration]($style) '
+style = 'time'
+
+[status]
+disabled = false
+format = '[exit $status]($style) '
+style = 'ember'
+success_symbol = ''
+
+[character]
+success_symbol = '[>](bold pistachio)'
+error_symbol = '[>](bold ember)'
+vimcmd_symbol = '[<](bold pistachio)'

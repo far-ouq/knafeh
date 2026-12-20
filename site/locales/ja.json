@@ -134,5 +134,18 @@
   "windowsTerminal.support.body": "Knafeh の名前と色は كنافة、パレスチナの菓子に由来します。ターミナルパレットは Knafeh contributors が制作しました。",
   "ghostty.install.permanent.title": "通常インストール",
   "ghostty.install.permanent.body": "テーマを <code>$XDG_CONFIG_HOME/ghostty/themes</code>（既定値: <code>~/.config/ghostty/themes</code>）に <code>Knafeh</code> として保存します。同名ファイルがあれば先にバックアップしてください。Ghostty の設定に <code>theme = Knafeh</code> を追加し、設定と以前のテーマ値も保存しておきます。",
-  "ghostty.install.permanent.rollback": "このフォルダーのテーマファイルを更新し、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> で再読み込みします。元に戻すには保存した設定または以前の <code>theme</code> 値を復元します。Knafeh ファイルはどの設定からも使われていない場合だけ削除してください。"
+  "ghostty.install.permanent.rollback": "このフォルダーのテーマファイルを更新し、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> で再読み込みします。元に戻すには保存した設定または以前の <code>theme</code> 値を復元します。Knafeh ファイルはどの設定からも使われていない場合だけ削除してください。",
+  "prompt.heading": "シェルプロンプト",
+  "prompt.summary": "現在のフォルダー、Git ブランチ、直前のコマンド結果を表示するプロンプトを選べます。特別なフォントは不要です。",
+  "prompt.title": "{app} 向け Knafeh",
+  "prompt.description": "Bash または PowerShell で使える、{app} 向け Knafeh シェルプロンプトです。Git の状態、コマンドの所要時間、終了コードを暖かみのある暗色で表示します。",
+  "prompt.download": "{app} 用をダウンロード",
+  "prompt.alt": "フォルダー、Git ブランチ、変更マーカー、経過時間、exit 1 を表示する {app} プロンプト。",
+  "prompt.try": "新しいシェルで試す",
+  "prompt.instructions": "{app} をインストールし、ダウンロードしたファイルがあるフォルダーで新しいシェルを開きます。お使いのシェルに合うコマンドだけ実行してください。",
+  "prompt.restore": "このシェルを閉じると通常のプロンプトに戻ります。プロファイルは変更しません。",
+  "prompt.requirement": "{app} をインストール",
+  "prompt.colors": "このプロンプトが変更するのは文字表示だけです。ターミナルの背景は変わりません。暗い背景でお使いください。",
+  "prompt.oh-my-posh": "Git ブランチの横にある <code>*</code> は変更があることを示します。コマンドが失敗すると、次の行に終了コードが表示されます。",
+  "prompt.starship": "Git ブランチの横に、変更済みのファイルは <code>*</code>、ステージ済みは <code>+</code>、未追跡は <code>?</code> で表示されます。コマンドが失敗すると終了コードが表示されます。"
 }

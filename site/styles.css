@@ -785,3 +785,30 @@ pre {
   .hero .actions { margin-top: 16px; gap: 6px 16px; }
   .hero .button { padding-inline: 14px; }
 }
+
+.prompt-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6em;
+  margin-inline-end: 1.5rem;
+  color: var(--wheat);
+}
+.prompt-guide .screenshot { max-width: 482px; margin: 2rem 0 4rem; }
+.prompt-guide .install article { padding: 0; }
+.prompt-guide .install pre { white-space: pre-wrap; }
+.prompt-guide .install p { color: var(--body); line-height: 1.65; }
+.prompt-guide .install > div { min-width: 0; }
+.prompt-guide .install h3 { text-align: start; }
+@media (min-width: 960px) {
+  .prompt-guide {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .prompt-guide .guide-hero h1 { font-size: clamp(3rem, 5.5vw, 5rem); }
+  .prompt-guide .screenshot { margin: 0; }
+  .prompt-guide .install, .prompt-guide .guide-support { grid-column: 1 / -1; }
+}

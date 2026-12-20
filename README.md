@@ -2,11 +2,11 @@
 
 **English** &ensp; [العربية](vscode/docs/ar.md) &ensp; [Українська](vscode/docs/uk.md) &ensp; [简体中文](vscode/docs/zh-CN.md) &ensp; [Español](vscode/docs/es.md) &ensp; [Português (Brasil)](vscode/docs/pt-BR.md) &ensp; [日本語](vscode/docs/ja.md) &ensp; [Français](vscode/docs/fr.md) &ensp; [Türkçe](vscode/docs/tr.md)
 
-**Knafeh** is a warm dark theme for Visual Studio Code, Ghostty and Windows Terminal. Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios. The palette is also inspired by Palestinian heritage.
+**Knafeh** is a warm dark theme for Visual Studio Code, Ghostty and Windows Terminal, with matching shell prompts for [Oh My Posh](https://knafeh.dev/oh-my-posh/) and [Starship](https://knafeh.dev/starship/). Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios. The palette is also inspired by Palestinian heritage.
 
 **[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Explore Knafeh](https://knafeh.dev/)
 
-Knafeh changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
+The VS Code extension changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
 ![TypeScript in Knafeh: a function that cuts a tray into alternating pistachio and rose slices.](vscode/images/typescript.png)
 
@@ -23,6 +23,17 @@ In VS Code, open the Command Palette, run **Preferences: Color Theme** and selec
 Knafeh is also available for [Ghostty](ghostty/README.md) and [Windows Terminal](windows-terminal/README.md). Each guide includes installation instructions and a preview.
 
 For offline installation, download the `.vsix` from the [latest GitHub release](https://github.com/far-ouq/knafeh/releases/latest), then run **Extensions: Install from VSIX...** and select the file.
+
+## Shell prompts
+
+Choose one prompt for Bash or PowerShell. Both show the current folder, Git branch and how long slower commands took. If a command fails, its exit code appears beside the next prompt. Neither requires a special font or changes your terminal background.
+
+| Prompt | Git changes | Download |
+| --- | --- | --- |
+| [Oh My Posh](oh-my-posh/README.md) | One `*` for any change | [knafeh.omp.json](https://knafeh.dev/assets/knafeh.omp.json) |
+| [Starship](starship/README.md) | `*` modified, `+` staged, `?` untracked | [knafeh.toml](https://knafeh.dev/assets/knafeh.toml) |
+
+Try either prompt in a new shell. Close it to return to your usual setup without editing your profile.
 
 If you wish, [support the Palestine Red Crescent Society](https://www.palestinercs.org/en) and its humanitarian work.
 

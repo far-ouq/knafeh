@@ -134,5 +134,18 @@
   "color.ember": "Ember",
   "ghostty.install.permanent.title": "Permanent install",
   "ghostty.install.permanent.body": "Save the theme as <code>Knafeh</code> in <code>$XDG_CONFIG_HOME/ghostty/themes</code> (default: <code>~/.config/ghostty/themes</code>). If that file already exists, back it up first. Add <code>theme = Knafeh</code> to your Ghostty config, preserving a copy of the config and its previous theme setting.",
-  "ghostty.install.permanent.rollback": "Update the theme file in that folder, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> to reload. To restore, put back your saved config or previous <code>theme</code> value; remove the Knafeh file only if no config uses it."
+  "ghostty.install.permanent.rollback": "Update the theme file in that folder, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> to reload. To restore, put back your saved config or previous <code>theme</code> value; remove the Knafeh file only if no config uses it.",
+  "prompt.heading": "Shell prompts",
+  "prompt.summary": "Choose one prompt to show the current folder, Git branch and the result of your last command. No special font required.",
+  "prompt.title": "Knafeh for {app}",
+  "prompt.description": "Try a Knafeh shell prompt for {app} in Bash or PowerShell. A warm dark terminal prompt with Git status, command duration and exit status.",
+  "prompt.download": "Download for {app}",
+  "prompt.alt": "{app} prompt showing the folder, Git branch, changed file marker, elapsed time and exit 1.",
+  "prompt.try": "Try it in a new shell",
+  "prompt.instructions": "Install {app}, then open a fresh shell in the folder containing the downloaded file. Run only the commands for your shell.",
+  "prompt.restore": "Close this shell to restore your usual prompt. These commands do not edit your profile.",
+  "prompt.requirement": "Install {app}",
+  "prompt.colors": "This prompt changes only the prompt text, not your terminal background. Use a dark background.",
+  "prompt.oh-my-posh": "One <code>*</code> beside the Git branch tells you there are changes. If a command fails, the next line shows its exit code.",
+  "prompt.starship": "Read Git changes beside the branch: <code>*</code> for modified files, <code>+</code> for staged files and <code>?</code> for untracked files. Failed commands show their exit code."
 }

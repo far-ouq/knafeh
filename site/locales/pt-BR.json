@@ -134,5 +134,18 @@
   "color.ember": "Vermelho brasa",
   "ghostty.install.permanent.title": "Instalação permanente",
   "ghostty.install.permanent.body": "Salve o tema como <code>Knafeh</code> em <code>$XDG_CONFIG_HOME/ghostty/themes</code> (padrão: <code>~/.config/ghostty/themes</code>). Se o arquivo já existir, faça uma cópia antes. Adicione <code>theme = Knafeh</code> à configuração do Ghostty e guarde uma cópia da configuração e do tema anterior.",
-  "ghostty.install.permanent.rollback": "Atualize o arquivo do tema nessa pasta e pressione <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> para recarregar. Para reverter, restaure a configuração salva ou o valor anterior de <code>theme</code>; remova o arquivo Knafeh somente se nenhuma configuração o usar."
+  "ghostty.install.permanent.rollback": "Atualize o arquivo do tema nessa pasta e pressione <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> para recarregar. Para reverter, restaure a configuração salva ou o valor anterior de <code>theme</code>; remova o arquivo Knafeh somente se nenhuma configuração o usar.",
+  "prompt.heading": "Prompts de terminal",
+  "prompt.summary": "Escolha um prompt para mostrar a pasta atual, a ramificação Git e o resultado do último comando. Não é necessária uma fonte especial.",
+  "prompt.title": "Knafeh para {app}",
+  "prompt.description": "Experimente o prompt de terminal Knafeh para {app} no Bash ou PowerShell. Um prompt escuro e acolhedor com estado do Git, duração do comando e código de saída.",
+  "prompt.download": "Baixar para {app}",
+  "prompt.alt": "Prompt do {app} mostrando a pasta, a ramificação Git, o indicador de alterações, o tempo decorrido e exit 1.",
+  "prompt.try": "Experimente em um novo shell",
+  "prompt.instructions": "Instale {app} e abra uma nova sessão na pasta que contém o arquivo baixado. Execute apenas os comandos do seu shell.",
+  "prompt.restore": "Feche esta sessão para restaurar seu prompt habitual. Estes comandos não editam seu perfil.",
+  "prompt.requirement": "Instalar {app}",
+  "prompt.colors": "Este prompt altera apenas o texto do prompt, não o fundo do terminal. Use um fundo escuro.",
+  "prompt.oh-my-posh": "Um <code>*</code> ao lado da branch do Git indica alterações. Se um comando falhar, a linha seguinte mostrará o código de saída.",
+  "prompt.starship": "Ao lado da branch do Git, <code>*</code> indica arquivos modificados, <code>+</code> os preparados para commit e <code>?</code> os não rastreados. Se um comando falhar, você verá o código de saída."
 }

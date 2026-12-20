@@ -134,5 +134,18 @@
   "windowsTerminal.support.body": "Knafeh adını ve renklerini Filistin künefesinden alır. Terminal paletini Knafeh contributors hazırlamıştır.",
   "ghostty.install.permanent.title": "Kalıcı kurulum",
   "ghostty.install.permanent.body": "Temayı <code>$XDG_CONFIG_HOME/ghostty/themes</code> içine <code>Knafeh</code> adıyla kaydedin (varsayılan: <code>~/.config/ghostty/themes</code>). Dosya zaten varsa önce yedekleyin. Ghostty yapılandırmasına <code>theme = Knafeh</code> ekleyin; yapılandırmayı ve önceki tema ayarını da saklayın.",
-  "ghostty.install.permanent.rollback": "Bu klasördeki tema dosyasını güncelleyin ve yeniden yüklemek için <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> tuşlarına basın. Geri almak için kaydettiğiniz yapılandırmayı veya önceki <code>theme</code> değerini geri yükleyin; Knafeh dosyasını yalnızca hiçbir yapılandırma kullanmıyorsa silin."
+  "ghostty.install.permanent.rollback": "Bu klasördeki tema dosyasını güncelleyin ve yeniden yüklemek için <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> tuşlarına basın. Geri almak için kaydettiğiniz yapılandırmayı veya önceki <code>theme</code> değerini geri yükleyin; Knafeh dosyasını yalnızca hiçbir yapılandırma kullanmıyorsa silin.",
+  "prompt.heading": "Kabuk istemleri",
+  "prompt.summary": "Geçerli klasörü, Git dalını ve son komutun sonucunu gösteren bir istem seçin. Özel yazı tipi gerekmez.",
+  "prompt.title": "{app} için Knafeh",
+  "prompt.description": "Bash veya PowerShell’de {app} için Knafeh kabuk istemini deneyin. Git durumunu, komut süresini ve çıkış kodunu gösteren sıcak koyu bir istem.",
+  "prompt.download": "{app} için indir",
+  "prompt.alt": "Klasörü, Git dalını, değişiklik işaretini, geçen süreyi ve exit 1’i gösteren {app} istemi.",
+  "prompt.try": "Yeni bir kabukta deneyin",
+  "prompt.instructions": "{app}’i yükleyin, ardından indirilen dosyanın bulunduğu klasörde yeni bir kabuk açın. Yalnızca kabuğunuza uygun komutları çalıştırın.",
+  "prompt.restore": "Alışık olduğunuz isteme dönmek için bu kabuğu kapatın. Bu komutlar profilinizi değiştirmez.",
+  "prompt.requirement": "{app}’i yükleyin",
+  "prompt.colors": "Bu istem yalnızca istem metnini değiştirir, terminal arka planınızı değiştirmez. Koyu arka plan kullanın.",
+  "prompt.oh-my-posh": "Git dalının yanındaki <code>*</code> değişiklik olduğunu gösterir. Bir komut başarısız olursa çıkış kodu bir sonraki satırda görünür.",
+  "prompt.starship": "Git dalının yanında <code>*</code> değiştirilen, <code>+</code> işleme hazırlanan, <code>?</code> ise izlenmeyen dosyaları gösterir. Komut başarısız olursa çıkış kodu görünür."
 }

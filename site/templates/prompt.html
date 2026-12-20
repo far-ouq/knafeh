@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262523" />
+    <meta
+      name="description"
+      content="{{prompt.description}}"
+    />
+    <meta property="og:title" content="{{prompt.title}}" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="https://knafeh.dev/assets/{{slug}}.png" />
+    <meta
+      property="og:description"
+      content="{{prompt.description}}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{prompt.title}}" />
+    <meta name="twitter:description" content="{{prompt.description}}" />
+    <meta name="twitter:image" content="https://knafeh.dev/assets/{{slug}}.png" />
+    <title>{{prompt.title}}</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}metrics.js" defer></script>
+    <script src="{{root}}app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="{{home.brand.aria}}"
+        ><img src="{{root}}assets/knafeh.png" width="256" height="256" alt="" /><span
+          >Knafeh <b lang="ar" dir="rtl">كنافة</b></span
+        ></a
+      >{{languageSwitcher}}<a class="quiet-link" href="../">{{guide.back}}</a>
+    </header>
+    <main class="guide prompt-guide">
+      <section class="guide-hero">
+        <h1><span class="app-name">{{prompt.heading}}</span>{{prompt.title}}</h1>
+        <p class="intro">{{promptIntro}}</p>
+        <p class="actions">
+          <a class="button primary" href="{{root}}assets/{{file}}" download="{{file}}">{{prompt.download}}</a>
+        </p>
+        <p class="micro">{{prompt.colors}}</p>
+      </section>
+      <figure class="screenshot">
+        <img src="{{root}}assets/{{slug}}.png" alt="{{prompt.alt}}" width="482" height="207" />
+      </figure>
+      <section class="install">
+        <div>
+          <h2>{{prompt.try}}</h2>
+          <p>{{prompt.instructions}}</p>
+          <a href="{{docs}}">{{prompt.requirement}}</a>
+        </div>
+        <div>
+          <article>
+            <h3 dir="ltr">Bash</h3>
+            <pre dir="ltr"><code>{{bash}}</code></pre>
+          </article>
+          <article>
+            <h3 dir="ltr">PowerShell</h3>
+            <pre dir="ltr"><code>{{pwsh}}</code></pre>
+          </article>
+          <p>{{prompt.restore}}</p>
+        </div>
+      </section>
+      <section class="guide-support">
+        <p class="inspiration">{{guide.inspiration.eyebrow}}</p>
+        <p>
+          {{ghostty.support.body}}
+        </p>
+        <p>
+          {{guide.support.optional}}
+          <a class="support-link" href="https://www.palestinercs.org/en/donation" target="_blank" rel="noopener">{{support.name}}</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">{{guide.home}}</a
+      ><a href="https://github.com/far-ouq/knafeh">{{guide.footer.github}}</a
+      ><span>{{footer.copyright}}</span>
+    </footer>
+  </body>
+</html>

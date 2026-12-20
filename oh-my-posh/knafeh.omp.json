@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "palette": {
+    "gold": "#FFD27C",
+    "pistachio": "#BBDC99",
+    "amber": "#FFB859",
+    "ember": "#FFA992",
+    "time": "#C7C0B1"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "p:gold",
+          "template": "<b>{{ .Path }}</b>{{ if not .Writable }} <p:ember>[ro]</>{{ end }}",
+          "options": {
+            "style": "folder"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "p:pistachio",
+          "template": "{{ if .HEAD }} on {{ regexReplaceAll \"^(.{18}).+$\" .HEAD \"${1}...\" }}{{ if or .Working.Changed .Staging.Changed }} <p:amber>*</>{{ end }}{{ end }}",
+          "options": {
+            "fetch_status": true,
+            "branch_icon": "",
+            "commit_icon": "",
+            "tag_icon": "tag ",
+            "rebase_icon": "rebase "
+          }
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:time",
+          "template": " took {{ .FormattedMs }}",
+          "options": {
+            "threshold": 2000,
+            "style": "round"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:pistachio",
+          "foreground_templates": [
+            "{{ if ne .Code 0 }}p:ember{{ end }}"
+          ],
+          "template": "{{ if ne .Code 0 }}exit {{ .Code }} {{ end }}<b>></b> ",
+          "options": {
+            "always_enabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

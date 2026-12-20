@@ -1,6 +1,6 @@
 # Local Knafeh preview
 
-Build the localized static site with Python 3.9 or newer. The build reads the nine checked-in catalogs and copies four images and two terminal theme files into the shared `site/dist/assets/` directory.
+Build the localized static site with Python 3.9 or newer. The build reads the nine checked-in catalogs and copies six images, two shell prompts and two terminal theme files into the shared `site/dist/assets/` directory.
 
 ```sh
 ./site/build.sh
@@ -20,7 +20,7 @@ Serve the generated files locally:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site/dist
 ```
 
-The English guides are `/vscode/`, `/ghostty/` and `/windows-terminal/`. Localized guides use the same paths below their locale directory. The build writes `robots.txt` and a `sitemap.xml` with all 36 canonical URLs. The site has no runtime locale fetch. The build leaves existing output files in place.
+The English guides are `/vscode/`, `/ghostty/`, `/windows-terminal/`, `/oh-my-posh/` and `/starship/`. Localized guides use the same paths below their locale directory. The build writes `robots.txt` and a `sitemap.xml` with all 54 canonical URLs. The site has no runtime locale fetch. The build leaves existing output files in place.
 
 ## Synthetic measurement check
 

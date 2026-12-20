@@ -134,5 +134,18 @@
   "windowsTerminal.support.body": "Knafeh 的名字和配色来自 كنافة，也就是巴勒斯坦甜点。终端配色由 Knafeh contributors 制作。",
   "ghostty.install.permanent.title": "永久安装",
   "ghostty.install.permanent.body": "将主题保存为 <code>Knafeh</code>，放入 <code>$XDG_CONFIG_HOME/ghostty/themes</code>（默认：<code>~/.config/ghostty/themes</code>）。如果文件已存在，请先备份。在 Ghostty 配置中添加 <code>theme = Knafeh</code>，并保留配置文件及原主题设置的副本。",
-  "ghostty.install.permanent.rollback": "更新该目录中的主题文件，然后按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> 重新加载。要还原，请恢复备份的配置或原来的 <code>theme</code> 值；只有在没有配置使用 Knafeh 时才删除主题文件。"
+  "ghostty.install.permanent.rollback": "更新该目录中的主题文件，然后按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> 重新加载。要还原，请恢复备份的配置或原来的 <code>theme</code> 值；只有在没有配置使用 Knafeh 时才删除主题文件。",
+  "prompt.heading": "Shell 提示符",
+  "prompt.summary": "选择一个提示符，显示当前文件夹、Git 分支和上一条命令的结果。无需特殊字体。",
+  "prompt.title": "适用于 {app} 的 Knafeh",
+  "prompt.description": "在 Bash 或 PowerShell 中试用适用于 {app} 的 Knafeh shell 提示符。温暖的深色提示符可显示 Git 状态、命令耗时和退出代码。",
+  "prompt.download": "下载 {app} 版本",
+  "prompt.alt": "{app} 提示符截图，显示文件夹、Git 分支、文件变更标记、耗时和 exit 1。",
+  "prompt.try": "在新 shell 中试用",
+  "prompt.instructions": "安装 {app}，然后在下载文件所在的文件夹中打开一个新的 shell。只运行适用于你所用 shell 的命令。",
+  "prompt.restore": "关闭此 shell 即可恢复常用提示符。这些命令不会修改配置文件。",
+  "prompt.requirement": "安装 {app}",
+  "prompt.colors": "此提示符只更改提示文本，不会更改终端背景。请使用深色背景。",
+  "prompt.oh-my-posh": "Git 分支旁的 <code>*</code> 表示有更改。命令失败时，下一行会显示退出码。",
+  "prompt.starship": "Git 分支旁的 <code>*</code> 表示已修改的文件，<code>+</code> 表示已暂存的文件，<code>?</code> 表示未跟踪的文件。命令失败时会显示退出码。"
 }

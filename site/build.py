@@ -23,7 +23,25 @@ NATIVE_NAMES = {
     "fr": "Français",
     "tr": "Türkçe",
 }
-PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html")
+PROMPTS = {
+    "oh-my-posh/index.html": {
+        "app": "Oh My Posh",
+        "slug": "oh-my-posh",
+        "file": "knafeh.omp.json",
+        "docs": "https://ohmyposh.dev/docs/installation/windows",
+        "bash": 'eval "$(oh-my-posh init bash --config "$PWD/knafeh.omp.json")"',
+        "pwsh": '$config = (Resolve-Path ./knafeh.omp.json).Path\noh-my-posh init pwsh --config $config | Invoke-Expression',
+    },
+    "starship/index.html": {
+        "app": "Starship",
+        "slug": "starship",
+        "file": "knafeh.toml",
+        "docs": "https://starship.rs/guide/",
+        "bash": 'export STARSHIP_CONFIG="$PWD/knafeh.toml"\neval "$(starship init bash)"',
+        "pwsh": '$env:STARSHIP_CONFIG = (Resolve-Path ./knafeh.toml).Path\nInvoke-Expression (& starship init powershell)',
+    },
+}
+PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html", *PROMPTS)
 ASSETS = {
     "knafeh.png": ("vscode/knafeh.png"),
     "typescript.png": ("vscode/images/typescript.png"),
@@ -32,6 +50,11 @@ ASSETS = {
     "ghostty.knafeh": ("ghostty/knafeh"),
     "windows-terminal-knafeh.json": ("windows-terminal/knafeh.json"),
 }
+for prompt in PROMPTS.values():
+    slug = prompt["slug"]
+    ASSETS[prompt["file"]] = f"{slug}/{prompt['file']}"
+    ASSETS[f"{slug}.png"] = f"{slug}/images/bash.png"
+
 TOKEN = re.compile(r"\{\{([A-Za-z0-9_.]+)\}\}")
 PLACEHOLDER = re.compile(r"\{[A-Za-z][A-Za-z0-9_]*\}")
 TAG = re.compile(r"</?(?:em|br|code|kbd|strong)\s*/?>|<bdi dir=\"ltr\">|</bdi>")
@@ -141,9 +164,15 @@ def render(template, locale, page, catalogs):
             return root
         if key == "canonical":
             return canonical_url(locale, page)
+        if key == "promptIntro":
+            key = "prompt." + PROMPTS[page]["slug"]
+        if page in PROMPTS and key in PROMPTS[page]:
+            return escape(PROMPTS[page][key], quote=True)
         if key not in catalog:
             raise SystemExit(f"{locale}: missing template key {key}")
         value = catalog[key]
+        if page in PROMPTS:
+            value = value.replace("{app}", PROMPTS[page]["app"])
         allowed = re.compile(r"(</?(?:em|br|code|kbd|strong)\s*/?>|<bdi dir=\"ltr\">|</bdi>)")
         return "".join(
             part if allowed.fullmatch(part) else escape(part, quote=True)
@@ -185,7 +214,10 @@ def build():
     locale_dir = Path(os.environ.get("KNAFEH_LOCALES_DIR", SITE / "locales"))
     catalogs = load_catalogs(locale_dir)
     output = SITE / "dist"
-    templates = {page: (SITE / "templates" / page).read_text(encoding="utf-8") for page in PAGES}
+    templates = {}
+    for page in PAGES:
+        source = "prompt.html" if page in PROMPTS else page
+        templates[page] = (SITE / "templates" / source).read_text(encoding="utf-8")
     for locale in LOCALES:
         base = output if locale == "en" else output / locale
         for page in PAGES:

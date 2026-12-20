@@ -134,5 +134,18 @@
   "windowsTerminal.support.body": "استمدّت كنافة اسمها وألوانها من الكنافة الفلسطينية. أعدّ فريق Knafeh contributors لوحة ألوان الطرفية.",
   "ghostty.install.permanent.title": "التثبيت الدائم",
   "ghostty.install.permanent.body": "احفظ السمة باسم <code>Knafeh</code> في <code>$XDG_CONFIG_HOME/ghostty/themes</code> (الافتراضي: <code>~/.config/ghostty/themes</code>). إن كان الملف موجودًا، فأنشئ نسخة احتياطية أولًا. أضف <code>theme = Knafeh</code> إلى إعدادات Ghostty واحتفظ بنسخة من الإعدادات وقيمة السمة السابقة.",
-  "ghostty.install.permanent.rollback": "حدّث ملف السمة في هذا المجلد ثم اضغط <bdi dir=\"ltr\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd></bdi> لإعادة التحميل. للتراجع، استعد نسخة الإعدادات أو قيمة <code>theme</code> السابقة؛ احذف ملف Knafeh فقط إذا لم تعد تستخدمه أي إعدادات."
+  "ghostty.install.permanent.rollback": "حدّث ملف السمة في هذا المجلد ثم اضغط <bdi dir=\"ltr\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd></bdi> لإعادة التحميل. للتراجع، استعد نسخة الإعدادات أو قيمة <code>theme</code> السابقة؛ احذف ملف Knafeh فقط إذا لم تعد تستخدمه أي إعدادات.",
+  "prompt.heading": "مطالبات سطر الأوامر",
+  "prompt.summary": "اختر مطالبة تعرض المجلد الحالي وفرع Git ونتيجة آخر أمر. لا تحتاج إلى خط خاص.",
+  "prompt.title": "Knafeh لـ {app}",
+  "prompt.description": "جرّب مطالبة Knafeh لـ {app} في Bash أو PowerShell. مطالبة داكنة دافئة تعرض حالة Git ومدة الأمر ورمز الخروج.",
+  "prompt.download": "تنزيل لـ {app}",
+  "prompt.alt": "مطالبة {app} تعرض المجلد وفرع Git ومؤشر التغيير والمدة وexit 1.",
+  "prompt.try": "جرّبها في جلسة جديدة",
+  "prompt.instructions": "ثبّت {app}، ثم افتح جلسة جديدة في المجلد الذي يحتوي على الملف الذي نزّلته. نفّذ الأوامر الخاصة بصدفتك فقط.",
+  "prompt.restore": "أغلق هذه الجلسة للعودة إلى مطالبتك المعتادة. لا تعدّل هذه الأوامر ملف إعداداتك.",
+  "prompt.requirement": "تثبيت {app}",
+  "prompt.colors": "تغيّر هذه المطالبة نص المطالبة فقط، ولا تغيّر خلفية الطرفية. استخدم خلفية داكنة.",
+  "prompt.oh-my-posh": "تشير علامة <code>*</code> بجوار فرع Git إلى وجود تغييرات. إذا فشل أمر، يظهر رمز الخروج في السطر التالي.",
+  "prompt.starship": "بجوار فرع Git، تشير علامة <code>*</code> إلى الملفات المعدّلة، و<code>+</code> إلى الملفات المجهّزة للحفظ، و<code>?</code> إلى الملفات غير المتتبّعة. عند فشل أمر، يظهر رمز الخروج."
 }

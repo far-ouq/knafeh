@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright-core");
 const locales = ["en", "ar", "uk", "zh-CN", "es", "pt-BR", "ja", "fr", "tr"];
-const apps = ["home", "vscode", "ghostty", "windows-terminal"];
+const apps = ["home", "vscode", "ghostty", "windows-terminal", "starship", "oh-my-posh"];
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 
 test("sitemap, canonicals and language alternates cover all public routes", async () => {
@@ -46,7 +46,7 @@ test("sitemap, canonicals and language alternates cover all public routes", asyn
   }
 });
 
-test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
+test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
   await access(root, constants.R_OK);
   const port = await freePort();
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", root], { stdio: "ignore" });
@@ -60,6 +60,8 @@ test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
     const canonicalDownloads = {
       ghostty: await readFile(new URL("../../ghostty/knafeh", import.meta.url)),
       "windows-terminal": await readFile(new URL("../../windows-terminal/knafeh.json", import.meta.url)),
+      starship: await readFile(new URL("../../starship/knafeh.toml", import.meta.url)),
+      "oh-my-posh": await readFile(new URL("../../oh-my-posh/knafeh.omp.json", import.meta.url)),
     };
     for (const viewport of [{ name: "desktop", width: 1440, height: 1000 }, { name: "mobile", width: 320, height: 800 }]) {
       for (const locale of locales) {
@@ -109,19 +111,26 @@ test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
             await metricsResponse;
             assert.deepEqual(metricEvents, [{ action: "view", application: app, language: locale, referral: "direct" }], "demo analytics attribute the page and language without visitor data");
             assert.equal(await page.locator("html").getAttribute("lang"), locale, "document language matches the route");
-            if (app === "ghostty" || app === "windows-terminal") {
+            if (["ghostty", "windows-terminal"].includes(app)) {
               const cropOffset = await page.locator(".terminal-crop").evaluate((el) => ({ box: el.getBoundingClientRect().left, border: parseFloat(getComputedStyle(el).borderLeftWidth), image: el.querySelector("img").getBoundingClientRect().left }));
               assert.ok(Math.abs(cropOffset.box + cropOffset.border - cropOffset.image) <= 2, `${locale}/${app} terminal image aligns with its crop frame`);
             }
             assert.equal(await page.locator("html").getAttribute("dir"), locale === "ar" ? "rtl" : "ltr");
-            if (app !== "home") {
+            const promptName = { starship: "Starship", "oh-my-posh": "Oh My Posh" }[app];
+            if (app === "home") {
+              for (const slug of ["starship", "oh-my-posh"]) {
+                const link = page.locator(`.prompt-links a[href="${slug}/"]`);
+                assert.ok(await link.isVisible());
+                assert.equal(new URL(await link.getAttribute("href"), page.url()).pathname, routeFor(locale, slug));
+              }
+            } else {
               const stepKeys = app === "vscode"
                 ? ["vscode.install.marketplace.title", "vscode.install.offline.title", "vscode.install.update.title"]
                 : app === "ghostty"
                   ? ["ghostty.install.candidate.title", "ghostty.install.permanent.title", "ghostty.install.update.title", "ghostty.install.restore.title"]
                   : ["windowsTerminal.install.candidate.title", "windowsTerminal.install.update.title", "windowsTerminal.install.restore.title"];
               const catalog = JSON.parse(await readFile(new URL(`../locales/${locale}.json`, import.meta.url), "utf8"));
-              assert.deepEqual(await page.locator(".install article h3").allTextContents(), stepKeys.map((key) => catalog[key]), `${locale}/${app} has localized install, update, and restore steps`);
+              assert.deepEqual(await page.locator(".install article h3").allTextContents(), promptName ? ["Bash", "PowerShell"] : stepKeys.map((key) => catalog[key]), `${locale}/${app} has localized install, update, and restore steps`);
               if (app === "ghostty") {
                 const permanent = page.locator(".install article").nth(1);
                 const permanentText = await permanent.innerText();
@@ -152,12 +161,26 @@ test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
               vscode: { title: "vscode.meta.title", description: "vscode.hero.intro", image: "https://knafeh.dev/assets/typescript.png", card: "summary_large_image" },
               ghostty: { title: "ghostty.meta.title", description: "ghostty.meta.ogDescription", image: "https://knafeh.dev/assets/ghostty.png", card: "summary_large_image" },
               "windows-terminal": { title: "windowsTerminal.meta.title", description: "windowsTerminal.meta.ogDescription", image: "https://knafeh.dev/assets/windows-terminal.png", card: "summary_large_image" },
+              starship: { title: "prompt.title", description: "prompt.description", image: "https://knafeh.dev/assets/starship.png", card: "summary_large_image" },
+              "oh-my-posh": { title: "prompt.title", description: "prompt.description", image: "https://knafeh.dev/assets/oh-my-posh.png", card: "summary_large_image" },
             }[app];
             const catalog = JSON.parse(await readFile(new URL(`../locales/${locale}.json`, import.meta.url), "utf8"));
-            assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), catalog[share.title], `${locale}/${app} share title is localized`);
-            assert.equal(await page.locator('meta[property="og:description"]').getAttribute("content"), catalog[share.description], `${locale}/${app} share description is localized`);
-            assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute("content"), catalog[share.title], `${locale}/${app} Twitter title is localized`);
-            assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute("content"), catalog[share.description], `${locale}/${app} Twitter description is localized`);
+            if (promptName) {
+              const localize = key => catalog[key].replaceAll("{app}", promptName);
+              assert.equal(await page.locator("a[download]").innerText(), localize("prompt.download"));
+              assert.ok((await page.locator(".install").textContent()).includes(localize("prompt.restore")));
+              const code = page.locator("pre code");
+              assert.equal(await code.count(), 2);
+              assert.match(await code.first().innerText(), /init bash/);
+              assert.match(await code.last().innerText(), /init (pwsh|powershell)/);
+              for (const block of await code.all()) {
+                assert.equal(await block.evaluate(el => getComputedStyle(el).direction), "ltr");
+              }
+            }
+            assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), catalog[share.title].replaceAll("{app}", promptName), `${locale}/${app} share title is localized`);
+            assert.equal(await page.locator('meta[property="og:description"]').getAttribute("content"), catalog[share.description].replaceAll("{app}", promptName), `${locale}/${app} share description is localized`);
+            assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute("content"), catalog[share.title].replaceAll("{app}", promptName), `${locale}/${app} Twitter title is localized`);
+            assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute("content"), catalog[share.description].replaceAll("{app}", promptName), `${locale}/${app} Twitter description is localized`);
             assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), share.image, `${locale}/${app} has the matching preview image`);
             assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"), share.image, `${locale}/${app} Twitter preview uses the matching image`);
             assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), share.card, `${locale}/${app} uses a card size appropriate for its image`);
@@ -192,7 +215,7 @@ test("all 36 localized routes work at desktop and mobile sizes", async (t) => {
             const pageDownloads = downloadLinks.map((href) => new URL(href, page.url()).pathname).sort();
             const downloadKey = `${locale}/${app}`;
             downloads.set(downloadKey, pageDownloads);
-            if (app === "ghostty" || app === "windows-terminal") {
+            if (["ghostty", "windows-terminal", "starship", "oh-my-posh"].includes(app)) {
               assert.ok(downloadLinks.length, `${locale}/${app} provides a direct download`);
               for (const href of downloadLinks) {
                 const downloadWait = page.waitForEvent("download");
