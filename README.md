@@ -24,6 +24,16 @@ Knafeh is also available for [Ghostty](ghostty/README.md) and [Windows Terminal]
 
 For offline installation, download the `.vsix` from the [latest GitHub release](https://github.com/far-ouq/knafeh/releases/latest), then run **Extensions: Install from VSIX...** and select the file.
 
+## Coding tools
+
+| Guide | Downloads |
+| --- | --- |
+| [Codex](https://knafeh.dev/codex/) | [CLI syntax theme](https://knafeh.dev/assets/Knafeh.tmTheme) · [Desktop beta](https://knafeh.dev/codex/#desktop) |
+| [OpenCode](https://knafeh.dev/opencode/) | [CLI theme](https://knafeh.dev/assets/Knafeh.json) · [Desktop plugin](https://knafeh.dev/opencode/#desktop) |
+| [Herdr](https://knafeh.dev/herdr/) | [Theme](https://knafeh.dev/assets/knafeh-clear.toml) · [Optional status labels](https://knafeh.dev/assets/status-labels.toml) |
+
+Codex Desktop import is untested and can replace your theme and font settings. Save your current settings before trying the beta. The OpenCode Desktop plugin runs code. Review [the plugin source](opencode/desktop/init.js) before enabling it.
+
 ## Shell prompts
 
 Choose one prompt for Bash or PowerShell. Both show the current folder, Git branch and how long slower commands took. If a command fails, its exit code appears beside the next prompt. Neither requires a special font or changes your terminal background.

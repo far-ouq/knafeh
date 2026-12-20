@@ -1,0 +1,80 @@
+{
+  "name": "Knafeh",
+  "candidate": "opencode-desktop-reference-0.1.0",
+  "sourcePaletteVersion": "1.0.0",
+  "status": "design-reference-not-an-importable-theme",
+  "mode": "dark",
+  "palette": {
+    "kohl": "#262523",
+    "stone": "#34312D",
+    "pearl": "#EFE7D5",
+    "amber": "#FFB859",
+    "cobalt": "#ADBEFF",
+    "sky": "#8BDFF0",
+    "wheat": "#FFD27C",
+    "olive": "#BBDC99",
+    "ember": "#FFA992",
+    "rose": "#F4B5AD",
+    "ash": "#958D80"
+  },
+  "surfaceRoles": {
+    "editorBackground": "#262523",
+    "navigationBackground": "#262523",
+    "navigationSelectedBackground": "#FFB859",
+    "navigationSelectedForeground": "#262523",
+    "navigationFocusIndicator": "#FFB859",
+    "editorForeground": "#EFE7D5",
+    "syntaxKeyword": "#ADBEFF",
+    "syntaxFunction": "#8BDFF0",
+    "syntaxType": "#F4B5AD",
+    "syntaxString": "#BBDC99",
+    "syntaxNumber": "#FFD27C",
+    "syntaxComment": "#C7C0B1",
+    "changedAddedForeground": "#BBDC99",
+    "changedAddedBackground": "#34312D",
+    "changedRemovedForeground": "#FFA992",
+    "changedRemovedBackground": "#34312D"
+  },
+  "sourceRoles": {
+    "background": "kohl",
+    "raisedSurface": "stone",
+    "foreground": "pearl",
+    "accent": "amber",
+    "link": "amber",
+    "keyword": "cobalt",
+    "function": "sky",
+    "string": "olive",
+    "number": "wheat",
+    "warning": "wheat",
+    "error": "ember",
+    "diffAdded": "olive",
+    "diffRemoved": "ember",
+    "type": "rose",
+    "terminalBlack": "ash"
+  },
+  "clearDerivedRoles": {
+    "syntaxComment": "vscode/themes/knafeh-color-theme.json tokenColors[Comments].settings.foreground"
+  },
+  "referenceScene": {
+    "label": "synthetic-navigation-syntax-and-changes",
+    "navigation": [
+      "src/",
+      "  greeting.ts [selected]"
+    ],
+    "code": [
+      "const greeting: Message = \"hello\"",
+      "// synthetic sample only",
+      "render(greeting, 3)"
+    ],
+    "changes": [
+      "+ render(greeting, 3)",
+      "- render(message, 2)"
+    ],
+    "states": [
+      "selected navigation item",
+      "keyboard focus ring",
+      "added line",
+      "removed line"
+    ]
+  }
+}

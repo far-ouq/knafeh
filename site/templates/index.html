@@ -229,6 +229,33 @@
           <a href="starship/" dir="ltr">Starship <span aria-hidden="true">→</span></a>
         </div>
       </section>
+      <section class="story herdr-link">
+        <div>
+          <p class="eyebrow">{{herdr.label}}</p>
+          <h2><a href="herdr/">{{herdr.title}} <span aria-hidden="true">→</span></a></h2>
+          <p class="intro">{{herdr.intro}}</p>
+          <p class="micro">{{herdr.version}}</p>
+        </div>
+        <img src="{{root}}assets/herdr-left.png" alt="{{herdr.alt.left}}" loading="lazy" width="1164" height="613" />
+      </section>
+      <section class="story herdr-link codex-link">
+        <div>
+          <p class="eyebrow">{{client.label}}</p>
+          <h2><a href="codex/">{{codex.title}} <span aria-hidden="true">→</span></a></h2>
+          <p class="intro">{{codex.description}}</p>
+          <p class="micro">{{codex.cli}} · {{codex.desktop}}</p>
+        </div>
+        <img src="{{root}}assets/codex-cli.png" alt="{{codex.alt}}" loading="lazy" width="1290" height="430" />
+      </section>
+      <section class="story herdr-link opencode-link">
+        <div>
+          <p class="eyebrow">{{client.label}}</p>
+          <h2><a href="opencode/">{{opencode.title}} <span aria-hidden="true">→</span></a></h2>
+          <p class="intro">{{opencode.description}}</p>
+          <p class="micro">{{opencode.desktop}} · {{codex.cli}}</p>
+        </div>
+        <img src="{{root}}assets/opencode-cli.png" alt="{{opencode.cliAlt}}" loading="lazy" width="800" height="300" />
+      </section>
       <section class="story" id="story">
         <div>
           <h2>{{home.story.title}}</h2>

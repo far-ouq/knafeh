@@ -1,6 +1,7 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { access, readFile, mkdtemp, rm } from "node:fs/promises";
@@ -12,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright-core");
 const locales = ["en", "ar", "uk", "zh-CN", "es", "pt-BR", "ja", "fr", "tr"];
-const apps = ["home", "vscode", "ghostty", "windows-terminal", "starship", "oh-my-posh"];
+const apps = ["home", "vscode", "ghostty", "windows-terminal", "starship", "oh-my-posh", "herdr", "codex", "opencode"];
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 
 test("sitemap, canonicals and language alternates cover all public routes", async () => {
@@ -46,7 +47,7 @@ test("sitemap, canonicals and language alternates cover all public routes", asyn
   }
 });
 
-test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
+test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
   await access(root, constants.R_OK);
   const port = await freePort();
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", root], { stdio: "ignore" });
@@ -58,6 +59,18 @@ test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
     const downloads = new Map();
     const commands = new Map();
     const canonicalDownloads = {
+      opencode: {
+        "Knafeh.json": await readFile(new URL("../../opencode/cli/Knafeh.json", import.meta.url)),
+        "knafeh-opencode-desktop-0.2.1.zip": await readFile(join(root, "assets/knafeh-opencode-desktop-0.2.1.zip")),
+      },
+      codex: {
+        "knafeh-codex-desktop-beta.txt": await readFile(new URL("../../codex/desktop/knafeh-codex-desktop-0.1.0.share.txt", import.meta.url)),
+        "Knafeh.tmTheme": await readFile(new URL("../../codex/cli/Knafeh.tmTheme", import.meta.url)),
+      },
+      herdr: {
+        "knafeh-clear.toml": await readFile(new URL("../../herdr/knafeh-clear.toml", import.meta.url)),
+        "status-labels.toml": await readFile(new URL("../../herdr/status-labels.toml", import.meta.url)),
+      },
       ghostty: await readFile(new URL("../../ghostty/knafeh", import.meta.url)),
       "windows-terminal": await readFile(new URL("../../windows-terminal/knafeh.json", import.meta.url)),
       starship: await readFile(new URL("../../starship/knafeh.toml", import.meta.url)),
@@ -112,33 +125,122 @@ test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
             assert.deepEqual(metricEvents, [{ action: "view", application: app, language: locale, referral: "direct" }], "demo analytics attribute the page and language without visitor data");
             assert.equal(await page.locator("html").getAttribute("lang"), locale, "document language matches the route");
             if (["ghostty", "windows-terminal"].includes(app)) {
+              const statusColor = page.locator(locale === "ar" ? ".screenshot figcaption bdi[dir=ltr] code" : ".screenshot figcaption code");
+              assert.equal(await statusColor.innerText(), "#262523");
+              assert.ok(await statusColor.isVisible(), `${locale}/${app} shows the truecolor alternative`);
               const cropOffset = await page.locator(".terminal-crop").evaluate((el) => ({ box: el.getBoundingClientRect().left, border: parseFloat(getComputedStyle(el).borderLeftWidth), image: el.querySelector("img").getBoundingClientRect().left }));
               assert.ok(Math.abs(cropOffset.box + cropOffset.border - cropOffset.image) <= 2, `${locale}/${app} terminal image aligns with its crop frame`);
             }
             assert.equal(await page.locator("html").getAttribute("dir"), locale === "ar" ? "rtl" : "ltr");
             const promptName = { starship: "Starship", "oh-my-posh": "Oh My Posh" }[app];
             if (app === "home") {
+              assert.ok(await page.locator('.herdr-link a[href="herdr/"]').isVisible());
+              assert.ok(await page.locator('.opencode-link a[href="opencode/"]').isVisible());
+              assert.ok(await page.locator('.codex-link a[href="codex/"]').isVisible());
               for (const slug of ["starship", "oh-my-posh"]) {
                 const link = page.locator(`.prompt-links a[href="${slug}/"]`);
                 assert.ok(await link.isVisible());
                 assert.equal(new URL(await link.getAttribute("href"), page.url()).pathname, routeFor(locale, slug));
               }
             } else {
-              const stepKeys = app === "vscode"
+              const stepKeys = app === "opencode"
+                ? ["opencode.place", "opencode.select", "opencode.restore", "opencode.backup", "opencode.install", "opencode.restore"]
+                : app === "codex"
+                ? ["codex.place", "codex.select", "codex.cliUndo", "codex.save", "codex.import", "codex.undo"]
+                : app === "herdr"
+                ? ["herdr.host", "herdr.install", "herdr.labels", "herdr.check", "herdr.update"]
+                : app === "vscode"
                 ? ["vscode.install.marketplace.title", "vscode.install.offline.title", "vscode.install.update.title"]
                 : app === "ghostty"
                   ? ["ghostty.install.candidate.title", "ghostty.install.permanent.title", "ghostty.install.update.title", "ghostty.install.restore.title"]
                   : ["windowsTerminal.install.candidate.title", "windowsTerminal.install.update.title", "windowsTerminal.install.restore.title"];
               const catalog = JSON.parse(await readFile(new URL(`../locales/${locale}.json`, import.meta.url), "utf8"));
               assert.deepEqual(await page.locator(".install article h3").allTextContents(), promptName ? ["Bash", "PowerShell"] : stepKeys.map((key) => catalog[key]), `${locale}/${app} has localized install, update, and restore steps`);
+              if (app === "opencode") {
+                assert.deepEqual(await page.locator("pre code").allTextContents(), [
+                  "~/.config/opencode/themes/Knafeh.json", "~/.local/share/rune-opencode.stable/plugins/knafeh/",
+                ]);
+                for (const [id, file] of [["cli", "Knafeh.json"], ["desktop", "knafeh-opencode-desktop-0.2.1.zip"]]) {
+                  const jump = page.locator('nav a[href="#' + id + '"]');
+                  if (viewport.width === 320) await jump.tap();
+                  else await jump.press("Enter");
+                  await page.waitForURL(url => url.hash === "#" + id);
+                  assert.equal(await page.locator("#" + id + " a[download]").getAttribute("download"), file);
+                }
+                assert.equal(await page.locator("#cli img").getAttribute("alt"), catalog["opencode.cliAlt"]);
+                for (const mode of ["light", "dark"]) {
+                  const button = page.locator('[data-view="' + mode + '"]');
+                  if (viewport.width === 320) await button.tap();
+                  else await button.press("Enter");
+                  assert.equal(await button.getAttribute("aria-pressed"), "true");
+                  assert.equal(await page.locator('.mode-preview [aria-pressed="true"]').count(), 1);
+                  const image = page.locator("#desktop img");
+                  assert.equal(await image.getAttribute("alt"), catalog["opencode." + mode + "Alt"]);
+                  assert.equal(await image.evaluate(async el => { await el.decode(); return new URL(el.src).pathname; }), "/assets/opencode-" + mode + ".png");
+                  assert.equal(await page.locator(".mode-preview a").getAttribute("href"), await image.getAttribute("src"));
+                }
+              }
+              if (app === "codex") {
+                assert.deepEqual(await page.locator("nav.actions a").evaluateAll(links => links.map(link => link.hash)), ["#cli", "#desktop"]);
+                assert.deepEqual(await page.locator("section.install").evaluateAll(nodes => nodes.map(node => node.id)), ["cli", "desktop"]);
+                assert.ok(catalog["codex.description"].indexOf("Codex CLI") < catalog["codex.description"].indexOf("Codex Desktop"));
+                assert.ok(catalog["codex.description"].includes("Codex CLI"));
+                assert.equal(await page.locator("main img").count(), 1);
+                const theme = JSON.parse(canonicalDownloads.codex["knafeh-codex-desktop-beta.txt"].toString().split("codex-theme-v1:")[1]).theme;
+                assert.deepEqual(await page.locator("#desktop dd").allTextContents(),
+                  [theme.accent, theme.semanticColors.diffAdded, theme.semanticColors.diffRemoved]);
+                assert.equal(await page.locator("#desktop img").count(), 0);
+                assert.equal(await page.locator("#desktop figcaption").textContent(), catalog["codex.sample"]);
+                assert.equal(await page.locator("#beta-notice").textContent(), catalog["codex.beta"]);
+                assert.equal(await page.locator("#desktop a[download]").getAttribute("aria-describedby"), "beta-notice");
+                assert.equal(await page.locator("#cli img").getAttribute("alt"), catalog["codex.alt"]);
+                assert.equal(await page.locator("#cli img").evaluate(async img => { await img.decode(); return new URL(img.src).pathname; }), "/assets/codex-cli.png");
+                for (const [id, file] of [["cli", "Knafeh.tmTheme"], ["desktop", "knafeh-codex-desktop-beta.txt"]]) {
+                  const jump = page.locator('nav a[href="#' + id + '"]');
+                  if (viewport.width === 320) await jump.tap();
+                  else await jump.press("Enter");
+                  await page.waitForURL(url => url.hash === "#" + id);
+                  assert.equal(await page.locator("#" + id + " a[download]").getAttribute("download"), file);
+                }
+                assert.ok(await page.locator(".install code").evaluateAll(els => els.every(el => getComputedStyle(el).direction === "ltr")));
+              }
+              if (app === "herdr") {
+                const preview = page.locator(".herdr-preview");
+                if (viewport.width === 320) {
+                  const rows = await preview.locator("button").evaluateAll(buttons => buttons.map(b => b.offsetTop));
+                  assert.deepEqual(rows, [rows[0], rows[0], rows[2], rows[2]]);
+                  assert.ok(rows[2] >= rows[0] + 44);
+                }
+                for (const view of ["right", "idle", "nav", "left"]) {
+                  const button = preview.locator(`[data-view="${view}"]`);
+                  if (viewport.width === 320) await button.tap();
+                  else await button.press("Enter");
+                  assert.equal(await preview.locator('[aria-pressed="true"]').count(), 1);
+                  assert.equal(await button.getAttribute("aria-pressed"), "true");
+                  const image = preview.locator("img");
+                  assert.equal(await image.getAttribute("alt"), catalog["herdr.alt." + view]);
+                  assert.equal(await preview.locator("[aria-live]").textContent(), catalog["herdr.alt." + view]);
+                  assert.equal(await image.evaluate(async img => { await img.decode(); return new URL(img.src).pathname; }), `/assets/herdr-${view}.png`);
+                  assert.equal(await preview.locator("a").getAttribute("href"), await image.getAttribute("src"));
+                }
+                assert.deepEqual(await page.locator("pre code").allTextContents(), [
+                  "herdr --version", canonicalDownloads.herdr["status-labels.toml"].toString().split("\n").slice(1).join("\n").trim(), "herdr config check",
+                ]);
+                assert.equal(await page.locator("pre code").evaluateAll(els => els.every(el => getComputedStyle(el).direction === "ltr")), true);
+                assert.equal(await page.locator(".install a").first().evaluate(el => new URL(el.href).pathname), routeFor(locale, "ghostty"));
+              }
               if (app === "ghostty") {
                 const permanent = page.locator(".install article").nth(1);
                 const permanentText = await permanent.innerText();
                 assert.ok(permanentText.includes("$XDG_CONFIG_HOME/ghostty/themes") && permanentText.includes("~/.config/ghostty/themes"), `${locale}/ghostty documents the theme directory and default path`);
                 assert.ok(permanentText.includes("theme = Knafeh"), `${locale}/ghostty documents the theme setting`);
               }
-              await page.locator(".screenshot img").evaluate((img) => img.decode());
-              assert.ok(await page.locator(".screenshot img").evaluate((img) => img.naturalWidth > 0), `${locale}/${app} screenshot loads`);
+              const screenshots = await page.locator(".screenshot img").all();
+              assert.equal(screenshots.length, app === "opencode" ? 2 : 1);
+              for (const image of screenshots) {
+                await image.evaluate(img => img.decode());
+                assert.ok(await image.evaluate(img => img.naturalWidth > 0), `${locale}/${app} screenshot loads`);
+              }
               if (app === "vscode") assert.deepEqual(await page.locator(".palette-list b").allTextContents(), ["color.rose", "color.sky", "color.olive", "color.cobalt", "color.wheat"].map((key) => catalog[key]), `${locale} guide palette labels match the catalog`);
               if (locale === "ar" && app === "ghostty") {
                 assert.equal(await page.locator(".brand b").evaluate((el) => getComputedStyle(el).direction), "rtl", "Arabic brand remains RTL");
@@ -161,6 +263,9 @@ test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
               vscode: { title: "vscode.meta.title", description: "vscode.hero.intro", image: "https://knafeh.dev/assets/typescript.png", card: "summary_large_image" },
               ghostty: { title: "ghostty.meta.title", description: "ghostty.meta.ogDescription", image: "https://knafeh.dev/assets/ghostty.png", card: "summary_large_image" },
               "windows-terminal": { title: "windowsTerminal.meta.title", description: "windowsTerminal.meta.ogDescription", image: "https://knafeh.dev/assets/windows-terminal.png", card: "summary_large_image" },
+              opencode: { title: "opencode.title", description: "opencode.description", image: "https://knafeh.dev/assets/opencode-dark.png", card: "summary_large_image" },
+              codex: { title: "codex.title", description: "codex.description", image: "https://knafeh.dev/assets/codex-cli.png", card: "summary_large_image" },
+              herdr: { title: "herdr.title", description: "herdr.description", image: "https://knafeh.dev/assets/herdr-left.png", card: "summary_large_image" },
               starship: { title: "prompt.title", description: "prompt.description", image: "https://knafeh.dev/assets/starship.png", card: "summary_large_image" },
               "oh-my-posh": { title: "prompt.title", description: "prompt.description", image: "https://knafeh.dev/assets/oh-my-posh.png", card: "summary_large_image" },
             }[app];
@@ -212,10 +317,21 @@ test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
             const localLinks = await page.locator("a[href]").evaluateAll((links) => links.map((a) => ({ href: a.href, text: a.innerText.trim() })));
             assert.ok(localLinks.some(({ href }) => normalizedPath(new URL(href).pathname) === routeFor(locale, "home")), "brand link returns to the localized homepage");
             const downloadLinks = await page.locator("a[download]").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+            if (["codex", "opencode"].includes(app)) {
+              for (const client of ["desktop", "cli"]) {
+                const section = page.locator("#" + client);
+                const file = await section.locator("a[download]").getAttribute("download");
+                const digest = createHash("sha256").update(canonicalDownloads[app][file]).digest("hex");
+                assert.equal(await section.locator(".digest code").textContent(), digest);
+              }
+            }
             const pageDownloads = downloadLinks.map((href) => new URL(href, page.url()).pathname).sort();
             const downloadKey = `${locale}/${app}`;
             downloads.set(downloadKey, pageDownloads);
-            if (["ghostty", "windows-terminal", "starship", "oh-my-posh"].includes(app)) {
+            if (["ghostty", "windows-terminal", "starship", "oh-my-posh", "herdr", "codex", "opencode"].includes(app)) {
+              if (app === "opencode") assert.deepEqual(pageDownloads, ["/assets/Knafeh.json", "/assets/knafeh-opencode-desktop-0.2.1.zip"]);
+              if (app === "codex") assert.deepEqual(pageDownloads, ["/assets/Knafeh.tmTheme", "/assets/knafeh-codex-desktop-beta.txt"]);
+              if (app === "herdr") assert.deepEqual(pageDownloads, ["/assets/knafeh-clear.toml", "/assets/status-labels.toml"]);
               assert.ok(downloadLinks.length, `${locale}/${app} provides a direct download`);
               for (const href of downloadLinks) {
                 const downloadWait = page.waitForEvent("download");
@@ -225,7 +341,7 @@ test("all 54 localized routes work at desktop and mobile sizes", async (t) => {
                 try {
                   const downloadedPath = join(tempDir, download.suggestedFilename());
                   await download.saveAs(downloadedPath);
-                  assert.deepEqual(await readFile(downloadedPath), canonicalDownloads[app], `${locale}/${app} browser download bytes match canonical artifact`);
+                  assert.deepEqual(await readFile(downloadedPath), ["herdr", "codex", "opencode"].includes(app) ? canonicalDownloads[app][download.suggestedFilename()] : canonicalDownloads[app], `${locale}/${app} browser download bytes match canonical artifact`);
                 } finally { await rm(tempDir, { recursive: true, force: true }); }
               }
             }
@@ -354,3 +470,18 @@ async function waitForServer(url) {
   }
   throw new Error(`Preview server did not respond at ${url}`);
 }
+
+test("OpenCode Desktop archive contains only the audited install files", () => {
+  execFileSync("python3", ["-c", `
+from pathlib import Path
+from zipfile import ZipFile
+import sys
+root = Path(sys.argv[1])
+with ZipFile(root / "assets/knafeh-opencode-desktop-0.2.1.zip") as archive:
+    if sorted(archive.namelist()) != ["init.js", "plugin.toml"]:
+        raise ValueError("Unexpected plugin contents")
+    for name in archive.namelist():
+        if archive.read(name) != (root.parents[1] / "opencode/desktop" / name).read_bytes():
+            raise ValueError(name)
+`, root]);
+});

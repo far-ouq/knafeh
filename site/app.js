@@ -96,3 +96,22 @@ if (swatches.length) {
   });
   activateApp("vscode");
 }
+
+const workspace = document.querySelector(".herdr-preview, .mode-preview");
+if (workspace) {
+  const controls = workspace.querySelector('[role="group"]');
+  const views = controls.querySelectorAll("button");
+  const image = workspace.querySelector("img");
+  const fullSize = workspace.querySelector("a");
+  const caption = workspace.querySelector("[aria-live]");
+  controls.hidden = false;
+  for (const view of views) {
+    view.addEventListener("click", () => {
+      for (const option of views) option.setAttribute("aria-pressed", String(option === view));
+      image.src = view.dataset.src;
+      fullSize.href = view.dataset.src;
+      image.alt = view.dataset.alt;
+      caption.textContent = view.dataset.alt;
+    });
+  }
+}

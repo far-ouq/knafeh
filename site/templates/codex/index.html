@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262523" />
+    <meta
+      name="description"
+      content="{{codex.description}}"
+    />
+    <meta property="og:title" content="{{codex.title}}" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="https://knafeh.dev/assets/codex-cli.png" />
+    <meta
+      property="og:description"
+      content="{{codex.description}}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{codex.title}}" />
+    <meta name="twitter:description" content="{{codex.description}}" />
+    <meta name="twitter:image" content="https://knafeh.dev/assets/codex-cli.png" />
+    <title>{{codex.title}}</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}metrics.js" defer></script>
+    <script src="{{root}}app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="{{home.brand.aria}}"
+        ><img src="{{root}}assets/knafeh.png" width="256" height="256" alt="" /><span
+          >Knafeh <b lang="ar" dir="rtl">كنافة</b></span
+        ></a
+      >{{languageSwitcher}}<a class="quiet-link" href="../">{{guide.back}}</a>
+    </header>
+    <main class="guide client-guide codex-guide">
+      <section class="guide-hero">
+        <h1><span class="app-name">{{client.label}}</span>{{codex.title}}</h1>
+        <p class="intro">{{codex.description}}</p>
+        <nav class="actions" aria-label="{{codex.title}}">
+          <a href="#cli">{{codex.cli}} ↓</a>
+          <a href="#desktop">{{codex.desktop}} ↓</a>
+        </nav>
+      </section>
+      <section class="install" id="cli" tabindex="-1">
+        <div>
+          <h2>{{codex.cli}}</h2>
+          <p>{{codex.cliBody}}</p>
+          <figure class="screenshot">
+            <a href="{{root}}assets/codex-cli.png">
+              <img src="{{root}}assets/codex-cli.png" alt="{{codex.alt}}" width="1290" height="430" />
+            </a>
+            <figcaption>{{codex.caption}}</figcaption>
+          </figure>
+          <a class="button primary" href="{{root}}assets/Knafeh.tmTheme" download="Knafeh.tmTheme">{{codex.cliDownload}}</a>
+          <details class="digest"><summary dir="ltr">SHA-256</summary><code dir="ltr">{{cliDigest}}</code></details>
+        </div>
+        <div>
+          <article>
+            <span class="step">01</span>
+            <h3>{{codex.place}}</h3>
+            <p>{{codex.placeBody}}</p>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>{{codex.select}}</h3>
+            <p>{{codex.selectBody}}</p>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>{{codex.cliUndo}}</h3>
+            <p>{{codex.cliUndoBody}}</p>
+          </article>
+        </div>
+      </section>
+      <section class="install" id="desktop" tabindex="-1">
+        <div>
+          <h2>{{codex.desktop}}</h2>
+          <p class="beta-notice" id="beta-notice">{{codex.beta}}</p>
+          <figure class="codex-sample">
+            <dl>
+              <div><dt>{{codex.accent}}</dt><dd>#FFB859</dd></div>
+              <div><dt>{{codex.added}}</dt><dd>#BBDC99</dd></div>
+              <div><dt>{{codex.removed}}</dt><dd>#FFA992</dd></div>
+            </dl>
+            <figcaption>{{codex.sample}}</figcaption>
+          </figure>
+          <a class="button primary" aria-describedby="beta-notice" href="{{root}}assets/knafeh-codex-desktop-beta.txt" download="knafeh-codex-desktop-beta.txt">{{codex.desktopDownload}}</a>
+          <details class="digest"><summary dir="ltr">SHA-256</summary><code dir="ltr">{{desktopDigest}}</code></details>
+        </div>
+        <div>
+          <article>
+            <span class="step">01</span>
+            <h3>{{codex.save}}</h3>
+            <p>{{codex.saveBody}}</p>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>{{codex.import}}</h3>
+            <p>{{codex.importBody}}</p>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>{{codex.undo}}</h3>
+            <p>{{codex.undoBody}}</p>
+          </article>
+        </div>
+      </section>
+      <section class="guide-support">
+        <p class="inspiration">{{guide.inspiration.eyebrow}}</p>
+        <p>
+          {{ghostty.support.body}}
+        </p>
+        <p>
+          {{guide.support.optional}}
+          <a class="support-link" href="https://www.palestinercs.org/en/donation" target="_blank" rel="noopener">{{support.name}}</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">{{guide.home}}</a
+      ><a href="https://github.com/far-ouq/knafeh">{{guide.footer.github}}</a
+      ><span>{{footer.copyright}}</span>
+    </footer>
+  </body>
+</html>

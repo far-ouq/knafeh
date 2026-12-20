@@ -2,11 +2,13 @@
 
 from collections import Counter
 from html import escape
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+from zipfile import ZipFile, ZipInfo
 from xml.etree import ElementTree as ET
 
 
@@ -41,12 +43,22 @@ PROMPTS = {
         "pwsh": '$env:STARSHIP_CONFIG = (Resolve-Path ./knafeh.toml).Path\nInvoke-Expression (& starship init powershell)',
     },
 }
-PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html", *PROMPTS)
+PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html", "herdr/index.html", "codex/index.html", "opencode/index.html", *PROMPTS)
 ASSETS = {
+    "opencode-dark.png": "opencode/desktop/images/code-and-diff.png",
+    "opencode-light.png": "opencode/desktop/images/light-code-and-diff.png",
+    "opencode-cli.png": "opencode/cli/images/diff.png",
+    "Knafeh.json": "opencode/cli/Knafeh.json",
+    "codex-cli.png": "codex/cli/images/markdown-python-diff.png",
+    "Knafeh.tmTheme": "codex/cli/Knafeh.tmTheme",
+    "knafeh-codex-desktop-beta.txt": "codex/desktop/knafeh-codex-desktop-0.1.0.share.txt",
     "knafeh.png": ("vscode/knafeh.png"),
     "typescript.png": ("vscode/images/typescript.png"),
     "ghostty.png": ("ghostty/images/normal.png"),
     "windows-terminal.png": ("windows-terminal/images/normal.png"),
+    "knafeh-clear.toml": "herdr/knafeh-clear.toml",
+    "status-labels.toml": "herdr/status-labels.toml",
+    **{f"herdr-{view}.png": f"herdr/images/{view}.png" for view in ("left", "right", "idle", "nav")},
     "ghostty.knafeh": ("ghostty/knafeh"),
     "windows-terminal-knafeh.json": ("windows-terminal/knafeh.json"),
 }
@@ -160,6 +172,13 @@ def render(template, locale, page, catalogs):
 
     def substitute(match):
         key = match.group(1)
+        if key in ("cliDigest", "desktopDigest") and page in ("codex/index.html", "opencode/index.html"):
+            names = {
+                "codex/index.html": ("Knafeh.tmTheme", "knafeh-codex-desktop-beta.txt"),
+                "opencode/index.html": ("Knafeh.json", "knafeh-opencode-desktop-0.2.1.zip"),
+            }
+            name = names[page][int(key == "desktopDigest")]
+            return sha256((SITE / "dist/assets" / name).read_bytes()).hexdigest()
         if key == "root":
             return root
         if key == "canonical":
@@ -214,6 +233,23 @@ def build():
     locale_dir = Path(os.environ.get("KNAFEH_LOCALES_DIR", SITE / "locales"))
     catalogs = load_catalogs(locale_dir)
     output = SITE / "dist"
+    output.mkdir(parents=True, exist_ok=True)
+    for filename in ("styles.css", "app.js", "metrics.js"):
+        shutil.copy2(SITE / filename, output / filename)
+    for filename, source_path in ASSETS.items():
+        destination = output / "assets" / filename
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        source = SITE.parent / source_path
+        shutil.copy2(source, destination)
+
+    # Only the audited entry point and manifest, never the QA plugin or docs.
+    with ZipFile(output / "assets/knafeh-opencode-desktop-0.2.1.zip", "w") as archive:
+        for name in ("plugin.toml", "init.js"):
+            entry = ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, (SITE.parent / "opencode/desktop" / name).read_bytes())
+
     templates = {}
     for page in PAGES:
         source = "prompt.html" if page in PROMPTS else page
@@ -229,13 +265,6 @@ def build():
             if any(rendered.count(link.strip()) != 1 for link in expected_links):
                 raise SystemExit(f"{locale}/{page}: missing or duplicate alternate-language links")
     write_crawl_files(output)
-    for filename in ("styles.css", "app.js", "metrics.js"):
-        shutil.copy2(SITE / filename, output / filename)
-    for filename, source_path in ASSETS.items():
-        destination = output / "assets" / filename
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        source = SITE.parent / source_path
-        shutil.copy2(source, destination)
 
 
 if __name__ == "__main__":

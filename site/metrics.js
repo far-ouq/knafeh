@@ -6,7 +6,7 @@
   const pathParts = location.pathname.split("/").filter(Boolean);
   const language = supportedLanguages.has(document.documentElement.lang) ? document.documentElement.lang : "other";
   if (supportedLanguages.has(pathParts[0])) pathParts.shift();
-  const application = ["vscode", "ghostty", "windows-terminal", "starship", "oh-my-posh"].includes(pathParts[0])
+  const application = ["vscode", "ghostty", "windows-terminal", "starship", "oh-my-posh", "herdr", "codex", "opencode"].includes(pathParts[0])
     ? pathParts[0]
     : "home";
   const referrals = new Map([
@@ -47,7 +47,7 @@
     if (target.href === "https://www.palestinercs.org/en/donation") action = "prcs_click";
     else if (target.href === "https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh") action = "install_click";
     else if (target.href === "https://github.com/far-ouq/knafeh/releases/latest") action = "release_page_click";
-    else if (link.hasAttribute("download") && ["ghostty", "windows-terminal", "starship", "oh-my-posh"].includes(application)) action = "download_click";
+    else if (link.hasAttribute("download") && ["ghostty", "windows-terminal", "starship", "oh-my-posh", "herdr", "codex", "opencode"].includes(application)) action = "download_click";
     else if (/^https:\/\/github\.com\/far-ouq\/knafeh\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.vsix$/.test(target.href)) action = "download_click";
     if (action) send(action);
   });

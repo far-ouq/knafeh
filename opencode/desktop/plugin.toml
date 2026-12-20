@@ -1,0 +1,5 @@
+id = "knafeh"
+name = "Knafeh"
+version = "0.2.1"
+contract = "1.15"
+description = "Knafeh Clear colors for OpenCode Desktop"

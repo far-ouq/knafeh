@@ -38,6 +38,60 @@
           "value": "attachment; filename=\"knafeh.toml\""
         }
       ]
+    },
+    {
+      "source": "/assets/knafeh-clear.toml",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"knafeh-clear.toml\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/status-labels.toml",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"status-labels.toml\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/Knafeh.tmTheme",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Knafeh.tmTheme\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/knafeh-codex-desktop-beta.txt",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"knafeh-codex-desktop-beta.txt\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/Knafeh.json",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Knafeh.json\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/knafeh-opencode-desktop-0.2.1.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"knafeh-opencode-desktop-0.2.1.zip\""
+        }
+      ]
     }
   ]
 }

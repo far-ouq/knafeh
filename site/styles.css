@@ -812,3 +812,79 @@ pre {
   .prompt-guide .screenshot { margin: 0; }
   .prompt-guide .install, .prompt-guide .guide-support { grid-column: 1 / -1; }
 }
+
+.herdr-link { align-items: center; }
+.herdr-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ffffff2a;
+  border-radius: 8px;
+}
+.herdr-link h2 a { color: var(--cream); text-decoration: none; }
+.herdr-link h2 span { color: var(--amber); }
+[dir="rtl"] .herdr-link h2 span { display: inline-block; transform: scaleX(-1); }
+:is(.herdr-preview, .mode-preview) { margin-block: 2.5rem 4rem; }
+:is(.herdr-preview, .mode-preview) [role="group"]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-end: 1rem;
+}
+:is(.herdr-preview, .mode-preview) button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+}
+:is(.herdr-preview, .mode-preview) button[aria-pressed="true"] {
+  background: var(--wheat);
+  color: var(--bg);
+  border-color: var(--wheat);
+}
+:is(.herdr-preview, .mode-preview) button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+:is(.herdr-preview, .mode-preview) a { display: block; cursor: zoom-in; }
+:is(.herdr-preview, .mode-preview) figcaption { font-size: .9rem; line-height: 1.6; }
+:is(.herdr-preview, .mode-preview) figcaption span { display: block; color: var(--cream); }
+.herdr-guide .install > div { min-width: 0; }
+.herdr-guide .install pre { white-space: pre-wrap; }
+@media (max-width: 36rem) {
+  :is(.herdr-preview, .mode-preview) [role="group"]:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(.herdr-preview, .mode-preview) button { padding-inline: .5rem; overflow-wrap: anywhere; }
+}
+
+.client-guide .actions { margin-bottom: 2rem; }
+.client-guide .actions a { padding-block: .8rem; color: var(--amber); }
+.client-guide .install > div { min-width: 0; overflow-wrap: anywhere; }
+.client-guide .install p { line-height: 1.6; }
+.client-guide .install .button { max-width: 100%; color: var(--bg); }
+.client-guide .beta-notice { border-inline-start: 3px solid var(--amber); padding-inline-start: 1rem; }
+.client-guide .screenshot, .codex-sample { margin: 1.5rem 0; }
+.client-guide .screenshot a { display: block; cursor: zoom-in; }
+.codex-sample dl { margin: 0; }
+.codex-sample dl div { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .4rem; }
+.codex-sample dd { margin: 0; direction: ltr; font-family: monospace; }
+.codex-sample dt::before {
+  content: "";
+  display: inline-block;
+  width: .85rem;
+  height: .85rem;
+  margin-inline-end: .65rem;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.codex-sample div:nth-child(2) dt::before { background: #bbdc99; }
+.codex-sample div:nth-child(3) dt::before { background: #ffa992; }
+.codex-sample figcaption { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+.opencode-guide .install pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.opencode-guide .mode-preview { margin-block: 1.5rem; }
+.digest { margin-block: .7rem 1rem; font-size: .85rem; color: var(--muted); }
+.digest summary { cursor: pointer; padding-block: .7rem; width: fit-content; }
+.digest code { display: block; overflow-wrap: anywhere; text-align: left; }

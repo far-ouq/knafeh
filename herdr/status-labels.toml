@@ -1,0 +1,6 @@
+# Optional: merge these settings into existing tables, not the theme file.
+[ui]
+status_indicators = "symbols"
+
+[ui.sidebar.agents]
+rows = [["state_icon", "state_text"], ["agent"]]

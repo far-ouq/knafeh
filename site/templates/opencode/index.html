@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262523" />
+    <meta
+      name="description"
+      content="{{opencode.description}}"
+    />
+    <meta property="og:title" content="{{opencode.title}}" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="https://knafeh.dev/assets/opencode-dark.png" />
+    <meta
+      property="og:description"
+      content="{{opencode.description}}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{opencode.title}}" />
+    <meta name="twitter:description" content="{{opencode.description}}" />
+    <meta name="twitter:image" content="https://knafeh.dev/assets/opencode-dark.png" />
+    <title>{{opencode.title}}</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}metrics.js" defer></script>
+    <script src="{{root}}app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="{{home.brand.aria}}"
+        ><img src="{{root}}assets/knafeh.png" width="256" height="256" alt="" /><span
+          >Knafeh <b lang="ar" dir="rtl">كنافة</b></span
+        ></a
+      >{{languageSwitcher}}<a class="quiet-link" href="../">{{guide.back}}</a>
+    </header>
+    <main class="guide client-guide opencode-guide">
+      <section class="guide-hero">
+        <h1><span class="app-name">{{client.label}}</span>{{opencode.title}}</h1>
+        <p class="intro">{{opencode.description}}</p>
+        <nav class="actions" aria-label="{{opencode.title}}">
+          <a href="#cli">{{codex.cli}} ↓</a>
+          <a href="#desktop">{{opencode.desktop}} ↓</a>
+        </nav>
+      </section>
+      <section class="install" id="cli" tabindex="-1">
+        <div>
+          <h2>{{codex.cli}}</h2>
+          <p>{{opencode.cliBody}}</p>
+          <figure class="screenshot">
+            <a href="{{root}}assets/opencode-cli.png">
+              <img src="{{root}}assets/opencode-cli.png" alt="{{opencode.cliAlt}}" width="800" height="300" />
+            </a>
+            <figcaption>{{opencode.cliAlt}}</figcaption>
+          </figure>
+          <a class="button primary" href="{{root}}assets/Knafeh.json" download="Knafeh.json">{{opencode.cliDownload}}</a>
+          <details class="digest"><summary dir="ltr">SHA-256</summary><code dir="ltr">{{cliDigest}}</code></details>
+        </div>
+        <div>
+          <article>
+            <span class="step">01</span>
+            <h3>{{opencode.place}}</h3>
+            <p>{{opencode.placeBody}}</p>
+            <pre dir="ltr"><code>~/.config/opencode/themes/Knafeh.json</code></pre>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>{{opencode.select}}</h3>
+            <p>{{opencode.selectBody}}</p>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>{{opencode.restore}}</h3>
+            <p>{{opencode.cliUndoBody}}</p>
+          </article>
+        </div>
+      </section>
+      <section class="install" id="desktop" tabindex="-1">
+        <div>
+          <h2>{{opencode.desktop}}</h2>
+          <p>{{opencode.desktopBody}}</p>
+          <figure class="screenshot mode-preview">
+            <div role="group" aria-label="{{opencode.desktop}}" hidden>
+              <button type="button" data-view="dark" aria-pressed="true"
+                data-src="{{root}}assets/opencode-dark.png" data-alt="{{opencode.darkAlt}}">{{opencode.dark}}</button>
+              <button type="button" data-view="light" aria-pressed="false"
+                data-src="{{root}}assets/opencode-light.png" data-alt="{{opencode.lightAlt}}">{{opencode.light}}</button>
+            </div>
+            <a href="{{root}}assets/opencode-dark.png">
+              <img src="{{root}}assets/opencode-dark.png" alt="{{opencode.darkAlt}}" width="1200" height="820" />
+            </a>
+            <figcaption><span aria-live="polite">{{opencode.darkAlt}}</span> {{opencode.sample}}</figcaption>
+          </figure>
+          <a class="button primary" href="{{root}}assets/knafeh-opencode-desktop-0.2.1.zip" download="knafeh-opencode-desktop-0.2.1.zip">{{opencode.desktopDownload}}</a>
+          <details class="digest"><summary dir="ltr">SHA-256</summary><code dir="ltr">{{desktopDigest}}</code></details>
+        </div>
+        <div>
+          <article>
+            <span class="step">01</span>
+            <h3>{{opencode.backup}}</h3>
+            <p>{{opencode.backupBody}}</p>
+            <pre dir="ltr"><code>~/.local/share/rune-opencode.stable/plugins/knafeh/</code></pre>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>{{opencode.install}}</h3>
+            <p>{{opencode.installBody}}</p>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>{{opencode.restore}}</h3>
+            <p>{{opencode.restoreBody}}</p>
+          </article>
+        </div>
+      </section>
+      <section class="guide-support">
+        <p class="inspiration">{{guide.inspiration.eyebrow}}</p>
+        <p>
+          {{ghostty.support.body}}
+        </p>
+        <p>
+          {{guide.support.optional}}
+          <a class="support-link" href="https://www.palestinercs.org/en/donation" target="_blank" rel="noopener">{{support.name}}</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">{{guide.home}}</a
+      ><a href="https://github.com/far-ouq/knafeh">{{guide.footer.github}}</a
+      ><span>{{footer.copyright}}</span>
+    </footer>
+  </body>
+</html>

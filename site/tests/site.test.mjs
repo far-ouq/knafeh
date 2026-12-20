@@ -373,3 +373,40 @@ async function waitForServer(url) {
   }
   throw new Error(`Preview server did not respond at ${url}`);
 }
+
+for (const app of ["herdr", "codex", "opencode"]) {
+  browserTest(`${app} demo counts only aggregate actions and leaves browser storage empty`, async (browser, base) => {
+    const context = await browser.newContext();
+    const events = [];
+    const outside = [];
+    await context.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base) {
+        outside.push(url.href);
+        return route.abort();
+      }
+      if (url.pathname !== "/__knafeh_metrics") return route.continue();
+      events.push(route.request().postDataJSON());
+      await route.fulfill({ status: 204 });
+    });
+    const page = await context.newPage();
+    await page.goto(base + "/" + app + "/");
+    await page.locator(app !== "herdr" ? 'nav a[href="#cli"]' : '[data-view="nav"]').click();
+    assert.deepEqual(events, []);
+    await page.goto(base + "/ar/" + app + "/?metrics=demo");
+    await page.locator(app !== "herdr" ? 'nav a[href="#cli"]' : '[data-view="idle"]').click();
+    for (const link of await page.locator("a[download]").all()) {
+      await Promise.all([page.waitForEvent("download"), link.click()]);
+    }
+    const support = page.locator(".guide-support .support-link");
+    assert.equal(await support.getAttribute("href"), "https://www.palestinercs.org/en/donation");
+    await Promise.all([page.waitForResponse(response => response.url() === base + "/__knafeh_metrics" && response.request().postDataJSON().action === "prcs_click"), support.click()]);
+    assert.deepEqual(events, ["view", "download_click", "download_click", "prcs_click"].map(action => ({
+      action, application: app, language: "ar", referral: "direct",
+    })));
+    assert.ok(outside.every(url => url === "https://www.palestinercs.org/en/donation"));
+    assert.deepEqual(await context.storageState({ indexedDB: true }), { cookies: [], origins: [] });
+    assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+    await context.close();
+  });
+}

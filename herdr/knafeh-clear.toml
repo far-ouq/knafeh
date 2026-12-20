@@ -1,0 +1,18 @@
+# Knafeh Clear 0.1.0 theme candidate for Herdr 0.9.5.
+# Palette source: vscode/themes/knafeh-color-theme.json (Clear).
+# Install by merging these tables into the file named by HERDR_CONFIG_PATH.
+[theme]
+name = "terminal"
+auto_switch = false
+
+[theme.custom]
+sidebar_bg = "#21201E"
+active_row_bg = "#34312D"
+selection_bg = "#5C4A31"
+panel_bg = "#262523"
+text = "#EFE7D5"
+accent = "#FFB859"
+red = "#FFA992"
+green = "#BBDC99"
+yellow = "#FFD27C"
+blue = "#ADBEFF"

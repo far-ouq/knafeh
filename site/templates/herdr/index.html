@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262523" />
+    <meta
+      name="description"
+      content="{{herdr.description}}"
+    />
+    <meta property="og:title" content="{{herdr.title}}" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="https://knafeh.dev/assets/herdr-left.png" />
+    <meta
+      property="og:description"
+      content="{{herdr.description}}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{herdr.title}}" />
+    <meta name="twitter:description" content="{{herdr.description}}" />
+    <meta name="twitter:image" content="https://knafeh.dev/assets/herdr-left.png" />
+    <title>{{herdr.title}}</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
+    <link rel="stylesheet" href="{{root}}styles.css" />
+    <script src="{{root}}metrics.js" defer></script>
+    <script src="{{root}}app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="{{home.brand.aria}}"
+        ><img src="{{root}}assets/knafeh.png" width="256" height="256" alt="" /><span
+          >Knafeh <b lang="ar" dir="rtl">كنافة</b></span
+        ></a
+      >{{languageSwitcher}}<a class="quiet-link" href="../">{{guide.back}}</a>
+    </header>
+    <main class="guide herdr-guide">
+      <section class="guide-hero">
+        <h1><span class="app-name">{{herdr.label}}</span>{{herdr.title}}</h1>
+        <p class="intro">{{herdr.intro}}</p>
+        <p class="actions">
+          <a class="button primary" href="{{root}}assets/knafeh-clear.toml" download="knafeh-clear.toml">{{herdr.download}}</a>
+        </p>
+        <p class="micro">{{herdr.version}}</p>
+      </section>
+      <figure class="screenshot herdr-preview">
+        <div role="group" aria-label="{{herdr.switch}}" hidden>
+          <button type="button" data-view="left" aria-pressed="true"
+            data-src="{{root}}assets/herdr-left.png" data-alt="{{herdr.alt.left}}">{{herdr.left}}</button>
+          <button type="button" data-view="right" aria-pressed="false"
+            data-src="{{root}}assets/herdr-right.png" data-alt="{{herdr.alt.right}}">{{herdr.right}}</button>
+          <button type="button" data-view="idle" aria-pressed="false"
+            data-src="{{root}}assets/herdr-idle.png" data-alt="{{herdr.alt.idle}}">{{herdr.idle}}</button>
+          <button type="button" data-view="nav" aria-pressed="false"
+            data-src="{{root}}assets/herdr-nav.png" data-alt="{{herdr.alt.nav}}">{{herdr.nav}}</button>
+        </div>
+        <a href="{{root}}assets/herdr-left.png">
+          <img src="{{root}}assets/herdr-left.png" alt="{{herdr.alt.left}}" width="1164" height="613" />
+        </a>
+        <figcaption>
+          <span aria-live="polite">{{herdr.alt.left}}</span>
+          {{herdr.caption}}
+        </figcaption>
+      </figure>
+      <section class="install">
+        <h2>{{herdr.setup}}</h2>
+        <div>
+          <article>
+            <span class="step">01</span>
+            <h3>{{herdr.host}}</h3>
+            <p>{{herdr.hostBody}}</p>
+            <a href="../ghostty/">{{herdr.ghostty}}</a>
+          </article>
+          <article>
+            <span class="step">02</span>
+            <h3>{{herdr.install}}</h3>
+            <p>{{herdr.installBody}}</p>
+            <pre dir="ltr"><code>herdr --version</code></pre>
+          </article>
+          <article>
+            <span class="step">03</span>
+            <h3>{{herdr.labels}}</h3>
+            <p>{{herdr.labelsBody}}</p>
+            <pre dir="ltr"><code>[ui]
+status_indicators = "symbols"
+
+[ui.sidebar.agents]
+rows = [["state_icon", "state_text"], ["agent"]]</code></pre>
+            <a href="{{root}}assets/status-labels.toml" download="status-labels.toml">{{herdr.labelsDownload}}</a>
+          </article>
+          <article>
+            <span class="step">04</span>
+            <h3>{{herdr.check}}</h3>
+            <p>{{herdr.checkBody}}</p>
+            <pre dir="ltr"><code>herdr config check</code></pre>
+          </article>
+          <article>
+            <span class="step">05</span>
+            <h3>{{herdr.update}}</h3>
+            <p>{{herdr.restore}}</p>
+          </article>
+        </div>
+      </section>
+      <section class="guide-support">
+        <p class="inspiration">{{guide.inspiration.eyebrow}}</p>
+        <p>
+          {{ghostty.support.body}}
+        </p>
+        <p>
+          {{guide.support.optional}}
+          <a class="support-link" href="https://www.palestinercs.org/en/donation" target="_blank" rel="noopener">{{support.name}}</a>.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">{{guide.home}}</a
+      ><a href="https://github.com/far-ouq/knafeh">{{guide.footer.github}}</a
+      ><span>{{footer.copyright}}</span>
+    </footer>
+  </body>
+</html>
