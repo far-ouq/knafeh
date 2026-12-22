@@ -20,4 +20,4 @@ oh-my-posh init pwsh --config $config | Invoke-Expression
 
 These commands only affect the current shell session. They do not edit a shell profile. To undo the test, close that shell or start a fresh one. For permanent setup, follow the official installation guide for your shell and add the corresponding init command to its profile yourself.
 
-The prompt uses plain ASCII and does not require a Nerd Font. Colors are intended for a dark terminal background. Oh My Posh controls prompt text colors; it does not set the terminal background or palette.
+The prompt uses Unicode (`╭─` and `╰─❯`) and does not require a Nerd Font. Colors are intended for a dark terminal background. Oh My Posh controls prompt text colors; it does not set the terminal background or palette.

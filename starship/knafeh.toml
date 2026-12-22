@@ -2,9 +2,10 @@
 add_newline = false
 command_timeout = 500
 palette = 'knafeh'
-format = '$directory$git_branch$git_status$cmd_duration$line_break$status$character'
+format = '[╭─](cream) $directory$git_branch$git_status$cmd_duration$line_break[╰─](cream)$status$character'
 
 [palettes.knafeh]
+cream = '#EFE7D5'
 pistachio = '#BBDC99'
 amber = '#FFB859'
 gold = '#FFD27C'
@@ -45,11 +46,11 @@ style = 'time'
 
 [status]
 disabled = false
-format = '[exit $status]($style) '
+format = '[ exit $status]($style) '
 style = 'ember'
 success_symbol = ''
 
 [character]
-success_symbol = '[>](bold pistachio)'
-error_symbol = '[>](bold ember)'
-vimcmd_symbol = '[<](bold pistachio)'
+success_symbol = '[❯](bold pistachio)'
+error_symbol = '[❯](bold ember)'
+vimcmd_symbol = '[❮](bold pistachio)'

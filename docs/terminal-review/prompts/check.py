@@ -39,12 +39,14 @@ def check(state, status="0", duration="100"):
     ]:
         raw = run(app, *args)
         rendered = re.sub(r"\x1b\[[0-9;]*m", "", raw)
-        assert rendered.endswith("> ") and not rendered.startswith("\n"), repr(rendered)
+        assert rendered.endswith("❯ ") and not rendered.startswith("\n"), repr(rendered)
         plain = rendered.strip()
         print(app, state, repr(plain))
-        assert plain.isascii() and plain.count("\n") == 1
+        assert plain.count("\n") == 1
         top, marker = plain.splitlines()
-        assert marker == (">" if status == "0" else f"exit {status} >")
+        assert marker == ("╰─❯" if status == "0" else f"╰─ exit {status} ❯")
+        assert top.startswith("╭─ ")
+        top = top[3:]
         assert "bakery" in top
         assert ("[ro]" in top) == (state == "readonly")
         if state == "long":
@@ -60,7 +62,7 @@ def check(state, status="0", duration="100"):
             assert (symbol if app == "starship" else "*") in top
         else:
             assert not any(c in top for c in "*+?")
-        for key in ["gold", "pistachio" if status == "0" else "ember"]:
+        for key in ["cream", "gold", "pistachio" if status == "0" else "ember"]:
             assert ";".join(map(str, bytes.fromhex(palette[key][1:]))) in raw
 
 

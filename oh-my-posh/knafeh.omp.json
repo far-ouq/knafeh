@@ -2,6 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "version": 3,
   "palette": {
+    "cream": "#EFE7D5",
     "gold": "#FFD27C",
     "pistachio": "#BBDC99",
     "amber": "#FFB859",
@@ -17,7 +18,7 @@
           "type": "path",
           "style": "plain",
           "foreground": "p:gold",
-          "template": "<b>{{ .Path }}</b>{{ if not .Writable }} <p:ember>[ro]</>{{ end }}",
+          "template": "<p:cream>╭─</> <b>{{ .Path }}</b>{{ if not .Writable }} <p:ember>[ro]</>{{ end }}",
           "options": {
             "style": "folder"
           }
@@ -59,7 +60,7 @@
           "foreground_templates": [
             "{{ if ne .Code 0 }}p:ember{{ end }}"
           ],
-          "template": "{{ if ne .Code 0 }}exit {{ .Code }} {{ end }}<b>></b> ",
+          "template": "<p:cream>╰─</>{{ if ne .Code 0 }} exit {{ .Code }} {{ end }}<b>❯</b> ",
           "options": {
             "always_enabled": true
           }

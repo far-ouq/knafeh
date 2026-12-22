@@ -1,6 +1,6 @@
 # Knafeh for Starship
 
-A compact, two-line prompt using Knafeh's terminal palette. The first line shows the current folder, Git branch and working-tree state. Commands that take at least two seconds also show their duration. The second line shows the exit code on failure. The input marker is a plain ASCII `>` prompt: pistachio after success, Ember after failure. No Nerd Font is required.
+A compact, two-line prompt using Knafeh's terminal palette. The first line shows the current folder, Git branch and working-tree state. Commands that take at least two seconds also show their duration. The second line shows the exit code on failure. The `╰─❯` prompt ends in a colored arrow: pistachio after success, Ember after failure. No Nerd Font is required.
 
 ## Install
 
@@ -30,4 +30,4 @@ Remove the Starship initialization line from the shell profile if you added one.
 
 ## Verify
 
-Use `starship explain` to inspect the modules for the current directory. Try it in a Git repository with clean, modified, staged, and untracked files; run a command that fails; and run one that takes over two seconds. Check a narrow terminal width and a path outside a Git repository. The prompt uses ordinary ASCII symbols when glyph support is limited.
+Use `starship explain` to inspect the modules for the current directory. Try it in a Git repository with clean, modified, staged, and untracked files; run a command that fails; and run one that takes over two seconds. Check a narrow terminal width and a path outside a Git repository. Use a font that includes `╭─`, `╰─` and `❯`.
