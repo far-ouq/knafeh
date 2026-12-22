@@ -11,6 +11,29 @@ const { chromium } = require("playwright-core");
 const executablePath = process.env.CHROMIUM_PATH;
 const palette = JSON.parse(readFileSync(fileURLToPath(new URL("../../palette.json", import.meta.url)), "utf8")).palette;
 
+browserTest("wide screens keep the headline intact and preserve the preview width", async (browser, base) => {
+  const page = await browser.newPage();
+  await page.goto(base);
+  let previousWidth = 0;
+  for (const width of [1240, 1440, 1920, 2500, 3440, 5120]) {
+    await page.setViewportSize({ width, height: 1080 });
+    const { lines, previewWidth } = await page.evaluate(() => {
+      const text = document.querySelector(".hero h1").firstChild;
+      const start = text.data.indexOf("sweetness");
+      const word = new Range();
+      word.setStart(text, start);
+      word.setEnd(text, start + "sweetness".length);
+      return {
+        lines: word.getClientRects().length,
+        previewWidth: document.querySelector(".preview-wrap").clientWidth,
+      };
+    });
+    assert.equal(lines, 1, `sweetness stays whole at ${width}px`);
+    assert.ok(previewWidth >= previousWidth, `preview does not shrink at ${width}px`);
+    previousWidth = previewWidth;
+  }
+});
+
 browserTest("real browser swatches, screenshot hotspots, guide and responsive layout", async (browser, base) => {
     for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
       const context = await browser.newContext({ viewport, hasTouch: true });
@@ -247,6 +270,7 @@ browserTest("terminal comparison and guides expose released themes", async (brow
     await page.getByRole("button", { name: new RegExp(appNames[app], "i") }).tap();
     assert.equal(await page.locator(`[data-preview="${app}"]`).getAttribute("aria-hidden"), "false");
     assert.match(await page.locator("[data-main-cta]").getAttribute("href"), new RegExp(app === "vscode" ? "vscode" : app));
+    assert.equal(await page.locator(".token-detail").isVisible(), app === "vscode");
     assert.equal(await page.locator(".actions .text-link").isVisible(), app === "vscode");
   }
   await page.getByRole("button", { name: "VS Code" }).focus();
@@ -344,6 +368,22 @@ function browserTest(name, body) {
 }
 
 async function assertActive(page, color) {
+  const detail = page.locator(".token-detail");
+  assert.equal(await detail.getAttribute("data-token"), color);
+  const aligned = await detail.evaluate((frame) => {
+    const source = document.querySelector('[data-preview="vscode"] img');
+    const marker = document.querySelector(".hotspot.active").getBoundingClientRect();
+    const excerpt = frame.querySelector("img");
+    const center = (element, box) => {
+      const image = element.getBoundingClientRect();
+      return [(box.x + box.width / 2 - image.x) / image.width, (box.y + box.height / 2 - image.y) / image.height];
+    };
+    const token = center(source, marker);
+    const crop = center(excerpt, frame.getBoundingClientRect());
+    return excerpt.currentSrc === source.currentSrc && excerpt.width > source.width &&
+      crop.every((value, axis) => Math.abs(value - token[axis]) < 0.001);
+  });
+  assert.ok(aligned, `${color} detail magnifies the marked screenshot token`);
   assert.equal(await page.locator(`[data-preview="vscode"] [data-hotspot=${color}]`).evaluate((el) => el.classList.contains("active")), true, `${color} hotspot active`);
   assert.equal(await page.locator(`[data-swatch=${color}]`).getAttribute("aria-pressed"), "true", `${color} pressed`);
 }

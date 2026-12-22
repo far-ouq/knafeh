@@ -187,27 +187,32 @@
           >
             <button
               class="swatch selected"
-              data-swatch="rose"
+              data-swatch="rose" style="--sw: var(--rose)"
               aria-pressed="true"
             >
-              <i style="--sw: var(--rose)"></i
+              <i></i
               ><span>{{home.swatch.rose}}</span></button
-            ><button class="swatch" data-swatch="sky" aria-pressed="false">
-              <i style="--sw: var(--sky)"></i
+            ><button class="swatch" data-swatch="sky" style="--sw: var(--sky)" aria-pressed="false">
+              <i></i
               ><span>{{home.swatch.sky}}</span></button
-            ><button class="swatch" data-swatch="olive" aria-pressed="false">
-              <i style="--sw: var(--olive)"></i
+            ><button class="swatch" data-swatch="olive" style="--sw: var(--olive)" aria-pressed="false">
+              <i></i
               ><span>{{home.swatch.olive}}</span></button
-            ><button class="swatch" data-swatch="cobalt" aria-pressed="false">
-              <i style="--sw: var(--cobalt)"></i
+            ><button class="swatch" data-swatch="cobalt" style="--sw: var(--cobalt)" aria-pressed="false">
+              <i></i
               ><span>{{home.swatch.cobalt}}</span></button
-            ><button class="swatch" data-swatch="wheat" aria-pressed="false">
-              <i style="--sw: var(--wheat)"></i><span>{{home.swatch.wheat}}</span>
+            ><button class="swatch" data-swatch="wheat" style="--sw: var(--wheat)" aria-pressed="false">
+              <i></i><span>{{home.swatch.wheat}}</span>
             </button>
           </div>
-          <p class="swatch-note" aria-live="polite">
-            {{home.swatch.note.rose}}
-          </p>
+          <div class="swatch-detail">
+            <span class="token-detail" data-token="rose" aria-hidden="true">
+              <img src="{{root}}assets/typescript.png" width="1240" height="1212" alt="" />
+            </span>
+            <p class="swatch-note" aria-live="polite">
+              {{home.swatch.note.rose}}
+            </p>
+          </div>
           <nav
             class="terminal-guide-links"
             aria-label="{{home.guides.label}}"

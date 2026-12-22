@@ -16,6 +16,7 @@ languageSelect?.addEventListener("change", () => {
 const swatches = [...document.querySelectorAll("[data-swatch]")];
 if (swatches.length) {
   const appButtons = [...document.querySelectorAll("[data-app]")];
+  const detail = document.querySelector(".token-detail");
   let currentApp = "vscode";
 
   function terminalColor(color) {
@@ -36,6 +37,8 @@ if (swatches.length) {
     document.querySelectorAll(`[data-preview="${currentApp}"] [data-hotspot]`).forEach((target) =>
       target.classList.toggle("active", target.dataset.hotspot === color),
     );
+    detail.hidden = currentApp !== "vscode";
+    detail.dataset.token = color;
     const terminalColorKey = terminalColor(color);
     const note = currentApp === "vscode"
       ? translate(`home.swatch.note.${color}`)
@@ -45,7 +48,8 @@ if (swatches.length) {
           ? `\u2066${terminalHex(terminalColorKey)}\u2069`
           : terminalHex(terminalColorKey),
       });
-    document.querySelector(".swatch-note").textContent = note;
+    const description = document.querySelector(".swatch-note");
+    if (description.textContent !== note) description.textContent = note;
   }
   function activateApp(app, focus = false) {
     currentApp = app;
@@ -67,8 +71,8 @@ if (swatches.length) {
     swatches.forEach((button) => {
       const color = button.dataset.swatch;
       const labelKey = app === "vscode" ? `home.swatch.${color}` : `color.${terminalColor(color)}`;
-      button.querySelector("span").textContent = translate(labelKey);
-      button.querySelector("i").style.backgroundColor = app === "vscode" ? "" : terminalHex(terminalColor(color));
+      button.querySelector("span").textContent = translate(labelKey).replace(" · ", "\n");
+      button.style.setProperty("--sw", app === "vscode" ? `var(--${color})` : terminalHex(terminalColor(color)));
     });
     const cta = document.querySelector("[data-main-cta]");
     cta.href = app === "vscode" ? "./vscode/" : `${app}/`;
