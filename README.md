@@ -2,7 +2,9 @@
 
 **English** &ensp; [العربية](vscode/docs/ar.md) &ensp; [Українська](vscode/docs/uk.md) &ensp; [简体中文](vscode/docs/zh-CN.md) &ensp; [Español](vscode/docs/es.md) &ensp; [Português (Brasil)](vscode/docs/pt-BR.md) &ensp; [日本語](vscode/docs/ja.md) &ensp; [Français](vscode/docs/fr.md) &ensp; [Türkçe](vscode/docs/tr.md)
 
-**Knafeh** is a warm dark theme for Visual Studio Code, Ghostty and Windows Terminal, with matching shell prompts for [Oh My Posh](https://knafeh.dev/oh-my-posh/) and [Starship](https://knafeh.dev/starship/). Its colors come from the pastry: a golden crust, a layer of cream and a scattering of pistachios. The palette is also inspired by Palestinian heritage.
+**Knafeh** is a warm dark theme for Visual Studio Code, Ghostty and Windows Terminal, with matching shell prompts for [Oh My Posh](https://knafeh.dev/oh-my-posh/) and [Starship](https://knafeh.dev/starship/).
+
+The theme takes its name and colors from كنافة, the Palestinian pastry with a golden crust, a layer of cream and a scattering of pistachios.
 
 **[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Explore Knafeh](https://knafeh.dev/)
 
