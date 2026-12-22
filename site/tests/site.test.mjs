@@ -450,3 +450,50 @@ for (const app of ["herdr", "codex", "opencode"]) {
     await context.close();
   });
 }
+
+browserTest("command controls copy exactly, report failure and track overflow", async (browser, base) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
+  const page = await context.newPage();
+  page.setDefaultTimeout(4000);
+  for (const path of ["/ghostty/", "/ar/ghostty/", "/vscode/"]) {
+    await page.goto(base + path);
+    const blocks = page.locator(".install pre");
+    const tools = page.locator(".command-tools");
+    const expected = path.includes("ghostty") ? 2 : 1;
+    assert.equal(await tools.count(), expected);
+    for (let i = 0; i < expected; i++) {
+      await tools.nth(i).locator("button:visible").press("Enter");
+      await tools.nth(i).locator('[role="status"]').waitFor({ state: "visible" });
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await blocks.nth(i).textContent());
+    }
+  }
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.getByRole("button", { name: "Copy commands" }).click();
+  assert.match(await page.locator('[role="status"]').innerText(), /Copy failed/);
+  await page.getByRole("button", { name: "Select commands" }).press("Enter");
+  assert.equal(await page.evaluate(() => window.getSelection().toString()), await page.locator(".install pre").textContent());
+  const hint = page.getByText("Scroll sideways for full commands");
+  await hint.waitFor({ state: "visible" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await hint.waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".install pre").evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  await context.close();
+});
+
+browserTest("desktop directory and preview controls stay put as the columns change height", async (browser, base) => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(base);
+  const positions = () => page.evaluate(() =>
+    [".app-directory summary", ".app-switcher"].map(selector => document.querySelector(selector).getBoundingClientRect().top)
+  );
+  const initial = await positions();
+  await page.locator(".app-directory summary").click();
+  assert.deepEqual(await positions(), initial);
+  await page.locator("[data-app=ghostty]").click();
+  assert.deepEqual(await positions(), initial);
+  await page.locator(".app-directory summary").click();
+  assert.deepEqual(await positions(), initial);
+});

@@ -60,6 +60,7 @@ if (swatches.length) {
     });
     document.querySelectorAll("[data-preview]").forEach((preview) => {
       const active = preview.dataset.preview === app;
+      if (active) document.querySelector(".full-preview").href = preview.querySelector("img").src;
       preview.hidden = !active;
       preview.setAttribute("aria-hidden", String(!active));
     });
@@ -77,7 +78,11 @@ if (swatches.length) {
     const cta = document.querySelector("[data-main-cta]");
     cta.href = app === "vscode" ? "./vscode/" : `${app}/`;
     const ctaKey = app === "vscode" ? "home.hero.cta.vscode" : "home.hero.cta.terminal";
-    const product = app === "ghostty" ? "Ghostty" : "Windows Terminal";
+    const product = document.querySelector('[data-app][aria-pressed="true"]').textContent.trim();
+    document.querySelector(".closing a").href = cta.href;
+    document.querySelectorAll("[data-closing-app]").forEach((label) => {
+      label.textContent = product;
+    });
     cta.textContent = translate(ctaKey, { app: product });
     select(document.querySelector(".swatch.selected")?.dataset.swatch || "rose");
   }
@@ -116,6 +121,53 @@ if (workspace) {
       fullSize.href = view.dataset.src;
       image.alt = view.dataset.alt;
       caption.textContent = view.dataset.alt;
+    });
+  }
+}
+
+if (messages["command.copy"]) {
+  for (const block of document.querySelectorAll(".install pre")) {
+    const tools = document.createElement("div");
+    tools.className = "command-tools";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = translate("command.copy");
+    const select = document.createElement("button");
+    select.type = "button";
+    select.hidden = true;
+    select.textContent = translate("command.select");
+    select.addEventListener("click", () => {
+      window.getSelection().selectAllChildren(block.querySelector("code"));
+    });
+    const hint = document.createElement("span");
+    hint.textContent = translate("command.scroll");
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    tools.append(copy, select, hint, status);
+    block.before(tools);
+
+    const checkOverflow = () => {
+      const overflow = block.scrollWidth > block.clientWidth;
+      hint.hidden = !overflow;
+      if (overflow) block.tabIndex = 0;
+      else block.removeAttribute("tabindex");
+    };
+    new ResizeObserver(checkOverflow).observe(block);
+    checkOverflow();
+
+    let reset;
+    copy.addEventListener("click", async () => {
+      clearTimeout(reset);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(block.textContent);
+        select.hidden = true;
+        status.textContent = translate("command.copied");
+        reset = setTimeout(() => { status.textContent = ""; }, 3000);
+      } catch {
+        select.hidden = false;
+        status.textContent = translate("command.failed");
+      }
     });
   }
 }

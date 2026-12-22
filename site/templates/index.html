@@ -50,6 +50,31 @@
             >
           </div>
           <p class="micro">{{home.hero.micro}}</p>
+          <details class="app-directory">
+            <summary>{{home.apps.all}}</summary>
+            <nav aria-label="{{home.apps.all}}">
+              <div>
+                <strong>{{home.apps.editor}}</strong>
+                <a href="vscode/" dir="ltr">VS Code</a>
+              </div>
+              <div>
+                <strong>{{home.apps.terminals}}</strong>
+                <a href="ghostty/" dir="ltr">Ghostty</a>
+                <a href="windows-terminal/" dir="ltr">Windows Terminal</a>
+              </div>
+              <div>
+                <strong>{{prompt.heading}}</strong>
+                <a href="oh-my-posh/" dir="ltr">Oh My Posh</a>
+                <a href="starship/" dir="ltr">Starship</a>
+              </div>
+              <div>
+                <strong>{{home.apps.tools}}</strong>
+                <a href="herdr/" dir="ltr">Herdr</a>
+                <a href="codex/" dir="ltr">Codex</a>
+                <a href="opencode/" dir="ltr">OpenCode</a>
+              </div>
+            </nav>
+          </details>
         </div>
         <div class="preview-wrap">
           <nav
@@ -177,7 +202,9 @@
               <span
                 ><i class="live-dot"></i>
                 <span data-app-name>{{home.preview.appName.vscode}}</span></span
-              ><span>{{home.preview.chooseColor}}</span>
+              >
+              <a class="full-preview" href="{{root}}assets/typescript.png" target="_blank" rel="noopener">{{home.preview.full}}</a>
+              <span>{{home.preview.chooseColor}}</span>
             </figcaption>
           </figure>
           <div
@@ -286,7 +313,7 @@
         </div>
         <div>
           <a class="button primary" href="./vscode/"
-            >{{home.closing.cta}}</a
+            ><span>{{home.closing.cta}}</span></a
           >
           <p class="micro">
             {{home.closing.micro}}

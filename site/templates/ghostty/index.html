@@ -25,6 +25,7 @@
     <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
     <link rel="stylesheet" href="{{root}}styles.css" />
     <script src="{{root}}metrics.js" defer></script>
+    {{messages}}
     <script src="{{root}}app.js" defer></script>
   </head>
   <body>
@@ -47,6 +48,10 @@
           >
         </p>
         <p class="micro">{{ghostty.hero.micro}}</p>
+        <nav class="actions">
+          <a href="#trial">{{ghostty.install.candidate.title}}</a>
+          <a href="#permanent">{{ghostty.install.permanent.title}}</a>
+        </nav>
       </section>
       <figure class="screenshot">
         <div class="terminal-crop ghostty-crop">
@@ -55,15 +60,15 @@
             alt="{{ghostty.image.alt}}"
           />
         </div>
-        <figcaption>{{ghostty.image.caption}} {{terminal.statusContrast}}</figcaption>
+        <figcaption>
+          <a class="full-preview" href="{{root}}assets/ghostty.png" target="_blank" rel="noopener">{{home.preview.full}}</a>
+          {{ghostty.image.caption}} {{terminal.statusContrast}}
+        </figcaption>
       </figure>
-      <section class="install">
-        <div>
-          <h2>{{ghostty.install.title}}</h2>
-        </div>
+      <section id="trial" class="install" data-ghostty-path>
+        <h2>{{ghostty.install.title}}</h2>
         <div>
           <article>
-            <span class="step">01</span>
             <h3>{{ghostty.install.candidate.title}}</h3>
             <p>
               {{ghostty.install.candidate.body}}
@@ -79,27 +84,29 @@ printf 'theme = Knafeh\n' &gt; "$trial_dir/ghostty/config" &amp;&amp;
             </p>
           </article>
           <article>
-            <span class="step">02</span>
-            <h3>{{ghostty.install.permanent.title}}</h3>
-            <p>{{ghostty.install.permanent.body}}</p>
-            <pre><code>config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
-mkdir -p "$config_dir/themes"
-install -m 644 ./knafeh "$config_dir/themes/Knafeh"</code></pre>
-            <p>{{ghostty.install.permanent.rollback}}</p>
-          </article>
-          <article>
-            <span class="step">↻</span>
             <h3>{{ghostty.install.update.title}}</h3>
             <p>
               {{ghostty.install.update.body}}
             </p>
           </article>
           <article>
-            <span class="step">↶</span>
             <h3>{{ghostty.install.restore.title}}</h3>
             <p>
               {{ghostty.install.restore.body}}
             </p>
+          </article>
+        </div>
+      </section>
+      <section id="permanent" class="install" data-ghostty-path>
+        <h2>{{ghostty.install.permanent.title}}</h2>
+        <div>
+          <p>{{ghostty.permanent.prepare}}</p>
+          <article>
+            <p>{{ghostty.install.permanent.body}}</p>
+            <pre><code>config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+mkdir -p "$config_dir/themes"
+install -m 644 ./knafeh "$config_dir/themes/Knafeh"</code></pre>
+            <p>{{ghostty.install.permanent.rollback}}</p>
           </article>
         </div>
       </section>

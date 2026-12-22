@@ -19,6 +19,7 @@
     <link rel="icon" type="image/png" sizes="256x256" href="{{root}}assets/knafeh.png" />
     <link rel="stylesheet" href="{{root}}styles.css" />
     <script src="{{root}}metrics.js" defer></script>
+    {{messages}}
     <script src="{{root}}app.js" defer></script>
   </head>
   <body>
@@ -29,7 +30,7 @@
         ></a
       >{{languageSwitcher}}<a class="quiet-link" href="../">{{guide.back}}</a>
     </header>
-    <main class="guide">
+    <main class="guide vscode-guide">
       <section class="guide-hero">
         <h1><span class="app-name">{{vscode.hero.eyebrow}}</span>{{vscode.hero.title}}</h1>
         <p class="intro">
@@ -56,6 +57,7 @@
           alt="{{vscode.image.alt}}"
         />
         <figcaption>
+          <a class="full-preview" href="{{root}}assets/typescript.png" target="_blank" rel="noopener">{{home.preview.full}}</a>
           {{vscode.image.caption}}
         </figcaption>
       </figure>

@@ -154,11 +154,12 @@ def render(template, locale, page, catalogs):
     template = template.replace("{{languageSwitcher}}", language_switcher(catalog, locale, page))
     template = template.replace("{{lang}}", escape(locale, quote=True))
     template = template.replace("{{dir}}", "rtl" if locale == "ar" else "ltr")
-    if page == "index.html":
+    if "{{messages}}" in template:
+        prefixes = ("home.swatch.", "home.preview.appName.", "home.hero.cta.", "color.") if page == "index.html" else ("command.",)
         messages = {
             key: value
             for key, value in catalog.items()
-            if key.startswith(("home.swatch.", "home.preview.appName.", "home.hero.cta.", "color."))
+            if key.startswith(prefixes)
         }
         payload = json.dumps(messages, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
@@ -167,8 +168,6 @@ def render(template, locale, page, catalogs):
             "{{messages}}",
             '<script id="messages" type="application/json">' + payload + "</script>",
         )
-    else:
-        template = template.replace("{{messages}}", "")
 
     def substitute(match):
         key = match.group(1)
@@ -193,11 +192,15 @@ def render(template, locale, page, catalogs):
         if page in PROMPTS:
             value = value.replace("{app}", PROMPTS[page]["app"])
         allowed = re.compile(r"(</?(?:em|br|code|kbd|strong)\s*/?>|<bdi dir=\"ltr\">|</bdi>)")
-        return "".join(
+        html = "".join(
             part if allowed.fullmatch(part) else escape(part, quote=True)
             for part in re.split(allowed, value)
             if part
         )
+
+        if key in ("home.closing.title", "home.closing.cta"):
+            return html.replace("{app}", '<bdi data-closing-app>VS Code</bdi>')
+        return html
 
     rendered = TOKEN.sub(substitute, template)
     rendered = rendered.replace("</head>", f"    {alternate_links(page)}\n  </head>")

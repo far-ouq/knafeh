@@ -152,7 +152,7 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
                 : app === "vscode"
                 ? ["vscode.install.marketplace.title", "vscode.install.offline.title", "vscode.install.update.title"]
                 : app === "ghostty"
-                  ? ["ghostty.install.candidate.title", "ghostty.install.permanent.title", "ghostty.install.update.title", "ghostty.install.restore.title"]
+                  ? ["ghostty.install.candidate.title", "ghostty.install.update.title", "ghostty.install.restore.title"]
                   : ["windowsTerminal.install.candidate.title", "windowsTerminal.install.update.title", "windowsTerminal.install.restore.title"];
               const catalog = JSON.parse(await readFile(new URL(`../locales/${locale}.json`, import.meta.url), "utf8"));
               assert.deepEqual(await page.locator(".install article h3").allTextContents(), promptName ? ["Bash", "PowerShell"] : stepKeys.map((key) => catalog[key]), `${locale}/${app} has localized install, update, and restore steps`);
@@ -230,7 +230,11 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
                 assert.equal(await page.locator(".install a").first().evaluate(el => new URL(el.href).pathname), routeFor(locale, "ghostty"));
               }
               if (app === "ghostty") {
-                const permanent = page.locator(".install article").nth(1);
+                assert.deepEqual(await page.locator("[data-ghostty-path]").evaluateAll(nodes => nodes.map(node => node.id)), ["trial", "permanent"]);
+                assert.equal(await page.locator("#permanent h2").innerText(), catalog["ghostty.install.permanent.title"]);
+                assert.equal(await page.locator("#trial h2").textContent(), catalog["ghostty.install.title"].replace(/<br\s*\/?\s*>/g, ""));
+                assert.deepEqual(await page.locator("nav.actions a").evaluateAll(links => links.map(link => link.hash)), ["#trial", "#permanent"]);
+                const permanent = page.locator("#permanent");
                 const permanentText = await permanent.innerText();
                 assert.ok(permanentText.includes("$XDG_CONFIG_HOME/ghostty/themes") && permanentText.includes("~/.config/ghostty/themes"), `${locale}/ghostty documents the theme directory and default path`);
                 assert.ok(permanentText.includes("theme = Knafeh"), `${locale}/ghostty documents the theme setting`);
@@ -238,6 +242,11 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
               const screenshots = await page.locator(".screenshot img").all();
               assert.equal(screenshots.length, app === "opencode" ? 2 : 1);
               for (const image of screenshots) {
+                const fullSize = await image.evaluate(img => {
+                  const link = img.closest("figure").querySelector("a");
+                  return link?.href === img.src && link.innerText.trim() !== "";
+                });
+                assert.ok(fullSize, `${locale}/${app} links to the full-size screenshot`);
                 await image.evaluate(img => img.decode());
                 assert.ok(await image.evaluate(img => img.naturalWidth > 0), `${locale}/${app} screenshot loads`);
               }
@@ -245,7 +254,7 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
               if (locale === "ar" && app === "ghostty") {
                 assert.equal(await page.locator(".brand b").evaluate((el) => getComputedStyle(el).direction), "rtl", "Arabic brand remains RTL");
                 assert.ok((await page.locator(".install pre, .install code").evaluateAll((els) => els.map((el) => getComputedStyle(el).direction))).every((direction) => direction === "ltr"), "Arabic code and commands stay LTR");
-                const shortcuts = await page.locator(".install article:nth-child(2) bdi, .install article:nth-child(3) bdi").evaluateAll((sequences) => sequences.map((sequence) => ({
+                const shortcuts = await page.locator("#trial article:nth-of-type(2) bdi, #permanent bdi").evaluateAll((sequences) => sequences.map((sequence) => ({
                   direction: getComputedStyle(sequence).direction,
                   keys: [...sequence.querySelectorAll("kbd")].map((key) => ({ text: key.textContent, direction: getComputedStyle(key).direction, x: key.getBoundingClientRect().left })),
                 })));
@@ -405,15 +414,32 @@ test("homepage previews switch by keyboard and touch with matching color labels"
         return route.continue();
       });
       await page.goto(`${base}${routeFor(locale, "home")}`, { waitUntil: "domcontentloaded" });
+      const directory = page.locator(".app-directory");
+      await directory.locator("summary").press("Enter");
+      const guides = ["vscode", "ghostty", "windows-terminal", "oh-my-posh", "starship", "herdr", "codex", "opencode"];
+      assert.deepEqual(await directory.locator("a:visible").evaluateAll(links => links.map(link => link.pathname)), guides.map(app => routeFor(locale, app)));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await directory.locator("summary").tap();
+      if (locale === "ar") assert.doesNotMatch(await page.locator("body").innerText(), /CLI \+ Desktop|Knafeh contributors/);
       const tabs = page.locator(".app-switcher button");
+      const checkClosing = async (app, name) => {
+        const full = page.locator(".full-preview");
+        assert.equal(await full.innerText(), translations["home.preview.full"]);
+        assert.equal(await full.evaluate(link => link.href), await page.locator("[data-preview]:visible img").evaluate(img => img.src));
+        assert.equal(await page.locator(".closing a").evaluate(link => link.pathname), routeFor(locale, app));
+        assert.deepEqual(await page.locator("[data-closing-app]").allTextContents(), [name, name]);
+      };
+      await checkClosing("vscode", "VS Code");
       assert.equal(await tabs.count(), 3, `${locale} offers three previews`);
       const direction = await page.locator("[data-app=ghostty]").evaluate((el) => getComputedStyle(el).direction);
       assert.equal(direction, locale === "ar" ? "rtl" : "ltr", `${locale} application controls use the locale direction`);
       await tabs.nth(1).focus();
       await tabs.nth(1).press("Enter");
       assert.equal(await tabs.nth(1).getAttribute("aria-pressed"), "true", `${locale} switches preview with keyboard`);
+      await checkClosing("ghostty", "Ghostty");
       await tabs.nth(1).press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
       assert.equal(await tabs.nth(2).getAttribute("aria-pressed"), "true", `${locale} advances using its visual forward arrow`);
+      await checkClosing("windows-terminal", "Windows Terminal");
       const colors = [["rose", palette.palette.ember], ["sky", palette.palette.sky], ["olive", palette.palette.olive], ["cobalt", palette.palette.cobalt], ["wheat", palette.palette.wheat]];
       for (const [id, hex] of colors) {
         await page.locator(`[data-swatch="${id}"]`).tap();
@@ -444,7 +470,7 @@ test("Arabic Ghostty shortcut stays LTR as one sequence without changing code", 
   const html = await readFile(`${root}ar/ghostty/index.html`, "utf8");
   assert.match(html, /<bdi dir="ltr"><kbd>Ctrl<\/kbd>\+<kbd>Shift<\/kbd>\+<kbd>,<\/kbd><\/bdi>/);
   assert.doesNotMatch(html, /<bdi[^>]+>كنافة/);
-  assert.match(html, /<code>cp \.\/knafeh &quot;\$trial_dir\/ghostty\/themes\/Knafeh&quot;<\/code>/);
+  assert.match(html, /cp \.\/knafeh "\$trial_dir\/ghostty\/themes\/Knafeh"/);
 });
 
 function routeFor(locale, app) {

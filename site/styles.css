@@ -202,7 +202,8 @@ h2 em {
   font-size: 0.82rem;
   gap: 6px 14px;
   flex-wrap: wrap;
-  margin: 20px 0 10px;
+  align-items: center;
+  margin-block: 8px;
 }
 .live-dot {
   display: inline-block;
@@ -914,3 +915,96 @@ pre {
 .digest { margin-block: .7rem 1rem; font-size: .85rem; color: var(--muted); }
 .digest summary { cursor: pointer; padding-block: .7rem; width: fit-content; }
 .digest code { display: block; overflow-wrap: anywhere; text-align: left; }
+
+.app-directory {
+  margin-top: .5rem;
+  font-size: .92rem;
+}
+.app-directory summary {
+  color: var(--amber);
+  width: fit-content;
+  cursor: pointer;
+  padding-block: .85rem;
+}
+.app-directory nav > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  border-top: 1px solid #ffffff1a;
+  padding-block: .4rem;
+}
+.app-directory strong {
+  color: var(--body);
+  font-size: .85rem;
+  flex-basis: 100%;
+}
+.app-directory a,
+.guide-hero nav.actions a {
+  color: var(--amber);
+  padding-block: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.app-directory :focus-visible,
+.command-tools button:focus-visible,
+.install pre:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.install[data-ghostty-path] article {
+  padding-inline: 0;
+}
+[data-ghostty-path] article:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+[data-ghostty-path] h2 { text-wrap: balance; }
+.command-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.command-tools button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  color: var(--amber);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+.command-tools button:hover { background: var(--raised); }
+.command-tools [role="status"]:empty { position: absolute; }
+.command-tools [role="status"] { color: var(--cream); }
+.command-tools + pre { margin-top: .4rem; }
+[data-ghostty-path] > div > p { color: var(--body); line-height: 1.7; margin-top: 0; }
+
+/* Keep the disclosure and preview controls stationary as either column grows. */
+@media (min-width: 851px) {
+  .hero { align-items: start; }
+  .hero-copy { padding-top: min(5vw, 62px); }
+}
+
+.full-preview {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--amber);
+  text-underline-offset: .24em;
+  cursor: zoom-in;
+}
+.screenshot .full-preview { margin-inline-end: .75rem; }
+.screenshot a > .full-preview { font-size: .85rem; text-decoration: underline; }
+.screenshot a:has(.full-preview) + figcaption { margin-top: 0; }
+.vscode-guide .install p,
+.vscode-guide .guide-support p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+.vscode-guide .install h3 + p { text-wrap: balance; }
