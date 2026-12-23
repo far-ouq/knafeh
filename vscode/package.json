@@ -2,7 +2,7 @@
   "name": "knafeh",
   "displayName": "Knafeh",
   "description": "A warm dark theme for VS Code. Cream text on charcoal, with Rose for types, Pistachio for strings and Ember for errors.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "knafeh",
   "icon": "knafeh.png",
   "files": [
