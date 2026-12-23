@@ -2,7 +2,7 @@
 
 [English](../README.md) &ensp; [العربية](ar.md) &ensp; [Українська](uk.md) &ensp; [简体中文](zh-CN.md) &ensp; **Español** &ensp; [Português (Brasil)](pt-BR.md) &ensp; [日本語](ja.md) &ensp; [Français](fr.md) &ensp; [Türkçe](tr.md)
 
-**Knafeh** es un tema oscuro de tonos cálidos para Visual Studio Code. Su paleta se inspira en el postre del mismo nombre: una corteza dorada, una capa de crema y un puñado de pistachos.
+**Knafeh** es un tema oscuro de tonos cálidos para Visual Studio Code. Su paleta se inspira en el postre del mismo nombre: una corteza dorada, una capa de queso nabulsi y un puñado de pistachos.
 
 **[Instalar Knafeh desde VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Vista previa del tema](https://knafeh.dev/es/)
 

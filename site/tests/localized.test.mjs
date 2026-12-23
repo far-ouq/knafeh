@@ -134,6 +134,8 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
             assert.equal(await page.locator("html").getAttribute("dir"), locale === "ar" ? "rtl" : "ltr");
             const promptName = { starship: "Starship", "oh-my-posh": "Oh My Posh" }[app];
             if (app === "home") {
+              const pastry = page.locator(".hero img.pastry");
+              assert.ok(await pastry.evaluate(img => img.naturalWidth > 0 && img.clientWidth >= 96), "hero pastry loads at a readable size");
               assert.ok(await page.locator('.herdr-link a[href="herdr/"]').isVisible());
               assert.ok(await page.locator('.opencode-link a[href="opencode/"]').isVisible());
               assert.ok(await page.locator('.codex-link a[href="codex/"]').isVisible());

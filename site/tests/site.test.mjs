@@ -11,6 +11,17 @@ const { chromium } = require("playwright-core");
 const executablePath = process.env.CHROMIUM_PATH;
 const palette = JSON.parse(readFileSync(fileURLToPath(new URL("../../palette.json", import.meta.url)), "utf8")).palette;
 
+browserTest("the pastry colors match the theme", async (browser, base) => {
+  const page = await browser.newPage();
+  await page.goto(base);
+  const colors = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    return ["wheat", "cream", "olive"].map(name => style.getPropertyValue("--" + name).trim().toUpperCase());
+  });
+  assert.deepEqual(colors, [palette.wheat, palette.pearl, palette.olive], "Gold, Cream and Pistachio match the theme");
+  await page.close();
+});
+
 browserTest("wide screens keep the headline intact and preserve the preview width", async (browser, base) => {
   const page = await browser.newPage();
   await page.goto(base);

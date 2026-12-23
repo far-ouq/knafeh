@@ -2,7 +2,7 @@
 
 [English](../README.md) &ensp; [العربية](ar.md) &ensp; [Українська](uk.md) &ensp; **简体中文** &ensp; [Español](es.md) &ensp; [Português (Brasil)](pt-BR.md) &ensp; [日本語](ja.md) &ensp; [Français](fr.md) &ensp; [Türkçe](tr.md)
 
-**Knafeh** 是一款暖色调的 Visual Studio Code 深色主题。配色灵感来自同名甜点：金黄的酥皮、绵密的奶油和撒在上面的开心果碎。
+**Knafeh** 是一款暖色调的 Visual Studio Code 深色主题。配色灵感来自同名甜点：金黄的酥皮、温热的纳布卢斯奶酪和撒在上面的开心果碎。
 
 **[从 VS Code 扩展市场安装 Knafeh](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [预览主题](https://knafeh.dev/zh-CN/)
 

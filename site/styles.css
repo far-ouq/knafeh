@@ -112,6 +112,13 @@ footer a {
   align-items: center;
   min-height: 650px;
 }
+.pastry {
+  display: block;
+  width: clamp(6rem, 10vw, 9rem);
+  height: auto;
+  margin-block: -0.5rem 0.75rem;
+  margin-inline-start: clamp(-0.75rem, -0.85vw, -0.5rem);
+}
 .app-name,
 .inspiration {
   display: block;
@@ -988,7 +995,6 @@ pre {
 /* Keep the disclosure and preview controls stationary as either column grows. */
 @media (min-width: 851px) {
   .hero { align-items: start; }
-  .hero-copy { padding-top: min(5vw, 62px); }
 }
 
 .full-preview {
