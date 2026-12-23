@@ -4,7 +4,7 @@
 
 **Knafeh** is a warm dark theme for Visual Studio Code.
 
-The theme takes its name and colors from كنافة, the Palestinian pastry with a golden crust, a layer of cream and a scattering of pistachios.
+The theme takes its name and colors from كنافة, the Palestinian pastry with a golden crust, a layer of Nabulsi cheese and a scattering of pistachios.
 
 **[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Preview the theme](https://knafeh.dev/)
 

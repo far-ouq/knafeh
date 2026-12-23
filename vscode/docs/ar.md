@@ -4,7 +4,7 @@
 
 <div dir="rtl" lang="ar">
 
-سمة **كنافة** الداكنة لمحرّر Visual Studio Code تستمدّ ألوانها الدافئة من قشرة الكنافة الذهبية وطبقة القشطة ورشّة الفستق.
+سمة **كنافة** الداكنة لمحرّر Visual Studio Code تستمدّ ألوانها الدافئة من قشرة الكنافة الذهبية وطبقة الجبنة النابلسية ورشّة الفستق.
 
 **[ثبّت كنافة من متجر VS Code](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [عاين السمة](https://knafeh.dev/ar/)
 

@@ -2,7 +2,7 @@
 
 [English](../README.md) &ensp; [العربية](ar.md) &ensp; [Українська](uk.md) &ensp; [简体中文](zh-CN.md) &ensp; [Español](es.md) &ensp; [Português (Brasil)](pt-BR.md) &ensp; [日本語](ja.md) &ensp; [Français](fr.md) &ensp; **Türkçe**
 
-**Knafeh**, Visual Studio Code için sıcak tonlarda koyu bir temadır. Renklerini künefenin altın sarısı kabuğundan, kremasından ve üzerine serpilen Antep fıstığından alır.
+**Knafeh**, Visual Studio Code için sıcak tonlarda koyu bir temadır. Renklerini künefenin altın sarısı kabuğundan, Nablus peynirinden ve üzerine serpilen Antep fıstığından alır.
 
 **[Knafeh’i VS Code Marketplace’ten yükleyin](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Temayı önizleyin](https://knafeh.dev/tr/)
 

@@ -2,7 +2,7 @@
 
 [English](../README.md) &ensp; [العربية](ar.md) &ensp; [Українська](uk.md) &ensp; [简体中文](zh-CN.md) &ensp; [Español](es.md) &ensp; [Português (Brasil)](pt-BR.md) &ensp; **日本語** &ensp; [Français](fr.md) &ensp; [Türkçe](tr.md)
 
-**Knafeh** は Visual Studio Code 向けの暖かみのあるダークテーマです。きつね色の生地とクリームの層に刻んだピスタチオを散らしたお菓子、クナーファの色を取り入れました。
+**Knafeh** は Visual Studio Code 向けの暖かみのあるダークテーマです。きつね色の生地とナブルシチーズの層に刻んだピスタチオを散らしたお菓子、クナーファの色を取り入れました。
 
 **[VS Code Marketplace から Knafeh をインストール](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [テーマをプレビュー](https://knafeh.dev/ja/)
 

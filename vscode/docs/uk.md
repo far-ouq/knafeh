@@ -2,7 +2,7 @@
 
 [English](../README.md) &ensp; [العربية](ar.md) &ensp; **Українська** &ensp; [简体中文](zh-CN.md) &ensp; [Español](es.md) &ensp; [Português (Brasil)](pt-BR.md) &ensp; [日本語](ja.md) &ensp; [Français](fr.md) &ensp; [Türkçe](tr.md)
 
-У темній темі **Knafeh** для Visual Studio Code переважають теплі відтінки. На цю палітру надихнула кнафе, десерт із золотистою скоринкою, ніжним кремом і подрібненими фісташками.
+У темній темі **Knafeh** для Visual Studio Code переважають теплі відтінки. На цю палітру надихнула кнафе, десерт із золотистою скоринкою, наблуським сиром і подрібненими фісташками.
 
 **[Установити Knafeh із VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Переглянути тему](https://knafeh.dev/uk/)
 
