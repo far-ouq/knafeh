@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Updated the pastry icon and README banner with finer strands.
+- Clarified the Palestinian pastry inspiration and Nabulsi cheese filling in the documentation. Theme colors are unchanged.
+
 ## 1.0.2
 
 - The palette now calls the type color Rose and the error and deletion color Ember. All color values are unchanged.
