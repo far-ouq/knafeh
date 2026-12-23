@@ -37,7 +37,7 @@
   "home.swatch.note.sky": "cutTray 関数はシアンで強調されます。",
   "home.swatch.note.olive": "文字列リテラルはピスタチオ色です。",
   "home.swatch.note.cobalt": "型キーワードはコバルト色で示されます。",
-  "home.swatch.note.wheat": "数値は麦穂のような金色で強調されます。",
+  "home.swatch.note.wheat": "数値はゴールドで強調されます。",
   "home.swatch.note.terminal": "{color} は {hex} です。",
   "home.guides.label": "ターミナルのインストールガイド",
   "home.guides.ghostty": "Ghostty ガイド",

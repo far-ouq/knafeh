@@ -37,7 +37,7 @@
   "home.swatch.note.sky": "Cyan highlights the cutTray function.",
   "home.swatch.note.olive": "Pistachio colors the string literals.",
   "home.swatch.note.cobalt": "Cobalt marks the type keyword.",
-  "home.swatch.note.wheat": "Golden wheat highlights a number.",
+  "home.swatch.note.wheat": "Gold highlights a number.",
   "home.swatch.note.terminal": "{color} is {hex}.",
   "home.guides.label": "Terminal installation guides",
   "home.guides.ghostty": "Ghostty guide",
