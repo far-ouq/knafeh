@@ -112,13 +112,68 @@ footer a {
   align-items: center;
   min-height: 650px;
 }
-.pastry {
-  display: block;
-  width: clamp(6rem, 10vw, 9rem);
-  height: auto;
+.treat {
+  position: relative;
+  --size: clamp(6rem, 10vw, 9rem);
+  min-height: var(--size);
   margin-block: -0.5rem 0.75rem;
-  margin-inline-start: clamp(-0.75rem, -0.85vw, -0.5rem);
+  margin-inline-start: calc(-0.085 * var(--size));
 }
+.treat summary {
+  position: absolute;
+  width: var(--size);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 18%;
+}
+.treat summary::-webkit-details-marker { display: none; }
+.treat summary:focus-visible { outline: 2px solid var(--amber); }
+.pastry { display: block; width: 100%; height: auto; }
+.treat a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--size);
+  margin-inline-start: calc(var(--size) + 1rem);
+  color: var(--amber);
+  line-height: 1.4;
+  text-wrap: balance;
+  text-underline-offset: 0.25em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .treat summary { transition: transform 280ms cubic-bezier(.16, 1, .3, 1); }
+  .treat summary:is(:hover, :focus-visible) { transform: rotate(-5deg); }
+  .treat[open] summary { transform: rotate(7deg); }
+  .treat summary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("assets/knafeh.png") center / contain no-repeat;
+    clip-path: circle(7% at 78% 21.5%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .treat summary:is(:hover, :focus-visible)::after {
+    animation: glint 550ms ease-out;
+  }
+  @keyframes glint {
+    55% { opacity: 1; filter: brightness(2); }
+  }
+}
+
+.missing {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 2rem var(--gutter);
+}
+.missing img { width: min(70vw, 19rem); height: auto; }
+.missing h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 16ch; }
+.missing p { color: var(--amber); letter-spacing: 0.12em; }
+.missing a { margin-top: 1rem; }
+
 .app-name,
 .inspiration {
   display: block;
