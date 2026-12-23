@@ -188,30 +188,35 @@ if (missingLocales) {
 
 // One print per document. No DevTools detection, timers or console clearing.
 {
-  const ink = color => `color:${color};background:#262523;font-family:monospace`;
-  const crust = ink("#FFB859");
+  const ink = (color) =>
+    `color:${color};font-family:'Apple Symbols','Segoe UI Symbol','DejaVu Sans',monospace;font-weight:bold;line-height:1`;
+  const gold = ink("#dd9421");
+  const sky = ink("#31a9cd");
+  const pistachio = ink("#87aa41");
+  const cream = ink("#d0ac79");
+  const amber = ink("#df7729");
+  const blue = ink("#507bcc");
   console.info(
-    `%c
-                  ╭───╮         %c✦%c
-               ╭──╯╲╱╲╰──╮
-            ╭──╯╲╱%c◢◤◥◣%c╲╱╲╰──╮
-         ╭──╯╲╱╲╱%c◥◣ ◢◤%c╲╱╲╱╲╱╰──╮
-      ╭──╯╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╰──╮
-      ╰──╮╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╭──╯
-      %c╭──╰──╮╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╭──╯──╮
-      ╰──╮  ╰──╮╲╱╲╱╲╱╲╱╲╭──╯  ╭──╯
-      %c╰──╰──╮  ╰──╮╲╱╲╭──╯  ╭──╯──╯
-         ╰──╰──╮  ╰───╯  ╭──╯──╯
-            ╰──╰──╮   ╭──╯──╯
-               ╰──╰───╯──╯
-                  %c╰───╯
+    `%c⠀⠀⠀⠀⠀⠀⣠⣴⣦⣄⠀⠀⠀%c⣠⣧⡀
+%c⠀⠀⠀⠀⣠⡶⠋%c⢼⣿%c⠙⢶⣄⠀%c⠈⠏
+%c⠀⣠⣖⣛%c⢱⣶⣶%c⠈⡉%c⣶⣶⡎%c⣫⠲⣄
+%c⢶⣽⣛⣻⡵⢦⡶⣿⣿⢶⡴⢮⣟⣛⣯⡶
+%c⣲⣲⣩%c⣛⠿⣿⣿⣎⣱⣿⣿⠿⣛%c⣍⣖⣖
+%c⣮%c⣝⡻⢿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢟⣫%c⣵
+%c⠈⠙⠻⢷⣮%c⣛⠿⣿⣿⠿⣛%c⣵⡾⠟⠋⠁
+%c⠀⠀⠀⠀⠈⠛⠿⣶⣶⠿⠛⠁
+%c⠀⠀⠀⠀⠀⠈⠻⣿⣿⠟⠁
 
-   %c█  ▄▀  █▄  █  ▄▀▀▄  █▀▀  █▀▀  █  █
-   █▀▀▄   █ ▀▄█  █▀▀█  █▀   █▀   █▀▀█
-   ▀   ▀  ▀   ▀  ▀  ▀  ▀    ▀▀▀  ▀  ▀
-
- %cA little sweetness for the dark.  كنافة`,
-    crust, ink("#8BDFF0"), crust, ink("#BBDC99"), crust, ink("#BBDC99"),
-    crust, ink("#EFE7D5"), crust, ink("#ADBEFF"), ink("#FFD27C"), ink("#BBDC99"),
+%cA little sweetness for the dark.  صحة وعافية`,
+    gold, sky,
+    gold, pistachio, gold, sky,
+    gold, pistachio, gold, pistachio, gold,
+    gold,
+    cream, amber, cream,
+    amber, cream, amber,
+    amber, cream, amber,
+    amber,
+    blue,
+    "color:inherit;font:inherit",
   );
 }
