@@ -45,6 +45,7 @@ PROMPTS = {
 }
 PAGES = ("index.html", "vscode/index.html", "ghostty/index.html", "windows-terminal/index.html", "herdr/index.html", "codex/index.html", "opencode/index.html", *PROMPTS)
 ASSETS = {
+    "napkin.webp": "site/napkin.webp",
     "opencode-dark.png": "opencode/desktop/images/code-and-diff.png",
     "opencode-light.png": "opencode/desktop/images/light-code-and-diff.png",
     "opencode-cli.png": "opencode/cli/images/diff.png",
@@ -218,6 +219,20 @@ def render(template, locale, page, catalogs):
     return rendered
 
 
+def write_missing_page(output, catalogs):
+    # The host serves one 404 document for every path, including locale prefixes.
+    page = (SITE / "templates/404.html").read_text(encoding="utf-8")
+    labels = {
+        locale: {key: text for key, text in catalog.items() if key.startswith("missing.")}
+        for locale, catalog in catalogs.items()
+        if locale != "en"
+    }
+    page = page.replace("{{missing.title}}", escape(catalogs["en"]["missing.title"]))
+    page = page.replace("{{missing.back}}", escape(catalogs["en"]["missing.back"]))
+    payload = json.dumps(labels, ensure_ascii=False).replace("<", "\u003c")
+    (output / "404.html").write_text(page.replace("{{locales}}", payload), encoding="utf-8")
+
+
 def write_crawl_files(output):
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for locale in LOCALES:
@@ -267,6 +282,7 @@ def build():
             expected_links = alternate_links(page).splitlines()
             if any(rendered.count(link.strip()) != 1 for link in expected_links):
                 raise SystemExit(f"{locale}/{page}: missing or duplicate alternate-language links")
+    write_missing_page(output, catalogs)
     write_crawl_files(output)
 
 

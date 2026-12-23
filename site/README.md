@@ -1,6 +1,6 @@
 # Local Knafeh preview
 
-Build the localized static site with Python 3.9 or newer. The build reads the nine checked-in catalogs and copies fourteen images, two shell prompts, two terminal themes, two Herdr configuration snippets, two Codex files and two OpenCode downloads into the shared `site/dist/assets/` directory.
+Build the localized static site with Python 3.9 or newer. The build reads the nine checked-in catalogs and copies fifteen images, two shell prompts, two terminal themes, two Herdr configuration snippets, two Codex files and two OpenCode downloads into the shared `site/dist/assets/` directory.
 
 ```sh
 ./site/build.sh

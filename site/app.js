@@ -171,3 +171,47 @@ if (messages["command.copy"]) {
     });
   }
 }
+
+const missingLocales = document.querySelector("#missing-locales");
+if (missingLocales) {
+  const locale = location.pathname.split("/")[1];
+  const labels = JSON.parse(missingLocales.textContent);
+  if (Object.hasOwn(labels, locale)) {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.querySelector(".missing h1").textContent = labels[locale]["missing.title"];
+    const back = document.querySelector(".missing a");
+    back.textContent = labels[locale]["missing.back"];
+    back.href = `/${locale}/`;
+  }
+}
+
+// One print per document. No DevTools detection, timers or console clearing.
+{
+  const ink = color => `color:${color};background:#262523;font-family:monospace`;
+  const crust = ink("#FFB859");
+  console.info(
+    `%c
+                  ╭───╮         %c✦%c
+               ╭──╯╲╱╲╰──╮
+            ╭──╯╲╱%c◢◤◥◣%c╲╱╲╰──╮
+         ╭──╯╲╱╲╱%c◥◣ ◢◤%c╲╱╲╱╲╱╰──╮
+      ╭──╯╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╰──╮
+      ╰──╮╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╱╭──╯
+      %c╭──╰──╮╲╱╲╱╲╱╲╱╲╱╲╱╲╱╲╭──╯──╮
+      ╰──╮  ╰──╮╲╱╲╱╲╱╲╱╲╭──╯  ╭──╯
+      %c╰──╰──╮  ╰──╮╲╱╲╭──╯  ╭──╯──╯
+         ╰──╰──╮  ╰───╯  ╭──╯──╯
+            ╰──╰──╮   ╭──╯──╯
+               ╰──╰───╯──╯
+                  %c╰───╯
+
+   %c█  ▄▀  █▄  █  ▄▀▀▄  █▀▀  █▀▀  █  █
+   █▀▀▄   █ ▀▄█  █▀▀█  █▀   █▀   █▀▀█
+   ▀   ▀  ▀   ▀  ▀  ▀  ▀    ▀▀▀  ▀  ▀
+
+ %cA little sweetness for the dark.  كنافة`,
+    crust, ink("#8BDFF0"), crust, ink("#BBDC99"), crust, ink("#BBDC99"),
+    crust, ink("#EFE7D5"), crust, ink("#ADBEFF"), ink("#FFD27C"), ink("#BBDC99"),
+  );
+}

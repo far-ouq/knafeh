@@ -508,3 +508,47 @@ browserTest("desktop directory and preview controls stay put as the columns chan
   await page.locator(".app-directory summary").click();
   assert.deepEqual(await positions(), initial);
 });
+
+browserTest("the pastry reveals a preview without navigating or shifting the headline", async (browser, base) => {
+  const page = await browser.newPage({ hasTouch: true, reducedMotion: "reduce", viewport: { width: 320, height: 700 } });
+  const banners = [];
+  page.on("console", message => {
+    if (message.type() === "info" && message.text().includes("A little sweetness")) banners.push(message.text());
+  });
+  const response = await page.goto(base);
+  assert.match(await response.text(), /صحة وعافية/);
+  assert.equal(banners.length, 1);
+  const summary = page.locator(".treat summary");
+  const preview = page.locator(".treat a");
+  const top = async () => (await page.locator("h1").boundingBox()).y;
+  const original = await top();
+  assert.equal(await preview.isVisible(), false);
+  await summary.press("Enter");
+  assert.ok(await preview.isVisible());
+  assert.equal(await preview.getAttribute("href"), "https://farouq.io/#knafeh");
+  assert.equal(await summary.evaluate(el => getComputedStyle(el).transform), "none");
+  assert.equal(await top(), original);
+  await page.keyboard.press("Tab");
+  assert.ok(await preview.evaluate(el => el === document.activeElement));
+  await summary.tap();
+  assert.equal(await preview.isVisible(), false);
+  assert.equal(page.url(), base + "/");
+  await page.close();
+});
+
+browserTest("missing pages keep the locale and return home from nested paths", async (browser, base) => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  // The local Python server does not implement production's custom 404 fallback.
+  const html = await (await page.request.get(base + "/404.html")).text();
+  await page.route("**/lost/piece/", route => route.fulfill({ status: 404, contentType: "text/html", body: html }));
+  for (const locale of ["en", "ar", "fr", "uk", "zh-CN", "ja", "es", "tr", "pt-BR"]) {
+    const home = locale === "en" ? "/" : "/" + locale + "/";
+    await page.goto(base + home + "lost/piece/");
+    assert.equal(await page.locator("html").getAttribute("lang"), locale);
+    assert.equal(await page.locator("html").evaluate(el => getComputedStyle(el).direction), locale === "ar" ? "rtl" : "ltr");
+    assert.equal(await page.locator(".missing a").getAttribute("href"), home);
+    assert.ok(await page.locator(".missing img").evaluate(img => img.naturalWidth > 0));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.close();
+});
