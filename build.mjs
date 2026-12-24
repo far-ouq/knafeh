@@ -156,6 +156,7 @@ if(process.argv.includes('--check')){
   assert.equal(releaseMinor, themeMinor, 'VS Code release minor must match palette version')
   assert(releasePatch >= 0, 'VS Code patch version must be non-negative')
   assert.equal(manifest.displayName, source.name)
+  assert.equal(manifest.license, 'MIT', 'T3 Code checks the Open VSX license against the manifest')
   assert.deepEqual(manifest.contributes.themes, [
     {label:source.name,uiTheme:'vs-dark',path:'./themes/knafeh-color-theme.json'}
   ])

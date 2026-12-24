@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Declare the existing MIT license in the extension manifest so T3 Code can recognize Knafeh in Open VSX. Theme colors are unchanged.
+
 ## 1.0.3
 
 - Updated the pastry icon and README banner with finer strands.
