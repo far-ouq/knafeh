@@ -236,6 +236,7 @@
   "home.apps.all": "全8アプリ",
   "home.apps.editor": "エディター",
   "home.apps.terminals": "ターミナル",
+  "t3.install": "設定の「外観」で「テーマを追加」を選びます。ダイアログに JSON ファイルをドロップし、ダークテーマに Knafeh を選んでください。",
   "home.apps.tools": "開発ツール",
   "command.copy": "コマンドをコピー",
   "command.copied": "コピーしました",

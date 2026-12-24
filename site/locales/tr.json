@@ -236,6 +236,7 @@
   "home.apps.all": "8 uygulamanın tümü",
   "home.apps.editor": "Düzenleyici",
   "home.apps.terminals": "Terminaller",
+  "t3.install": "Ayarlar → Görünüm bölümünde Tema ekle’yi seçin. JSON dosyasını pencereye sürükleyin ve koyu tema olarak Knafeh’i seçin.",
   "home.apps.tools": "Geliştirme araçları",
   "command.copy": "Komutları kopyala",
   "command.copied": "Kopyalandı",

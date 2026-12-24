@@ -236,6 +236,7 @@
   "home.apps.all": "كل التطبيقات الثمانية",
   "home.apps.editor": "المحرّر",
   "home.apps.terminals": "الطرفيات",
+  "t3.install": "في الإعدادات، افتح المظهر واختر إضافة سمة. اسحب ملف JSON إلى النافذة واختر كنافة سمةً داكنة.",
   "home.apps.tools": "أدوات البرمجة",
   "command.copy": "نسخ الأوامر",
   "command.copied": "تم النسخ",
