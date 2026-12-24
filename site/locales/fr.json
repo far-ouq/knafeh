@@ -236,6 +236,7 @@
   "home.apps.all": "Les 8 applications",
   "home.apps.editor": "Éditeur",
   "home.apps.terminals": "Terminaux",
+  "t3.install": "Dans Paramètres → Apparence, choisissez Ajouter un thème. Glissez le fichier JSON dans la fenêtre et sélectionnez Knafeh comme thème sombre.",
   "home.apps.tools": "Outils de développement",
   "command.copy": "Copier les commandes",
   "command.copied": "Copié",

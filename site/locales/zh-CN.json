@@ -236,6 +236,7 @@
   "home.apps.all": "全部 8 款应用",
   "home.apps.editor": "编辑器",
   "home.apps.terminals": "终端",
+  "t3.install": "在「设置」的「外观」中选择「添加主题」。将 JSON 文件拖入对话框，然后将 Knafeh 设为深色主题。",
   "home.apps.tools": "编程工具",
   "command.copy": "复制命令",
   "command.copied": "已复制",

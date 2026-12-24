@@ -30,6 +30,7 @@ For offline installation, download the `.vsix` from the [latest GitHub release](
 
 | Guide | Downloads |
 | --- | --- |
+| [T3 Code](t3/README.md) | [Dark theme](https://knafeh.dev/assets/knafeh-t3.json) |
 | [Codex](https://knafeh.dev/codex/) | [CLI syntax theme](https://knafeh.dev/assets/Knafeh.tmTheme) · [Desktop beta](https://knafeh.dev/codex/#desktop) |
 | [OpenCode](https://knafeh.dev/opencode/) | [CLI theme](https://knafeh.dev/assets/Knafeh.json) · [Desktop plugin](https://knafeh.dev/opencode/#desktop) |
 | [Herdr](https://knafeh.dev/herdr/) | [Theme](https://knafeh.dev/assets/knafeh-clear.toml) · [Optional status labels](https://knafeh.dev/assets/status-labels.toml) |

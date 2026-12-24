@@ -59,6 +59,7 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
     const downloads = new Map();
     const commands = new Map();
     const canonicalDownloads = {
+      home: await readFile(new URL("../../t3/knafeh.json", import.meta.url)),
       opencode: {
         "Knafeh.json": await readFile(new URL("../../opencode/cli/Knafeh.json", import.meta.url)),
         "knafeh-opencode-desktop-0.2.1.zip": await readFile(join(root, "assets/knafeh-opencode-desktop-0.2.1.zip")),
@@ -339,7 +340,8 @@ test("all 81 localized routes work at desktop and mobile sizes", async (t) => {
             const pageDownloads = downloadLinks.map((href) => new URL(href, page.url()).pathname).sort();
             const downloadKey = `${locale}/${app}`;
             downloads.set(downloadKey, pageDownloads);
-            if (["ghostty", "windows-terminal", "starship", "oh-my-posh", "herdr", "codex", "opencode"].includes(app)) {
+            if (app === "home") assert.deepEqual(pageDownloads, ["/assets/knafeh-t3.json"]);
+            if (Object.hasOwn(canonicalDownloads, app)) {
               if (app === "opencode") assert.deepEqual(pageDownloads, ["/assets/Knafeh.json", "/assets/knafeh-opencode-desktop-0.2.1.zip"]);
               if (app === "codex") assert.deepEqual(pageDownloads, ["/assets/Knafeh.tmTheme", "/assets/knafeh-codex-desktop-beta.txt"]);
               if (app === "herdr") assert.deepEqual(pageDownloads, ["/assets/knafeh-clear.toml", "/assets/status-labels.toml"]);
@@ -419,7 +421,7 @@ test("homepage previews switch by keyboard and touch with matching color labels"
       const directory = page.locator(".app-directory");
       await directory.locator("summary").press("Enter");
       const guides = ["vscode", "ghostty", "windows-terminal", "oh-my-posh", "starship", "herdr", "codex", "opencode"];
-      assert.deepEqual(await directory.locator("a:visible").evaluateAll(links => links.map(link => link.pathname)), guides.map(app => routeFor(locale, app)));
+      assert.deepEqual(await directory.locator("a:visible").evaluateAll(links => links.map(link => link.pathname + link.hash)), [...guides.map(app => routeFor(locale, app)), routeFor(locale, "home") + "#t3"]);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await directory.locator("summary").tap();
       if (locale === "ar") assert.doesNotMatch(await page.locator("body").innerText(), /CLI \+ Desktop|Knafeh contributors/);

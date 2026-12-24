@@ -2,6 +2,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { strict as assert } from 'node:assert'
+import { t3Colors } from './t3/theme.mjs'
 import { vsCode } from './vscode.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
@@ -77,8 +78,8 @@ const pairs=[
   ['editorSuggestWidget.foreground','editorSuggestWidget.selectedBackground'],
   ['input.placeholderForeground','input.background']
 ]
-function checkContrast(name,hex,bg){
-  const ratio=light(hex)/light(ui[bg])
+function checkContrast(name,hex,bg,colors=ui){
+  const ratio=light(hex)/light(colors[bg])
   const contrast=Math.max(ratio,1/ratio)
   assert(contrast>=4.5, name+' against '+bg+': '+contrast.toFixed(2)+':1')
 }
@@ -100,7 +101,23 @@ assert.equal(ansi.length,16)
 for(const key of ansi) checkContrast(key,ui[key],'terminal.background')
 console.log(syntax.length,'syntax rules on three backgrounds and',ansi.length,'terminal colors passed')
 
+const t3 = t3Colors(p,mix,ui)
+for(const [fg, backgrounds] of Object.entries({
+  text:['canvas','surface','surfaceRaised','surfaceOverlay','input'],
+  placeholder:['input'], textMuted:['canvas','surfaceRaised'], mutedForeground:['muted'],
+  toolbarForeground:['toolbar'], toolbarControlForeground:['toolbarControl','toolbarControlHover'],
+  accentForeground:['accent'], accentSurfaceForeground:['accentSurface'], secondaryForeground:['secondary'],
+  errorForeground:['errorSurface'], warningForeground:['warningSurface'], updateForeground:['updateSurface'],
+  messageForeground:['messageSurface'], messageActionForeground:['messageAction','messageActionHover'],
+  codeForeground:['codeBackground'], searchMatchForeground:['searchMatchBackground'],
+  searchMatchActiveForeground:['searchMatchActiveBackground'],
+  sidebarForeground:['sidebar','sidebarRowHover','sidebarRowActive','sidebarRowSelected'],
+  sidebarMutedForeground:['sidebar','sidebarRowActive','sidebarRowSelected'],
+  terminalForeground:['terminalBackground','terminalSelection']
+})) for(const bg of backgrounds) checkContrast('T3 '+fg,t3[fg],bg,t3)
+
 const outputs = {
+  't3/knafeh.json':json({version:1, name:source.name, appearance:source.mode, colors:t3}),
   'vscode/themes/knafeh-color-theme.json':json(theme),
   'ghostty/knafeh':ghostty,
   'windows-terminal/knafeh.json':json({

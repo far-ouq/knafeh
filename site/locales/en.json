@@ -236,6 +236,7 @@
   "home.apps.all": "All 8 apps",
   "home.apps.editor": "Editor",
   "home.apps.terminals": "Terminals",
+  "t3.install": "In Settings → Appearance, choose Add theme. Drop the JSON file into the dialog and select Knafeh as your dark theme.",
   "home.apps.tools": "Coding tools",
   "command.copy": "Copy commands",
   "command.copied": "Copied",

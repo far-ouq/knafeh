@@ -49,6 +49,7 @@ ASSETS = {
     "opencode-dark.png": "opencode/desktop/images/code-and-diff.png",
     "opencode-light.png": "opencode/desktop/images/light-code-and-diff.png",
     "opencode-cli.png": "opencode/cli/images/diff.png",
+    "knafeh-t3.json": "t3/knafeh.json",
     "Knafeh.json": "opencode/cli/Knafeh.json",
     "codex-cli.png": "codex/cli/images/markdown-python-diff.png",
     "Knafeh.tmTheme": "codex/cli/Knafeh.tmTheme",
