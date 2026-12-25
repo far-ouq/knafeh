@@ -65,7 +65,7 @@ if (swatches.length) {
       preview.setAttribute("aria-hidden", String(!active));
     });
     document.querySelector("[data-app-name]").textContent = translate(`home.preview.appName.${appKey(app)}`);
-    document.querySelector(".actions .text-link").hidden = app !== "vscode";
+    document.querySelectorAll(".actions .text-link").forEach((link) => { link.hidden = app !== "vscode"; });
     const guideLinks = [...document.querySelectorAll(".terminal-guide-link")];
     document.querySelector(".terminal-guide-links").hidden = app === "vscode";
     guideLinks.forEach((link) => { link.hidden = !link.href.includes(`${app}/`); });

@@ -36,6 +36,9 @@ test("sitemap, canonicals and language alternates cover all public routes", asyn
         assert.ok(html.includes(`hreflang="${alternate}" href="${href}"`), route);
       }
       assert.doesNotMatch(html, /href="[^"]*index\.html"/);
+      if (app === "home" || app === "vscode") {
+        assert.ok(html.includes('href="https://open-vsx.org/extension/knafeh/knafeh"'), route);
+      }
       if (app === "home") {
         const story = html.split('id="story">')[1].split("</section>")[0];
         assert.match(story, /Nablus|نابلس|Наблус|纳布卢斯|ナブルス|Naplouse/);

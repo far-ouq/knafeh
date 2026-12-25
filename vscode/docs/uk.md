@@ -4,7 +4,7 @@
 
 У темній темі **Knafeh** для Visual Studio Code переважають теплі відтінки. На цю палітру надихнула кнафе, десерт із золотистою скоринкою, наблуським сиром і подрібненими фісташками.
 
-**[Установити Knafeh із VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Переглянути тему](https://knafeh.dev/uk/)
+**[Установити Knafeh із VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Open VSX](https://open-vsx.org/extension/knafeh/knafeh) &ensp; [Переглянути тему](https://knafeh.dev/uk/)
 
 Knafeh змінює лише кольори. Розширення не виконує коду й не збирає даних. [Переглянути маніфест розширення](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
