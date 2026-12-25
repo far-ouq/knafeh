@@ -37,3 +37,13 @@ After publishing, check the [listing](https://marketplace.visualstudio.com/items
 The [Marketplace Trusted Publishing policy](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing) must match owner `far-ouq`, repository `knafeh`, workflow `publish.yml` and environment `marketplace`. The GitHub environment limits deployments to the `main` branch and requires owner approval. No publisher token is stored.
 
 Publishing tools are locked in `.github/marketplace/`, outside the extension. The minimatch override keeps vsce 4.1.1 off the affected 10.x release. When upgrading vsce, check whether the override is still needed and rerun **check-access** because it uses vsce's internal OIDC helper.
+
+## Mirror a Marketplace release to Open VSX
+
+Use the manual **Open VSX** workflow on `main`. Enter the version, successful Marketplace publish run ID and **VSIX** SHA-256 from its summary, not the digest of the surrounding artifact ZIP. The source artifact must still be available. Do not rebuild or substitute another package if the check fails.
+
+- **verify** checks the source run, publisher, version and digest without requesting an identity token.
+- **check-access** requests approval to test the Open VSX identity without uploading anything.
+- **publish** requires separate approval in the `open-vsx` environment. It rechecks the digest and uploads the original VSIX. Confirm the public version, compare the downloaded bytes and test installation in a clean compatible editor.
+
+Before first use, follow the [publisher agreement](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions) and [namespace ownership](https://github.com/eclipse-openvsx/openvsx/wiki/Namespace-Access) steps. Register [Trusted Publishing](https://open-vsx.org/user-settings/trusted-publishers) for `knafeh.knafeh`, repository `far-ouq/knafeh`, workflow `publish-openvsx.yml` and environment `open-vsx`. Restrict the GitHub environment to the main branch with owner approval. Do not save an Open VSX personal token in GitHub.
