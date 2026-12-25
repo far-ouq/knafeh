@@ -1,0 +1,121 @@
+name: Open VSX
+run-name: Open VSX · ${{ inputs.operation }} · ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Only publish uploads to Open VSX
+        type: choice
+        options: [verify, check-access, publish]
+        default: verify
+        required: true
+      version:
+        description: Published Marketplace version, without v
+        type: string
+        required: true
+      source_run:
+        description: Successful VS Code Marketplace publish run ID
+        type: string
+        required: true
+      sha256:
+        description: VSIX SHA-256 from the Marketplace run summary
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: knafeh-open-vsx
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'far-ouq/knafeh' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      artifact: ${{ steps.source.outputs.artifact }}
+    steps:
+      - name: Require a successful Marketplace publish from main
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.source_run }}
+          VERSION: ${{ inputs.version }}
+          DIGEST: ${{ inputs.sha256 }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          jq -e --arg version "$VERSION" '
+            .path == ".github/workflows/publish.yml" and .head_branch == "main" and
+            .event == "workflow_dispatch" and .conclusion == "success" and
+            .display_title == ("Marketplace · publish · " + $version)
+          ' run.json
+          echo "artifact=knafeh-$VERSION-$(jq -r .run_attempt run.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: ${{ steps.source.outputs.artifact }}
+          path: release
+      - name: Verify exact VSIX and extension identity
+        env:
+          VERSION: ${{ inputs.version }}
+          DIGEST: ${{ inputs.sha256 }}
+        run: |
+          echo "$DIGEST  release/knafeh.vsix" | sha256sum --check
+          unzip -p release/knafeh.vsix extension/package.json | jq -e --arg v "$VERSION" '
+            .publisher == "knafeh" and .name == "knafeh" and .version == $v
+          '
+          echo "Verified knafeh.knafeh $VERSION · SHA-256: $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+
+  registry:
+    needs: verify
+    if: inputs.operation == 'check-access' || inputs.operation == 'publish'
+    environment: open-vsx
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/marketplace
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: npm ci --prefix .github/marketplace --ignore-scripts
+      - name: Check access without publishing
+        if: inputs.operation == 'check-access'
+        working-directory: .github/marketplace
+        run: |
+          node -e '
+            const { Registry, getTrustedPublishingToken } = require("ovsx");
+            const registry = new Registry({ registryUrl: "https://open-vsx.org" });
+            getTrustedPublishingToken(registry, "knafeh", "knafeh", {}).then(
+              () => console.log("Open VSX accepted the knafeh.knafeh publisher identity."),
+              () => { console.error("Check namespace ownership and trusted publisher settings."); process.exitCode = 1; }
+            );
+          '
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.operation == 'publish'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: ${{ needs.verify.outputs.artifact }}
+          path: release
+      - name: Publish the unchanged Marketplace package
+        if: inputs.operation == 'publish'
+        env:
+          DIGEST: ${{ inputs.sha256 }}
+        run: |
+          echo "$DIGEST  release/knafeh.vsix" | sha256sum --check
+          .github/marketplace/node_modules/.bin/ovsx --registryUrl https://open-vsx.org publish --trusted-publishing release/knafeh.vsix
