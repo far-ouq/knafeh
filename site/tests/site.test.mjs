@@ -151,7 +151,7 @@ browserTest("opt-in local demo emits aggregate-only events and blocked measureme
     await homeView;
     assert.equal(counts.get("view|home|en|direct"), 1);
     const install = waitForEvent(eventWaiters, "install_click|home|en|direct");
-    await page.getByRole("link", { name: /Install free/ }).click();
+    await page.getByRole("link", { name: "Marketplace", exact: true }).click();
     await install;
     await page.waitForURL("**/marketplace.visualstudio.com/**");
     assert.equal(counts.get("install_click|home|en|direct"), 1);
@@ -259,7 +259,7 @@ browserTest("opt-in local demo emits aggregate-only events and blocked measureme
     await flowContext.route(`${base}/__knafeh_metrics`, (route) => route.fulfill({ status: 204 }));
     const flow = await flowContext.newPage();
     await flow.goto(`${base}/?metrics=demo`);
-    await flow.getByRole("link", { name: /Explore the VS Code theme/ }).click();
+    await flow.getByRole("link", { name: /VS Code guide/ }).click();
     await flow.waitForURL("**/vscode/**");
     await flow.getByRole("link", { name: /Back to palette/ }).click();
     await flow.waitForURL(`${base}/`);
@@ -282,7 +282,9 @@ browserTest("terminal comparison and guides expose released themes", async (brow
     assert.equal(await page.locator(`[data-preview="${app}"]`).getAttribute("aria-hidden"), "false");
     assert.match(await page.locator("[data-main-cta]").getAttribute("href"), new RegExp(app === "vscode" ? "vscode" : app));
     assert.equal(await page.locator(".token-detail").isVisible(), app === "vscode");
-    assert.equal(await page.locator(".actions .text-link").isVisible(), app === "vscode");
+    for (const name of ["Marketplace", "Open VSX"]) {
+      assert.equal(await page.locator(".actions").getByText(name, { exact: true }).isVisible(), app === "vscode");
+    }
   }
   await page.getByRole("button", { name: "VS Code" }).focus();
   await page.keyboard.press("ArrowRight");

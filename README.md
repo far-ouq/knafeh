@@ -6,7 +6,7 @@
 
 The theme takes its name and colors from كنافة, the Palestinian pastry with a golden crust, a layer of Nabulsi cheese and a scattering of pistachios.
 
-**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Explore Knafeh](https://knafeh.dev/)
+**[Install Knafeh from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=knafeh.knafeh)** &ensp; [Open VSX](https://open-vsx.org/extension/knafeh/knafeh) &ensp; [Explore Knafeh](https://knafeh.dev/)
 
 The VS Code extension changes colors only. It runs no extension code and collects no data. [View the extension manifest](https://github.com/far-ouq/knafeh/blob/main/vscode/package.json)
 
